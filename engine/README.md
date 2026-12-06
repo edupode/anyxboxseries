@@ -63,8 +63,9 @@ based on VIctory by Marvisak (whose repository was taken down on 1 Dec 2026): th
 lighting and many changes of our own. **No game files are
 included.**
 
-### What's new (06/12/2026, 0.3.61)
+### What's new (06/12/2026, 0.3.62)
 
+- **0.3.62:** the save editor **explains every value** (Xbox Game Trainer 1.6.0): pick any value in Everything and it says what it is, what it holds and which tab it belongs to; the save editor and the trainer in **six languages** (English, Português, Français, Español, Deutsch, Italiano); FPS for the players' averages counted only while the game is played (not in the background or on battery).
 - **0.3.61:** the **save editor with everything in it** (Xbox Game Trainer 1.5.0): every value of a save in a tree you can search, with the game's names where known; compare two saves to see what a mission changed; a new save made from an open one (a free slot, everything at its most if you want). The **F8 cheats** (money up to $50,000,000 kept in saves, invincible, any car or weapon, teleports, chaos...) are made by edupode and built in as in no other launcher. Runs on the edupode engine, based on VIctory.
 - **0.3.60:** more FPS outdoors on every mode (sending to the card on its own thread and a lighter memory watch: 43 ms a frame where it was 47 on our test, no frame generation); 4-6 GB cards (RTX 3050 / 4050 laptops) kept under their memory and the "device removed" with small textures fixed; the shader cache deletes what nothing used for 21 days; the save editor's new tabs (weapons, clothes, cars, bars, progress, map) from Xbox Game Trainer 1.4.0.
 - **0.3.59:** F8 is Xbox Game Trainer 1.3.1: a **money cheat** (any amount up to $50,000,000 in your pocket, kept in your saves), explosions that work, and over 20 new cheats (super jump, invisible, no gravity, drunk, bodyguards, unbreakable car, make a car yours, unlock the cars around, the home mailbox and safe in GO TO PLACE...).
@@ -213,6 +214,8 @@ off, F1's FIX STRETCHED FACES turns it on. A DLSS model saved by another launche
 fewer buffers made ahead: up to 1.6 GB less of the PC's memory lent to the card, same picture and FPS.
 
 **0.3.47:** NVIDIA: with Resizable BAR on in the BIOS, the launcher turns it on for victory.exe in the driver by itself.
+
+**0.3.62:** Xbox Game Trainer 1.6.0 (every value explained, six languages); FPS counted only while the game is played; no engine change.
 
 **0.3.61:** Xbox Game Trainer 1.5.0 (the save editor's Everything view, compare, new save from an open one); no engine change.
 

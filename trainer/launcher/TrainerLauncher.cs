@@ -35,14 +35,14 @@ using System.Windows.Forms;
 [assembly: AssemblyCompany("edupode")]
 [assembly: AssemblyProduct("Xbox Game Trainer")]
 [assembly: AssemblyCopyright("edupode. GPL-3.0-or-later with attribution. github.com/edupode/Xbox-game-trainer")]
-[assembly: AssemblyVersion("1.5.0.0")]
-[assembly: AssemblyFileVersion("1.5.0.0")]
+[assembly: AssemblyVersion("1.6.0.0")]
+[assembly: AssemblyFileVersion("1.6.0.0")]
 
 namespace XboxGameTrainer
 {
     static class App
     {
-        public const string Version = "1.5.0";
+        public const string Version = "1.6.0";
         public const string Repo = "edupode/Xbox-game-trainer";
         public const string Page = "https://github.com/edupode/Xbox-game-trainer";
         public const string Discord = "https://discord.gg/gtaport";
@@ -58,17 +58,53 @@ namespace XboxGameTrainer
         public const string ReportEndpoint = "https://vi-hardware.edupodept.workers.dev/v1/report";
 
         // The language: the one picked in a window (settings.ini lang=), else Windows'.
-        public static bool Pt = StartPt();
-        static bool StartPt()
+        // The languages: English and Portuguese are written beside each text (App.L); the others come from LangData,
+        // English where a text has no translation yet.
+        public static readonly string[] Langs = { "en", "pt", "fr", "es", "de", "it" };
+        public static readonly string[] LangNames = { "English", "Português", "Français", "Español", "Deutsch", "Italiano" };
+        public static string Lang = StartLang();
+        public static bool Pt { get { return Lang == "pt"; } set { Lang = value ? "pt" : "en"; } }
+        static string StartLang()
         {
             var l = Get("lang");
-            if (l == "pt") return true;
-            if (l == "en") return false;
-            return CultureInfo.CurrentUICulture.Name.StartsWith("pt", StringComparison.OrdinalIgnoreCase);
+            if (l != null && Array.IndexOf(Langs, l) >= 0) return l;
+            return Norm(CultureInfo.CurrentUICulture.Name);
         }
+        /// A language code or culture name ("pt-BR", "fr") as one of Langs; English if it is none of them.
+        public static string Norm(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return "en";
+            var two = s.Length >= 2 ? s.Substring(0, 2).ToLowerInvariant() : s.ToLowerInvariant();
+            return Array.IndexOf(Langs, two) >= 0 ? two : "en";
+        }
+        public static string LangName { get { return LangNames[Math.Max(0, Array.IndexOf(Langs, Lang))]; } }
         // A save folder given on the command line (--dir): Julia's Launcher's save library opens the editor on it.
         public static string SaveDirArg;
-        public static string L(string en, string pt) { return Pt ? pt : en; }
+        public static string L(string en, string pt)
+        {
+            if (Lang == "pt") return pt;
+            if (Lang == "en") return en;
+            return LangData.Get(Lang, en) ?? en;
+        }
+
+        /// A button with the language's name that opens the list of languages; `pick` gets the code chosen.
+        public static PsButton LangButton(Action<string> pick)
+        {
+            var b = new PsButton(LangName + "  ▾", true) { Height = 36, Font = Ps.Semi(9f) };
+            b.Width = b.Fit(132);
+            b.Click += (s, e) =>
+            {
+                var menu = new ContextMenu();
+                for (int i = 0; i < Langs.Length; i++)
+                {
+                    string code = Langs[i];
+                    var item = new MenuItem(LangNames[i], (s2, e2) => pick(code)) { Checked = code == Lang, RadioCheck = true };
+                    menu.MenuItems.Add(item);
+                }
+                menu.Show(b, new Point(0, b.Height));
+            };
+            return b;
+        }
 
         public static string Local { get { return Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData); } }
         public static string Home { get { return Path.Combine(Local, "XboxGameTrainer"); } }
@@ -124,7 +160,7 @@ namespace XboxGameTrainer
             {
                 if (args[i] == "--save-editor") editor = true;
                 else if (args[i] == "--dir" && i + 1 < args.Length) SaveDirArg = args[++i];
-                else if (args[i] == "--lang" && i + 1 < args.Length) Pt = args[++i].StartsWith("pt", StringComparison.OrdinalIgnoreCase);
+                else if (args[i] == "--lang" && i + 1 < args.Length) Lang = Norm(args[++i]);
             }
             if (editor) Application.Run(new SaveEditorForm(SaveDirArg));
             else Application.Run(new MainForm());
@@ -324,7 +360,8 @@ namespace XboxGameTrainer
     class MainForm : PsForm
     {
         readonly StepView engine = new StepView(), kind = new StepView(), install = new StepView(), update = new StepView(), game = new StepView();
-        readonly PsButton go, pick, remove, discord, saves, en, pt;
+        readonly PsButton go, pick, remove, discord, saves;
+        PsButton lang;
         readonly PsToggle logsBox;
         readonly PsLabel sub, logsText, logsNote;
         readonly LinkLabel discordLink, credit;
@@ -357,14 +394,7 @@ namespace XboxGameTrainer
             Controls.Add(sub);
 
             // The language, top right (as in the save editor).
-            en = new PsButton("English", !App.Pt) { Width = 104, Height = 36, Font = Ps.Semi(9f) };
-            pt = new PsButton("Portugu\u00eas", App.Pt) { Width = 112, Height = 36, Font = Ps.Semi(9f) };
-            pt.Location = new Point(PillRight - pt.Width, 24);
-            en.Location = new Point(pt.Left - 4 - en.Width, 24);
-            en.Click += (s, e) => Language(false);
-            pt.Click += (s, e) => Language(true);
-            Controls.Add(en);
-            Controls.Add(pt);
+            PlaceLang();
 
             // The five steps, one card each.
             int y = 112;
@@ -456,8 +486,7 @@ namespace XboxGameTrainer
         void Texts()
         {
             SuspendLayout();
-            en.Main = !App.Pt; en.Invalidate();
-            pt.Main = App.Pt; pt.Invalidate();
+            PlaceLang();
             sub.Text = App.L("Cheats for any VIctory build. Press F8 in the game.", "Cheats para qualquer build VIctory. Carrega F8 no jogo.");
 
             engine.Title = App.L("Find your game build", "Encontrar a tua build do jogo");
@@ -505,11 +534,20 @@ namespace XboxGameTrainer
             Invalidate(true);
         }
 
-        void Language(bool toPt)
+        /// The language button, top right, with the language's name (made again when it changes).
+        void PlaceLang()
         {
-            if (App.Pt == toPt) return;
-            App.Pt = toPt;
-            App.Set("lang", toPt ? "pt" : "en");
+            if (lang != null) { Controls.Remove(lang); lang.Dispose(); }
+            lang = App.LangButton(Language);
+            lang.Location = new Point(PillRight - lang.Width, 24);
+            Controls.Add(lang);
+        }
+
+        void Language(string code)
+        {
+            if (App.Lang == code) return;
+            App.Lang = code;
+            App.Set("lang", code);
             Texts();
         }
 
@@ -538,27 +576,15 @@ namespace XboxGameTrainer
         {
             if (App.Get("share_logs_seen") == "1") return;
             App.Set("share_logs_seen", "1");
-            var text = string.Join("\r\n", App.Pt ? new[] {
-                "Quando um jogo fecha, o Xbox Game Trainer envia ao edupode uma log dessa sessao.",
-                "",
-                "Ajuda a ver porque o jogo fica lento, falha ou fecha, em PCs e builds que nao temos.",
-                "",
-                "E enviado: a placa grafica, o processador, a RAM, o Windows, que build jogaste, quanto tempo",
-                "correu e como acabou, e o fim das logs do jogo e do trainer. O teu nome de utilizador e tirado",
-                "de todos os caminhos. Nunca: os teus ficheiros, os teus saves, o teu IP.",
-                "",
-                "Queres manter as logs ligadas? (Podes mudar quando quiseres na janela do trainer.)",
-            } : new[] {
-                "When a game closes, Xbox Game Trainer sends edupode a log of that game.",
-                "",
-                "It shows why the game slows down, breaks or closes, on PCs and builds we do not have.",
-                "",
-                "Sent: the graphics card, processor, RAM, Windows, which build you played, how long it ran and",
-                "how it ended, and the end of the game's and the trainer's logs. Your user name is taken out of",
-                "every path. Never: your files, your saves, your IP address.",
-                "",
+            var text = App.L(
+                "When a game closes, Xbox Game Trainer sends edupode a log of that game.\r\n\r\n" +
+                "It shows why the game slows down, breaks or closes, on PCs and builds we do not have.\r\n\r\n" +
+                "Sent: the graphics card, processor, RAM, Windows, which build you played, how long it ran and how it ended, and the end of the game's and the trainer's logs. Your user name is taken out of every path. Never: your files, your saves, your IP address.\r\n\r\n" +
                 "Keep the logs on? (You can change it any time in the trainer's window.)",
-            });
+                "Quando um jogo fecha, o Xbox Game Trainer envia ao edupode uma log dessa sessão.\r\n\r\n" +
+                "Ajuda a ver porque o jogo fica lento, falha ou fecha, em PCs e builds que não temos.\r\n\r\n" +
+                "É enviado: a placa gráfica, o processador, a RAM, o Windows, que build jogaste, quanto tempo correu e como acabou, e o fim das logs do jogo e do trainer. O teu nome de utilizador é tirado de todos os caminhos. Nunca: os teus ficheiros, os teus saves, o teu IP.\r\n\r\n" +
+                "Queres manter as logs ligadas? (Podes mudar quando quiseres na janela do trainer.)");
             var on = MessageBox.Show(this, text, App.L("Game logs", "Logs do jogo"), MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes;
             App.Set("share_logs", on ? "1" : "0");
             logsBox.On = on;

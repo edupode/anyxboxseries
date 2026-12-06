@@ -1,10 +1,11 @@
 ## Julia's Launcher {tag} is out 🚀
 
-💾 **The save editor, now with everything in it** (Hardware & ID > Edit saves, from **Xbox Game Trainer 1.5.0**):
-• **Everything**: every value of your save (about 160,000) in a tree you can search, with the game's names where we know them.
-• **Compare two saves**: see exactly what a mission or a purchase changed.
-• **New save from this one**: a new slot made from your save, everything at its most if you want (new: tell us if it shows in the game's menu).
-🎮 **F8 cheats**, made by edupode: no other launcher has them built in. Money up to $50,000,000 kept in your saves, invincible, infinite ammo, any car or weapon, teleports, chaos and dozens more. Xbox Game Trainer brings them to other VIctory builds too: https://github.com/edupode/Xbox-game-trainer
+💾 **The save editor explains every value** (Hardware & ID > Edit saves, from **Xbox Game Trainer 1.6.0**):
+• **What this is**: pick any value in Everything and it says what it is (the clock, a character's bars, the money, an item, a car...), what it holds and which tab it belongs to.
+• **Six languages**: English, Português, Français, Español, Deutsch and Italiano, from the menu at the top right.
+• Everything, compare two saves and a new save from one, as in 0.3.61.
+📈 **Fairer FPS in the players' averages**: time with the game in the background or a laptop on battery is no longer counted as play.
+🎮 **F8 cheats**, made by edupode: no other launcher has them built in. Money up to $50,000,000 kept in your saves, invincible, infinite ammo, any car or weapon, teleports, chaos and dozens more: https://github.com/edupode/Xbox-game-trainer
 ⚙️ Runs on the **edupode engine**, our own engine based on VIctory.
 
 **Install**

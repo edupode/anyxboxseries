@@ -19,6 +19,11 @@ namespace VIctoryLauncher
     partial class LauncherForm
     {
         static readonly string[] NewEn = {
+            "IN 0.3.62",
+            "  •  Edit saves (Xbox Game Trainer 1.6.0): pick any value in EVERYTHING and it says what it is, what it holds and which tab it belongs to.",
+            "  •  The save editor and the trainer in six languages: English, Português, Français, Español, Deutsch, Italiano (menu at the top right).",
+            "  •  FPS for the players' averages counted only while you play: time with the game in the background or a laptop on battery is left out.",
+            "",
             "IN 0.3.61",
             "  •  Edit saves (Xbox Game Trainer 1.5.0): EVERYTHING, every value of a save in a tree you can search, with the game's names where we know them.",
             "  •  Edit saves: compare two saves to see what changed, and make a new save from one (a free slot, everything at its most if you want).",
@@ -301,6 +306,11 @@ namespace VIctoryLauncher
         };
 
         static readonly string[] NewPt = {
+            "NA 0.3.62",
+            "  •  Editar saves (Xbox Game Trainer 1.6.0): escolhe qualquer valor em TUDO e ele diz o que é, o que guarda e a que aba pertence.",
+            "  •  O editor de saves e o trainer em seis línguas: English, Português, Français, Español, Deutsch, Italiano (menu no canto superior direito).",
+            "  •  FPS das médias dos jogadores contados só enquanto jogas: o tempo com o jogo em segundo plano ou um portátil na bateria fica de fora.",
+            "",
             "NA 0.3.61",
             "  •  Editar saves (Xbox Game Trainer 1.5.0): TUDO, todos os valores de um save numa árvore com pesquisa, com os nomes do jogo onde os conhecemos.",
             "  •  Editar saves: compara dois saves para ver o que mudou, e cria um save novo a partir de outro (um slot livre, tudo no máximo se quiseres).",
@@ -583,6 +593,11 @@ namespace VIctoryLauncher
         };
 
         static readonly string[] NewFr = {
+            "DANS LA 0.3.62",
+            "  •  Modifier les sauvegardes (Xbox Game Trainer 1.6.0) : choisissez n'importe quelle valeur dans TOUT et il dit ce que c'est, ce qu'elle contient et à quel onglet elle appartient.",
+            "  •  L'éditeur de sauvegardes et le trainer en six langues : English, Português, Français, Español, Deutsch, Italiano (menu en haut à droite).",
+            "  •  Les FPS des moyennes des joueurs comptés seulement pendant que vous jouez : le temps avec le jeu en arrière-plan ou un portable sur batterie est laissé de côté.",
+            "",
             "DANS LA 0.3.61",
             "  •  Modifier les sauvegardes (Xbox Game Trainer 1.5.0) : TOUT, chaque valeur d'une sauvegarde dans un arbre avec recherche, avec les noms du jeu quand nous les connaissons.",
             "  •  Comparer deux sauvegardes pour voir ce qui a changé, et créer une sauvegarde à partir d'une autre (un emplacement libre, tout au maximum si vous voulez).",

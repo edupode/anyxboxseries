@@ -699,6 +699,9 @@ namespace VIctoryLauncher
                 var line = new Regex(@"victory_gpu::host:\s+([0-9]+(?:\.[0-9]+)?) fps, [0-9.]+ ms/frame \(([0-9.]+) preparing.*?; ([0-9.]+) on the GPU.*?(\d+) draws/frame");
                 var stamp = new Regex(@"^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)");
                 DateTime first = DateTime.MinValue;
+                // Lines of time the game was not played (in the background, a laptop on battery) left out (FpsWatch.cs).
+                var played = PlayedAt();
+                int away = 0;
                 using (var f = new FileStream(log, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
                 using (var r = new StreamReader(f))
                 {
@@ -709,16 +712,19 @@ namespace VIctoryLauncher
                         var l = ansi.Replace(raw, "");
                         var m = line.Match(l);
                         if (!m.Success) continue;
+                        var ci = System.Globalization.CultureInfo.InvariantCulture;
+                        // The log's times are UTC (tracing), like FpsWatch's.
                         var t = stamp.Match(l);
-                        DateTime at;
-                        if (t.Success && DateTime.TryParse(t.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out at))
+                        DateTime at = DateTime.MinValue;
+                        bool timed = t.Success && DateTime.TryParse(t.Groups[1].Value, ci, System.Globalization.DateTimeStyles.AssumeUniversal | System.Globalization.DateTimeStyles.AdjustToUniversal, out at);
+                        if (timed)
                         {
                             if (first == DateTime.MinValue) first = at;
                             if ((at - first).TotalSeconds < 90) continue;
                         }
                         double v, c, g; int d;
-                        var ci = System.Globalization.CultureInfo.InvariantCulture;
                         if (!int.TryParse(m.Groups[4].Value, out d) || d < 1500) continue;
+                        if (timed && !played(at)) { away++; continue; }
                         if (double.TryParse(m.Groups[1].Value, System.Globalization.NumberStyles.Float, ci, out v) && v > 0 && v < 1000)
                         {
                             fps.Add(v);
@@ -744,7 +750,8 @@ namespace VIctoryLauncher
                 WriteSetting("fps_framegen", lastFrameGen ?? "off");
                 // Sent with the next hardware report, even on a day one was already sent.
                 WriteSetting("share_sent", "");
-                Log(string.Format(inv, L("This game: {0:0.0} FPS median, {1:0.0} in the slowest 5 %.", "Este jogo: {0:0.0} FPS de mediana, {1:0.0} nos 5 % mais lentos.", "Cette partie : {0:0.0} FPS médians, {1:0.0} dans les 5 % les plus lents."), median, low));
+                Log(string.Format(inv, L("This game: {0:0.0} FPS median, {1:0.0} in the slowest 5 %.", "Este jogo: {0:0.0} FPS de mediana, {1:0.0} nos 5 % mais lentos.", "Cette partie : {0:0.0} FPS médians, {1:0.0} dans les 5 % les plus lents."), median, low)
+                    + (away > 0 ? string.Format(inv, L(" ({0} s in the background or on battery left out.)", " ({0} s em segundo plano ou na bateria deixados de fora.)", " ({0} s en arrière-plan ou sur batterie laissées de côté.)"), away * 5) : ""));
             }
             catch (Exception) { }
         }

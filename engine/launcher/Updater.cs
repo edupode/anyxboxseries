@@ -23,7 +23,7 @@ namespace VIctoryLauncher
     {
         // This launcher's version; a release with a higher one is an update.
         // felicienradio's 0.3.1 with edupode's fixes: above 0.3.1, on edupode's release channel and key.
-        public const string Version = "0.3.61";
+        public const string Version = "0.3.62";
         // Where releases come from: felicienradio's repository (every launcher from 0.3.3 on) and edupode's
         // (from 0.3.28: felicienradio's releases stopped at HTTP 403 from 0.3.26 on, and 0.3.28 was published
         // from edupode's). The higher signed version of the two is the update.

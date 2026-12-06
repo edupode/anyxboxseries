@@ -4,6 +4,8 @@
 
 **Cheats for any VIctory build. Press F8 in the game.**
 
+**A save editor that explains every value · English, Português, Français, Español, Deutsch, Italiano**
+
 *Made by [edupode](https://github.com/edupode) · [Português](README.pt.md) · [Website](https://edupode.github.io/Xbox-game-trainer/)*
 
 [![Download](https://img.shields.io/github/v/release/edupode/Xbox-game-trainer?include_prereleases&label=download&style=for-the-badge&color=107c10)](https://github.com/edupode/Xbox-game-trainer/releases)
@@ -76,6 +78,13 @@ pick one):
   title of your choice and, if you leave the box on, every tab at its most. The original is not touched.
   🧪 Made and checked against the game's save format; not yet loaded from the game's menu: tell us if it does not
   show there.
+- **What each value is** (1.6.0): pick any value in Everything and the editor says what it is (the clock, a
+  character's bars and skills, the money, an inventory item, a car's record...), what kind of value it holds, which
+  part of the save and which tab it belongs to, and, for a value nobody has worked out yet, how to find out safely
+  (compare two saves). About 100 of the save's own keys and 20 of its parts are explained, plus every name the
+  editor knows; unnamed keys get a short label in the tree.
+- **Six languages** (1.6.0): English, Português, Français, Español, Deutsch and Italiano, picked from the menu at
+  the top right of the trainer and of the save editor (or `--lang fr`); every text of both windows is translated.
 - **Export JSON / Import JSON**: the whole save as a text file, to change anything else by hand and put it back.
 - A copy of the save goes to `%LOCALAPPDATA%\XboxGameTrainer\save-backups` before every change (**Backups** opens it).
 - Close the game first. Over $20,000 a character, load the save with the trainer on (see above).

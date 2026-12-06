@@ -166,11 +166,9 @@ namespace XboxGameTrainer
             Controls.Add(new PsLabel(App.L("Close the game first. A copy of the save is kept before every change.", "Fecha o jogo primeiro. Antes de cada mudança fica uma cópia do save."), Ps.Ui(10f), Ps.Muted) { Location = new Point(40, 72) });
 
             // The language, top right.
-            var en = new PsButton("English", !App.Pt) { Width = 104, Height = 36, Font = Ps.Semi(9f), Location = new Point(ClientSize.Width - 252, 26) };
-            var pt = new PsButton("Português", App.Pt) { Width = 112, Height = 36, Font = Ps.Semi(9f), Location = new Point(ClientSize.Width - 144, 26) };
-            en.Click += (s, e) => Language(false);
-            pt.Click += (s, e) => Language(true);
-            Controls.Add(en); Controls.Add(pt);
+            var lang = App.LangButton(Language);
+            lang.Location = new Point(ClientSize.Width - 32 - lang.Width, 26);
+            Controls.Add(lang);
 
             // The keys (a line when ready, a card with two buttons when not).
             keyState = new PsLabel("", Ps.Ui(9.5f), Ps.Muted) { AutoSize = false, Location = new Point(40, 100), Size = new Size(1040, 22) };
@@ -249,11 +247,11 @@ namespace XboxGameTrainer
             ResumeLayout();
         }
 
-        void Language(bool pt)
+        void Language(string code)
         {
-            if (App.Pt == pt) return;
-            App.Pt = pt;
-            App.Set("lang", pt ? "pt" : "en");
+            if (App.Lang == code) return;
+            App.Lang = code;
+            App.Set("lang", code);
             var dir = slot != null ? slot.Dir : startDir;
             int tab = tabs != null ? tabs.Selected : 0;
             Build();

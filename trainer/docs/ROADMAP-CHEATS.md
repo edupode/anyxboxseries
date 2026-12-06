@@ -40,9 +40,13 @@ pictures, before it is called working.
    1.5.0 (6 Dec 2026): **Everything**, every value of a save in a searchable tree (set, copy or remove a list
    item, undo), with the game's hashed names shown where known (513 names; 556 values named in a test save);
    **Compare with another save**; and **New save from this one** (a free SARC0001-0014 slot, the tabs at their most
-   if asked). Checked on two saves by `testsun.cmd` (every path found back, export/import identical, the new
+   if asked). Checked on two saves by `tests
+un.cmd` (every path found back, export/import identical, the new
    slot decodes to the save with its title, folder, header and manifest as the engine writes them); the new slot
-   is not yet loaded from the game's menu. Story missions are next: what changes between saves before and after
+   is not yet loaded from the game's menu.
+   1.6.0 (6 Dec 2026): **What this is** in Everything: every value explained (what it is, its kind, its part of the
+   save and tab; about 100 keys and 20 parts known), and **six languages** (EN, PT, FR, ES, DE, IT; 436 texts each,
+   from `tests/lang.py`). Story missions are next: what changes between saves before and after
    a mission, found with Compare.
 6. Lucia unlocked; locks opened in one press; trackers off cars as if they were the player's; unlock all.
 7. Easter eggs as built-in places (coordinates checked in a game each).

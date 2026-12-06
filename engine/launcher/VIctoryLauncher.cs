@@ -3155,6 +3155,7 @@ namespace VIctoryLauncher
                     if (warmFirst) WarmWithBar(log);
                     if (ClosingNow()) return;
                     var started = DateTime.Now;
+                    ClearPlay();
                     Process p;
                     int code;
                     // The game may end asking to be started again (RestartExitCode): the first start of a new
@@ -3164,6 +3165,8 @@ namespace VIctoryLauncher
                         p = Start("run \"" + game + "\" --console " + ConsoleProfile + " --execute", log);
                         gameProc = p; gameHadWindow = false; windowGone = null; Anim.GameRunning = true;
                         WatchStart(log, p);
+                        // Whether the player is in the game, for its FPS (FpsWatch.cs).
+                        WatchPlay(p);
                         // From here the game's own state keeps PLAY off (RUNNING), not the launcher's task,
                         // so a game that ends badly never leaves PLAY waiting.
                         Busy(false);

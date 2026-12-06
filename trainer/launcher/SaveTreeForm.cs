@@ -26,7 +26,7 @@ namespace XboxGameTrainer
 
         TreeView tree;
         TextBox find, value;
-        PsLabel where, info;
+        PsLabel where, info, explain;
         ListBox queue;
         ListView diffs;
         PsButton set, copy, remove, undo;
@@ -74,33 +74,37 @@ namespace XboxGameTrainer
             Controls.Add(tree);
 
             int x = 688;
-            where = new PsLabel("", Ps.Semi(10f), Ps.Text) { AutoSize = false, Location = new Point(x, 140), Size = new Size(490, 56) };
-            value = Box(490); value.Location = new Point(x, 200);
+            where = new PsLabel("", Ps.Semi(10f), Ps.Text) { AutoSize = false, Location = new Point(x, 140), Size = new Size(490, 40) };
+            // What the value is: SaveExplain, from what the editor's tabs know.
+            Controls.Add(new PsLabel(App.L("What this is", "O que é isto"), Ps.Semi(9f), Ps.Muted) { Location = new Point(x, 182) });
+            explain = new PsLabel("", Ps.Ui(9f), Ps.Text) { AutoSize = false, Location = new Point(x, 202), Size = new Size(490, 126) };
+            Controls.Add(explain);
+            value = Box(490); value.Location = new Point(x, 334);
             value.KeyDown += (s, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; Do("set"); } };
-            set = new PsButton(App.L("Set", "Mudar"), true) { Location = new Point(x - 4, 236) };
+            set = new PsButton(App.L("Set", "Mudar"), true) { Location = new Point(x - 4, 368) };
             set.Width = set.Fit(100);
-            copy = new PsButton(App.L("Copy item", "Copiar entrada"), false) { Location = new Point(set.Right + 6, 236) };
+            copy = new PsButton(App.L("Copy item", "Copiar entrada"), false) { Location = new Point(set.Right + 6, 368) };
             copy.Width = copy.Fit(130);
-            remove = new PsButton(App.L("Remove item", "Apagar entrada"), false) { Location = new Point(copy.Right + 6, 236) };
+            remove = new PsButton(App.L("Remove item", "Apagar entrada"), false) { Location = new Point(copy.Right + 6, 368) };
             remove.Width = remove.Fit(130);
             set.Click += (s, e) => Do("set");
             copy.Click += (s, e) => Do("copy");
             remove.Click += (s, e) => Do("remove");
             Controls.AddRange(new Control[] { where, value, set, copy, remove });
 
-            Controls.Add(new PsLabel(App.L("Changes waiting for \"Save the changes\"", "Mudanças à espera de \"Gravar as mudanças\""), Ps.Semi(10f), Ps.Muted) { Location = new Point(x, 290) });
-            queue = new ListBox { Location = new Point(x, 314), Size = new Size(490, 120), BackColor = Ps.Field, ForeColor = Ps.Text, BorderStyle = BorderStyle.None, Font = Ps.Ui(9f), IntegralHeight = false };
-            undo = new PsButton(App.L("Undo the last", "Desfazer a última"), false) { Location = new Point(x - 4, 438) };
+            Controls.Add(new PsLabel(App.L("Changes waiting for \"Save the changes\"", "Mudanças à espera de \"Gravar as mudanças\""), Ps.Semi(10f), Ps.Muted) { Location = new Point(x, 414) });
+            queue = new ListBox { Location = new Point(x, 438), Size = new Size(490, 70), BackColor = Ps.Field, ForeColor = Ps.Text, BorderStyle = BorderStyle.None, Font = Ps.Ui(9f), IntegralHeight = false };
+            undo = new PsButton(App.L("Undo the last", "Desfazer a última"), false) { Location = new Point(x - 4, 510) };
             undo.Width = undo.Fit(150);
             undo.Click += (s, e) => Undo();
             Controls.AddRange(new Control[] { queue, undo });
 
-            var cmp = new PsButton(App.L("Compare with another save...", "Comparar com outro save..."), false) { Location = new Point(x - 4, 486) };
+            var cmp = new PsButton(App.L("Compare with another save...", "Comparar com outro save..."), false) { Location = new Point(x - 4, 554) };
             cmp.Width = cmp.Fit(240);
             cmp.Click += (s, e) => Compare();
             diffs = new ListView
             {
-                Location = new Point(x, 532), Size = new Size(490, 224), View = View.Details, FullRowSelect = true, BackColor = Ps.Field, ForeColor = Ps.Text,
+                Location = new Point(x, 598), Size = new Size(490, 158), View = View.Details, FullRowSelect = true, BackColor = Ps.Field, ForeColor = Ps.Text,
                 BorderStyle = BorderStyle.None, Font = Ps.Ui(8.5f), HeaderStyle = ColumnHeaderStyle.Nonclickable, Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left,
             };
             diffs.Columns.Add(App.L("Value", "Valor"), 250);
@@ -144,7 +148,8 @@ namespace XboxGameTrainer
             string v = SaveTree.Shown(doc, n);
             if (n.Kind == TKind.Str) v = "\"" + (v.Length > 80 ? v.Substring(0, 80) + "…" : v) + "\"";
             var name = SaveTree.ValueName(doc, n);
-            return key + "    " + v + (name != null ? "  (" + name + ")" : "");
+            var what = n.Parent != null && n.Parent.Kind != TKind.Arr && SaveTree.Label(n.Key) == n.Key ? SaveExplain.Short(n) : null;
+            return key + (what != null ? " [" + what + "]" : "") + "    " + v + (name != null ? "  (" + name + ")" : "");
         }
 
         TreeNode Make(TNode n)
@@ -188,6 +193,7 @@ namespace XboxGameTrainer
             bool leaf = n != null && n.Kids == null;
             where.Text = n == null ? App.L("Pick a value in the tree.", "Escolhe um valor na árvore.") : SaveTree.Pretty(SaveTree.Path(n));
             value.Text = leaf ? SaveTree.Shown(doc, n) : "";
+            explain.Text = n == null ? "" : SaveExplain.Explain(doc, n);
             value.Enabled = set.Enabled = leaf;
             copy.Enabled = remove.Enabled = n != null && n.Parent != null && n.Parent.Kind == TKind.Arr && n.Parent.Parent != doc.Root;
             undo.Enabled = edits.Count > 0;
@@ -210,7 +216,7 @@ namespace XboxGameTrainer
             {
                 int i = (hit + step) % flat.Count;
                 var n = flat[i];
-                string key = n.Key != null ? SaveTree.Label(n.Key) : "";
+                string key = n.Key != null ? SaveTree.Label(n.Key) + " " + (SaveExplain.Short(n) ?? "") : "";
                 string v = n.Kids == null ? SaveTree.Shown(doc, n) : "";
                 string vn = n.Kids == null ? SaveTree.ValueName(doc, n) : null;
                 if (key.IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0 || v.IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0
