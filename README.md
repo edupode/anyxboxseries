@@ -22,7 +22,8 @@ GTA VI is playable on the edupode engine: walking and driving in story mode, wit
 
 **[Download Julia's Launcher](https://github.com/edupode/cold-project-vi/releases/latest)** ·
 **[Download Xbox Game Trainer](https://github.com/edupode/Xbox-game-trainer/releases/latest)** ·
-**[Discord](https://discord.gg/gtaport)**
+**[Discord](https://discord.gg/gtaport)** ·
+**[Roadmap](ROADMAP.md)**
 
 *Made and tested by edupode, one release at a time.*
 
@@ -109,6 +110,8 @@ Frame generation can show more frames on top (about 75 shown at 4X and 107 at 6X
 but it takes some rendered frames to do it. The goal is 30 rendered frames a second without it.
 
 Known issues: a GPU hang (0x887A0006) now and then; some plants and boats drawn neon green.
+
+What comes next, for the engine, the cheats and the save editor: [ROADMAP.md](ROADMAP.md) ([português](ROADMAP.pt.md)).
 
 ## 🖥️ The players' hardware
 
