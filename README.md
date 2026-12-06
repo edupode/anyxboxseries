@@ -1,12 +1,15 @@
 <div align="center">
 
-# AnyXboxSeries
+<img src="https://capsule-render.vercel.app/api?type=waving&height=190&color=0:107c10,50:5f6dff,100:ff5fa2&text=AnyXboxSeries&fontColor=ffffff&fontSize=58&fontAlignY=36&desc=GTA%20VI%20on%20PC%20%E2%80%94%20the%20edupode%20engine%2C%20F8%20cheats%20and%20a%20save%20editor&descAlignY=58&animation=fadeIn" alt="AnyXboxSeries - GTA VI on PC on the edupode engine" width="100%"/>
+
+<a href="#only-here-f8-cheats-and-a-save-editor"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1300&color=107C10&center=true&vCenter=true&width=720&lines=F8+cheats+built+in%3A+money%2C+cars%2C+weapons%2C+teleports;Save+editor%3A+every+one+of+~160%2C000+values%2C+explained;Compare+two+saves+or+make+a+new+one;NVIDIA+%7C+AMD+%7C+Intel%2C+4+GB+cards+included;The+edupode+engine%2C+based+on+VIctory;Engine+and+trainer+code+synced+here+every+3+hours;Made+and+tested+by+edupode" alt="What AnyXboxSeries has: F8 cheats, a save editor, NVIDIA, AMD and Intel, the edupode engine"/></a>
 
 **Our GTA VI on PC project, in one place: the edupode engine, Julia's Launcher, the F8 cheats and the save editor.**
 
 [![Julia's Launcher](https://img.shields.io/github/v/release/edupode/cold-project-vi?label=Julia%27s%20Launcher&style=for-the-badge&color=ff5fa2)](https://github.com/edupode/cold-project-vi/releases/latest)
 [![Xbox Game Trainer](https://img.shields.io/github/v/release/edupode/Xbox-game-trainer?label=Xbox%20Game%20Trainer&style=for-the-badge&color=107c10)](https://github.com/edupode/Xbox-game-trainer/releases/latest)
 ![Windows x64](https://img.shields.io/static/v1?label=Platform&message=Windows%20x64%20%7C%20Linux&color=1f6feb&style=for-the-badge)
+![NVIDIA | AMD | INTEL](https://img.shields.io/static/v1?label=GPU&message=NVIDIA%20%7C%20AMD%20%7C%20INTEL&color=76b900&style=for-the-badge)
 ![No game files](https://img.shields.io/static/v1?label=Game%20files&message=none&color=555&style=for-the-badge)
 
 **[Download Julia's Launcher](https://github.com/edupode/cold-project-vi/releases/latest)** ·
