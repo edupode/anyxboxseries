@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xbox Game Trainer — by edupode</title>
+<meta name="description" content="Cheats for any VIctory build. One click to install, F8 in the game. Made by edupode.">
+<meta property="og:title" content="Xbox Game Trainer — by edupode">
+<meta property="og:description" content="Cheats for any VIctory build. One click to install, F8 in the game.">
+<style>
+  :root {
+    --bg: #0e1016; --card: #171a24; --line: #2a2f40; --text: #e8eaf2; --muted: #969cb2;
+    --green: #107c10; --green-2: #5cd65c; --glow: rgba(92, 214, 92, .18);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  a { color: var(--green-2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; }
+  .brand { font-weight: 800; letter-spacing: .08em; color: var(--green-2); }
+  nav a { color: var(--muted); margin-left: 20px; font-size: 15px; }
+  .hero { padding: 88px 0 72px; text-align: center; background: radial-gradient(60% 70% at 50% 0%, var(--glow), transparent 70%); }
+  .hero h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.05; margin: 0 0 16px; letter-spacing: -.02em; }
+  .hero h1 span { color: var(--green-2); }
+  .hero p { color: var(--muted); font-size: 19px; max-width: 640px; margin: 0 auto 32px; }
+  .btn { display: inline-block; padding: 15px 30px; border-radius: 10px; font-weight: 700; font-size: 17px; }
+  .btn.main { background: var(--green); color: #fff; box-shadow: 0 8px 30px rgba(16, 124, 16, .35); }
+  .btn.main:hover { background: #138a13; text-decoration: none; }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); margin-left: 10px; }
+  .btn.ghost:hover { border-color: var(--green-2); text-decoration: none; }
+  .btn.discord { background: #5865F2; color: #fff; margin-left: 10px; }
+  .btn.discord:hover { background: #4752c4; text-decoration: none; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  td, th { text-align: left; padding: 12px 16px; border-top: 1px solid var(--line); font-size: 15px; }
+  th { color: var(--green-2); border-top: 0; }
+  td:first-child { font-weight: 700; white-space: nowrap; }
+  td:last-child { color: var(--muted); }
+  .key { display: inline-block; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; padding: 0 8px; font-weight: 700; font-family: Consolas, monospace; color: var(--text); background: var(--card); }
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 30px; margin: 0 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 32px; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: s; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--green); font-weight: 800; margin-bottom: 12px; }
+  .step b { display: block; margin-bottom: 4px; }
+  .step span { color: var(--muted); font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .card h3 { margin: 0 0 10px; font-size: 18px; color: var(--green-2); }
+  .card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+  .card li { margin: 3px 0; }
+  .credit { background: linear-gradient(135deg, rgba(16, 124, 16, .22), rgba(92, 214, 92, .06)); border: 1px solid #2f6b2f; border-radius: 14px; padding: 28px; }
+  .credit code { display: block; background: #0a0c11; border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin-top: 14px; color: var(--green-2); font-size: 15px; overflow-x: auto; }
+  .thanks { color: var(--muted); font-size: 15px; margin-top: 18px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14px; text-align: center; }
+  @media (max-width: 860px) { .steps, .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .steps, .grid { grid-template-columns: 1fr; } .btn.ghost { margin: 12px 0 0; } nav { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">XBOX GAME TRAINER</div>
+    <nav><a href="#install">Install</a><a href="#builds">Builds</a><a href="#cheats">Cheats</a><a href="#credits">Credits</a><a href="https://discord.gg/gtaport">Discord</a><a href="https://github.com/edupode/Xbox-game-trainer">GitHub</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Cheats in <span>one click.</span><br>Press <span>F8</span> in the game.</h1>
+    <p>A trainer for any VIctory build: invincibility, any vehicle, any weapon, teleports, noclip, chaos and more — installed for you, without changing your build.</p>
+    <a class="btn main" href="https://github.com/edupode/Xbox-game-trainer/releases">Download XboxGameTrainer.exe</a>
+    <a class="btn discord" href="https://discord.gg/gtaport">Join the Discord</a>
+    <a class="btn ghost" href="https://github.com/edupode/Xbox-game-trainer">Source on GitHub</a>
+    <p style="font-size:14px;margin-top:22px">Made by <a href="https://github.com/edupode">edupode</a> · Works with every VIctory build · Being tested: tell us how it goes on <a href="https://discord.gg/gtaport">Discord</a></p>
+  </div>
+</div>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install</h2>
+    <p class="lead">Run it once. It does the rest.</p>
+    <div class="steps">
+      <div class="step"><b>Download</b><span><a href="https://github.com/edupode/Xbox-game-trainer/releases">XboxGameTrainer.exe</a>, from the releases.</span></div>
+      <div class="step"><b>Run it</b><span>It finds your build and installs the cheats. Keep it open, or in the tray.</span></div>
+      <div class="step"><b>Play</b><span>Start your build as usual. The cheats go in by themselves.</span></div>
+      <div class="step"><b>Press <span class="key">F8</span></b><span>The cheats menu opens. <span class="key">Esc</span> closes it.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="builds">
+  <div class="wrap">
+    <h2>Any build</h2>
+    <p class="lead">Nothing of your build is changed: the trainer only adds the cheats.</p>
+    <table>
+      <tr><th>Your build</th><th>What the trainer does</th></tr>
+      <tr><td>Julia's Launcher 0.3.57+</td><td>The DLL goes in the mods folder beside victory.exe; the engine draws the F8 page.</td></tr>
+      <tr><td>NV, NV-Next, Foxhound</td><td>The DLL goes in %LOCALAPPDATA%ictory\mods, which these builds load by themselves.</td></tr>
+      <tr><td>Any other build</td><td>While the trainer is open, it puts the DLL in the game when it starts; the F8 page shows in a window over the game.</td></tr>
+      <tr><td>felicienradio's, older Julia's</td><td>They already have F8 cheats inside: left alone.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="cheats">
+  <div class="wrap">
+    <h2>What's in it</h2>
+    <p class="lead">Every cheat calls the game's own functions, checked before each call.</p>
+    <div class="grid">
+      <div class="card"><h3>Player</h3><ul><li>Invincible</li><li>Infinite ammo and stamina</li><li>Never wanted, or any wanted level</li><li>Run up to 2x</li><li>Noclip: fly through walls</li></ul></div>
+      <div class="card"><h3>Weapons</h3><ul><li>Give all weapons</li><li>Any of 93 weapons by name</li></ul></div>
+      <div class="card"><h3>Vehicles</h3><ul><li>Any of 327 vehicles by name</li><li>The game's 8 cheat cars</li><li>Repair, flip upright, boost</li><li>No damage</li></ul></div>
+      <div class="card"><h3>Teleport</h3><ul><li>To the map waypoint</li><li>10 m ahead, through walls</li><li>Save places and go back</li></ul></div>
+      <div class="card"><h3>World</h3><ul><li>Time of day, freeze time</li><li>Any weather</li><li>Slow motion</li><li>People and traffic density: fewer means more FPS</li></ul></div>
+      <div class="card"><h3>Chaos</h3><ul><li>Arm everyone</li><li>Riot, or everyone attacks you</li><li>Throw cars or people up</li><li>Clear the area</li></ul></div>
+    </div>
+    <p class="thanks">Plus a memory search to find and freeze any value the game shows, and named values from <code>cheats.txt</code>. When a game of another build closes, a log of it goes to edupode (your user name taken out; you can turn it off) to fix what breaks.</p>
+  </div>
+</section>
+
+<section id="credits">
+  <div class="wrap">
+    <div class="credit">
+      <h2>❤️ Using this work? Keep the credits.</h2>
+      <p>Xbox Game Trainer is <b>edupode's</b> work, free under the GPL-3.0 with one extra term: wherever you use it — your mod, your README, your release notes, your video — <b>credit edupode and link the repository</b>.</p>
+      <code>Xbox Game Trainer by edupode — https://github.com/edupode/Xbox-game-trainer</code>
+      <p class="thanks">The credits are part of the program: the F8 page, the overlay, the launcher and the log all show them. Built on VIper's map of the game's functions (Whiplash contribution, LGPL), rage.tools' native handler table, ScriptHook VI's NativeDB (CC BY 4.0) and the VIctory engine. Thank you all. <a href="https://github.com/edupode/Xbox-game-trainer/blob/main/CREDITS.md">Full credits</a>.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Xbox Game Trainer · made by <a href="https://github.com/edupode">edupode</a> · single player, on your own legally obtained copy of the game · no game files included · "Xbox" is a trademark of Microsoft; not affiliated with Microsoft or any game publisher · <a href="https://github.com/edupode/Xbox-game-trainer/blob/main/LEGAL.md">Legal</a> · <a href="https://discord.gg/gtaport">Discord</a> · <a href="https://github.com/edupode/Xbox-game-trainer/blob/main/LICENSE">GPL-3.0 + attribution</a></div>
+</footer>
+</body>
+</html>

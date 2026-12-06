@@ -1,0 +1,46 @@
+name: Sync from our repositories
+
+# engine/ from edupode/cold-project-vi (edupode), trainer/ from edupode/Xbox-game-trainer (main), and the players'
+# hardware averages from Julia's Launcher, into this repository. See .github/sync.py.
+
+on:
+  schedule:
+    - cron: "41 */3 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [sync]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch our repositories
+        run: |
+          git clone --quiet --depth 1 --branch edupode https://github.com/edupode/cold-project-vi.git "$RUNNER_TEMP/engine"
+          git clone --quiet --depth 1 https://github.com/edupode/Xbox-game-trainer.git "$RUNNER_TEMP/trainer"
+          git clone --quiet --depth 1 --branch main --filter=blob:none --sparse https://github.com/felicienradio/cold-project-vi.git "$RUNNER_TEMP/stats" || true
+          if [ -d "$RUNNER_TEMP/stats" ]; then git -C "$RUNNER_TEMP/stats" sparse-checkout set docs || true; fi
+
+      - name: Bring them in
+        run: |
+          python3 .github/sync.py \
+            --engine "$RUNNER_TEMP/engine" --engine-sha "$(git -C "$RUNNER_TEMP/engine" rev-parse HEAD)" \
+            --trainer "$RUNNER_TEMP/trainer" --trainer-sha "$(git -C "$RUNNER_TEMP/trainer" rev-parse HEAD)" \
+            --stats "$RUNNER_TEMP/stats/docs"
+
+      - name: Commit what changed
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Already up to date."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "Sync: engine $(git -C "$RUNNER_TEMP/engine" rev-parse --short HEAD), trainer $(git -C "$RUNNER_TEMP/trainer" rev-parse --short HEAD), hardware stats"
+          git push
