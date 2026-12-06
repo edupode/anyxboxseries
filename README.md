@@ -2,7 +2,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&height=190&color=0:107c10,50:5f6dff,100:ff5fa2&text=AnyXboxSeries&fontColor=ffffff&fontSize=58&fontAlignY=36&desc=GTA%20VI%20on%20PC%20%E2%80%94%20the%20edupode%20engine%2C%20F8%20cheats%20and%20a%20save%20editor&descAlignY=58&animation=fadeIn" alt="AnyXboxSeries - GTA VI on PC on the edupode engine" width="100%"/>
 
-<a href="#only-here-f8-cheats-and-a-save-editor"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1300&color=107C10&center=true&vCenter=true&width=720&lines=F8+cheats+built+in%3A+money%2C+cars%2C+weapons%2C+teleports;Save+editor%3A+every+one+of+~160%2C000+values%2C+explained;Compare+two+saves+or+make+a+new+one;NVIDIA+%7C+AMD+%7C+Intel%2C+4+GB+cards+included;The+edupode+engine%2C+based+on+VIctory;Engine+and+trainer+code+synced+here+every+3+hours;Made+and+tested+by+edupode" alt="What AnyXboxSeries has: F8 cheats, a save editor, NVIDIA, AMD and Intel, the edupode engine"/></a>
+<a href="#only-here-f8-cheats-and-a-save-editor"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1300&color=107C10&center=true&vCenter=true&width=720&lines=F8+cheats+built+in%3A+money%2C+cars%2C+weapons%2C+teleports;Save+editor%3A+every+one+of+~160%2C000+values%2C+explained;Six+languages%3A+EN%2C+PT%2C+FR%2C+ES%2C+DE%2C+IT;Compare+two+saves+or+make+a+new+one;NVIDIA+%7C+AMD+%7C+Intel%2C+4+GB+cards+included;The+edupode+engine%2C+based+on+VIctory;Engine+and+trainer+code+synced+here+every+3+hours;Made+and+tested+by+edupode" alt="What AnyXboxSeries has: F8 cheats, a save editor, NVIDIA, AMD and Intel, the edupode engine"/></a>
 
 **Our GTA VI on PC project, in one place: the edupode engine, Julia's Launcher, the F8 cheats and the save editor.**
 
@@ -72,6 +72,9 @@ In Julia's Launcher (Hardware & ID > **Edit saves**) or the trainer's own window
   (challenges, awards, the 62 cheats) and the world (collectibles, map places, robberies, time, the map).
 - **Everything**: every one of a save's ~160,000 values in a tree you can search, with the game's names wherever we
   know them. Change a value, copy or remove a list item, undo.
+- **What this is**: pick any value and the editor says what it is, what it holds and which tab it belongs to; for a
+  value nobody has worked out yet, how to find out safely.
+- **Six languages**: English, Português, Français, Español, Deutsch and Italiano.
 - **Compare two saves**: every value that differs, to see exactly what a mission or a purchase changed.
 - **New save from this one**: a new slot made from your save, with every tab at its most if you want.
 - A backup before every change.
@@ -82,25 +85,25 @@ Most of the time went into testing: in the running game, on real saves, and in t
 
 | | |
 |---|---|
-| 🚀 **62 launcher releases in 10 days** | Julia's Launcher 0.3.0 (27 November 2026) to 0.3.61 (6 December 2026), each one built and published with notes on what it changed |
+| 🚀 **63 launcher releases in 10 days** | Julia's Launcher 0.3.0 (27 November 2026) to 0.3.62 (6 December 2026), each one built and published with notes on what it changed |
 | 🛠️ **244 of the 504 engine commits** | on the engine's `edupode` branch since 26 November |
 | 🎮 **Cheats traced in the running game** | money, health, ammo, cars and the rest found in the game's memory and tried in the game before they shipped; the health cheat checked in three separate runs |
 | 💾 **The save editor tried on real saves** | each value read, changed, written back and read again across a save's ~160,000 values, with a check that the edited save still decodes the same |
 | 📈 **FPS measured, not guessed** | 8-minute walks outdoors, engines run in turns on the same laptop, only the frames the game rendered counted |
 | 🖼️ **Screenshots in every game test** | faces, hair, water and streets looked at, not only the frame rate |
-| 🧪 **7 Xbox Game Trainer releases in 6 days** | from the first test build on 1 December to 1.5.0 on 6 December |
+| 🧪 **8 Xbox Game Trainer releases in 6 days** | from the first test build on 1 December to 1.6.0 on 6 December |
 
 ## 📈 Where it stands (6 December 2026)
 
-**[Julia's Launcher 0.3.61](https://github.com/edupode/cold-project-vi/releases/latest)** with Xbox Game Trainer
-1.5.0. Measured on an NVIDIA RTX 5070 Ti Laptop GPU, walking outdoors, frames the game rendered (frame generation not
+**[Julia's Launcher 0.3.62](https://github.com/edupode/cold-project-vi/releases/latest)** with Xbox Game Trainer
+1.6.0. Measured on an NVIDIA RTX 5070 Ti Laptop GPU, walking outdoors, frames the game rendered (frame generation not
 counted), runs of each engine taken in turns:
 
 | Engine | Median | Series |
 |---|---|---|
 | 0.3.59 | 18.6 and 19.5 FPS | 8-minute walks, warm caches |
 | 0.3.60 before its last port | 21.4 and 22.3 FPS | the same series |
-| 0.3.60 as released (0.3.61 the same) | 42.9 and 41.6 ms a frame (23-24 FPS) | a later series |
+| 0.3.60 as released (0.3.61 and 0.3.62 the same) | 42.9 and 41.6 ms a frame (23-24 FPS) | a later series |
 
 Frame generation can show more frames on top (about 75 shown at 4X and 107 at 6X on the same laptop, one run each),
 but it takes some rendered frames to do it. The goal is 30 rendered frames a second without it.
