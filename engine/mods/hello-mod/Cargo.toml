@@ -1,0 +1,11 @@
+[package]
+name = "hello-mod"
+version = "0.1.0"
+edition = "2024"
+description = "An example VIctory mod: a switch and an action in the F8 menu. Build: cargo build --release, then copy target/release/hello_mod.dll into the mods folder beside victory.exe."
+
+[lib]
+crate-type = ["cdylib"]
+
+# Not part of the engine's workspace.
+[workspace]

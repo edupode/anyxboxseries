@@ -1,0 +1,11 @@
+[package]
+name = "victory-mod-api"
+description = "The table the engine hands each mod DLL (victory_mod_init): shared by the engine and the mods."
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]

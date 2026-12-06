@@ -1,0 +1,20 @@
+[package]
+name = "victory-cheats"
+description = "Xbox Game Trainer by edupode: the F8 cheats menu (trainer, memory search, cheats table) as a DLL for any VIctory build."
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "victory_cheats"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+victory-mod-api.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Security", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Kernel", "Win32_System_SystemServices", "Win32_System_ProcessStatus", "Win32_System_Diagnostics_Debug", "Win32_System_LibraryLoader", "Win32_System_Memory", "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging"] }

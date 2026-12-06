@@ -1,0 +1,9 @@
+# VIctory cheats table: copy this file into the mods folder beside victory.exe
+# (%LOCALAPPDATA%\VIctory\app\mods for the launcher's game). F8 lists the lines by name.
+# name | whole|decimal|byte | path [| value: a switch that writes it every frame]
+#
+# Jason's health (200 is full). Found 30/11/2026 from the stash save, Jason at home; the path
+# held across three separate games. Not yet checked outdoors, with Lucia, or after other missions.
+Health          | decimal | [[image+7c17ba0]+120]+130
+Infinite health | decimal | [[image+7c17ba0]+120]+130 | 200
+Max health      | decimal | [[image+7c17ba0]+120]+12c

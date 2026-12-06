@@ -1,0 +1,28 @@
+# Xbox Game Trainer, by edupode: https://github.com/edupode/Xbox-game-trainer
+# The cheats DLL (crates/victory-cheats) and the mod API it speaks (crates/victory-mod-api).
+# Build everything with build.cmd (the DLL with cargo, then the launcher with Windows' own C# compiler).
+
+[workspace]
+resolver = "3"
+members = ["crates/victory-cheats", "crates/victory-mod-api"]
+
+[workspace.package]
+version = "1.5.0"
+authors = ["edupode (https://github.com/edupode)"]
+edition = "2024"
+rust-version = "1.88"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/edupode/Xbox-game-trainer"
+publish = false
+
+[workspace.dependencies]
+victory-mod-api = { path = "crates/victory-mod-api" }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+windows-sys = "0.61.2"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "unwind"

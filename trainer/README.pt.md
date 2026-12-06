@@ -1,0 +1,143 @@
+<div align="center">
+
+# 🎮 Xbox Game Trainer
+
+**Cheats para qualquer build VIctory. No jogo, carrega F8.**
+
+*Feito por [edupode](https://github.com/edupode) · [English](README.md) · [Site](https://edupode.github.io/Xbox-game-trainer/)*
+
+[![Descarregar](https://img.shields.io/github/v/release/edupode/Xbox-game-trainer?include_prereleases&label=descarregar&style=for-the-badge&color=107c10)](https://github.com/edupode/Xbox-game-trainer/releases)
+[![Discord](https://img.shields.io/badge/discord-gtaport-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/gtaport)
+[![Licença: GPL-3.0 + créditos](https://img.shields.io/badge/licen%C3%A7a-GPL--3.0%20%2B%20cr%C3%A9ditos-5cd65c?style=for-the-badge)](LICENSE)
+
+</div>
+
+---
+
+## Instalar com um clique
+
+1. Descarrega o **`XboxGameTrainer.exe`** das [versões](https://github.com/edupode/Xbox-game-trainer/releases) e abre-o.
+2. Pronto. Ele encontra a tua build, instala os cheats e procura atualizações. Deixa-o aberto (ou na bandeja) e abre o jogo como sempre.
+3. No jogo, carrega **F8**.
+
+Funciona com todas as builds VIctory, sem mudar nenhum ficheiro da build:
+
+| A tua build | O que o trainer faz |
+|---|---|
+| **Julia's Launcher** 0.3.57 ou mais recente | Põe o `victory_cheats.dll` na pasta `mods` ao lado do `victory.exe`; o motor desenha a página F8. |
+| **NV, NV-Next, Foxhound** | Põe a DLL em `%LOCALAPPDATA%\victory\mods`, que estas builds carregam sozinhas. |
+| **Qualquer outra** (Hydra, DexNom, low-end, XEN...) | Enquanto o trainer está aberto, mete a DLL no jogo quando ele abre. A DLL encontra o jogo e desenha a página F8 numa janela sua por cima. |
+| A do felicienradio, ou o Julia's Launcher antes da 0.3.57 | Já têm cheats F8 lá dentro: ficam como estão. |
+
+> O botão **Desinstalar** da mesma janela tira a DLL de todas as pastas onde a pôs.
+
+> 🧪 **Em teste.** Esta versão foi compilada e ainda não foi experimentada em todas as builds. Se algo correr mal, diz-nos no [Discord](https://discord.gg/gtaport) ou abre uma [issue](https://github.com/edupode/Xbox-game-trainer/issues).
+
+## O que tem
+
+| Secção | Cheats |
+|---|---|
+| **Dinheiro** | **Até $50.000.000 no bolso** (escreve a quantia, ou +$1.000.000), fica nos saves · com menos tira dinheiro |
+| **Jogador** | Invencível · munição infinita · stamina infinita · nunca procurado · correr até 2x · curar já · nível de procurado 0-6 · noclip (voar através das paredes) · nunca cair · invisível · respirar debaixo de água · super salto · curar depressa · bêbado · sem gravidade · ninguém liga a ti · secar · cancelar as denúncias à polícia |
+| **Armas** | Todas as armas · qualquer arma pelo nome (93) |
+| **Veículos** | Qualquer veículo pelo nome (327) · os 8 carros dos cheats do jogo · reparar · endireitar · impulso · sem danos · pneus à prova de bala · carro repara-se sozinho · carro mais rápido · carro inquebrável (sem mossas) · carro sempre limpo · este carro passa a ser teu · destrancar os carros à volta |
+| **Teleporte** | Para o ponto marcado no mapa · 10 m em frente · gravar sítios e voltar a eles · caixa do correio e cofre de casa e um esconderijo de produto para cada jogador |
+| **Mundo** | Hora do dia · parar o tempo · qualquer tempo (meteorologia) · câmara lenta · **densidade de pessoas e trânsito** (menos = mais FPS) · apagar os fogos à volta |
+| **Caos** | Armar toda a gente · motim · todos contra ti · atirar carros ou pessoas ao ar · limpar a zona · guarda-costas · rebentar os carros à volta · explosão à frente · rebentar as cabeças à volta · as pessoas fogem de ti |
+| **Memória** | Procurar um valor na memória do jogo, guardá-lo, mudá-lo, congelá-lo · valores com nome do `cheats.txt` |
+
+Teclas: **Cima/Baixo** escolhe, **Enter** faz, **Esquerda/Direita** muda um valor, **letras** saltam nas listas, **Page Up/Down** de dez em dez, **Esc** ou **F8** fecha.
+
+### Sobre o dinheiro
+
+- O dinheiro vai logo para o bolso e podes gastá-lo; o HUD mostra o novo valor na próxima apanha ou no próximo load.
+- O jogo corta o bolso a **$20.000** quando carrega um save. O trainer tira esse limite quando o jogo arranca, por isso **tem o trainer ligado quando carregares um save com mais**: sem ele, o bolso volta a $20.000.
+- **$50.000.000 por caixa no máximo** (bolso, esconderijo, conta). O jogo soma o dinheiro em números de 32 bits: com limites mais altos (a 1.2.0 e a 1.3.0 usavam 999.999.999) o banco mostrava um limite da conta negativo. Um save com mais fica com $50.000.000 quando carrega com a 1.3.1.
+
+## Editor de saves
+
+O botão **Editor de saves** do launcher abre os teus saves (encontra sozinho as pastas de saves do jogo, ou escolhes
+uma):
+
+- **Dinheiro**: o dinheiro de cada personagem no bolso e guardado em casa, com a quantia que quiseres até $50.000.000.
+- **Lucia / Jason** (1.4.0): níveis, as barras de vida, estamina, combate e foco, habilidades e especiais.
+- **Armas**: munição cheia e os tipos que faltam, todas as armas verificadas, acabamentos, peças extra.
+- **Roupa**: todas as peças que o jogo já escreveu num save; conjuntos guardados (experimental).
+- **Carros**: todas as garagens, turbo, transmissão e nitro nos carros estacionados.
+- **Progresso** e **Mundo**: desafios, prémios, acrobacias, meditação, atividades, os 62 cheats, colecionáveis,
+  lugares do mapa, assaltos, aros, ginásios e o compêndio.
+- Estas abas baseiam-se no [Save Garage](https://github.com/NotHGM/save-garage) do NotHGM (GPL-3.0). Um save editado carregou no
+  jogo no nosso teste; avisa-nos se algum não carregar.
+- **Tudo (todos os valores)** (1.5.0): os cerca de 160.000 valores de um save numa árvore, com pesquisa; os nomes
+  do jogo (em hash) aparecem onde o editor os conhece (513 nomes, p. ex. `bank_checking`). Muda um valor, copia ou
+  apaga uma entrada de uma lista, desfaz, e **Comparar com outro save** mostra o que mudou entre dois saves (duplo
+  clique numa linha para ir lá). As mudanças são escritas com as das abas em **Gravar as mudanças**.
+- **Novo save a partir deste** (1.5.0): cria um slot novo (SARC0001 a SARC0014, um livre) a partir do save aberto,
+  com o título que quiseres e, se deixares a caixa ligada, todas as abas no máximo. O original fica como estava.
+  🧪 Feito e verificado contra o formato de saves do jogo; ainda não carregado no menu do jogo: avisa-nos se não
+  aparecer lá.
+- **Exportar JSON / Importar JSON**: o save inteiro num ficheiro de texto, para mudar o resto à mão e voltar a pô-lo.
+- Antes de cada mudança fica uma cópia do save em `%LOCALAPPDATA%\XboxGameTrainer\save-backups` (**Cópias** abre-a).
+- Fecha o jogo primeiro. Com mais de $20.000 por personagem, carrega o save com o trainer ligado (ver acima).
+- As chaves dos saves não vêm com o trainer: da primeira vez, **Descarregar o ficheiro das chaves** vai buscar o
+  ficheiro onde um terceiro as publica e verifica-o, ou **Carregar um ficheiro de chaves** usa uma cópia que tenhas.
+
+## Logs do jogo
+
+Quando um jogo de outra build fecha, o trainer envia ao edupode uma log dele: as peças do PC, que build, quanto tempo
+correu e como acabou, e o fim das logs do jogo e do trainer, sem o teu nome de utilizador. É assim que descobrimos o
+que falha em PCs e builds que não temos. Nunca os teus ficheiros, saves ou IP. Pergunta da primeira vez, e a caixa na
+janela desliga-as.
+
+## Compilar tu mesmo
+
+Precisas do [Rust](https://rustup.rs) (com as ferramentas de C++ do Visual Studio) no Windows. Depois:
+
+```
+git clone https://github.com/edupode/Xbox-game-trainer
+cd Xbox-game-trainer
+build.cmd
+```
+
+O `build.cmd` compila a DLL (`crates/victory-cheats`) com o cargo e o `XboxGameTrainer.exe` (`launcher/`) com o
+compilador de C# que vem com o Windows, com a DLL lá dentro. O GitHub Actions faz o mesmo em cada push
+([build.yml](.github/workflows/build.yml)).
+
+| Pasta | O quê |
+|---|---|
+| [`crates/victory-cheats`](crates/victory-cheats) | A DLL: trainer, pesquisa de memória, página F8, a janela por cima e o arranque sozinho para builds sem a API de mods 2 |
+| [`crates/victory-mod-api`](crates/victory-mod-api) | A API de mods versão 2 do VIctory (`victory_mod_init`), partilhada com o motor do Julia's Launcher |
+| [`launcher`](launcher) | O launcher de um clique (C#, .NET Framework 4) |
+
+## ❤️ Créditos: mantém-nos, por favor
+
+Isto é trabalho do **edupode**. Podes usar, mudar e partilhar segundo a [licença](LICENSE),
+**desde que dês os créditos ao edupode e ponhas o link deste repositório** onde o usares (README, notas da versão,
+página do mod, descrição do vídeo):
+
+```
+Xbox Game Trainer by edupode — https://github.com/edupode/Xbox-game-trainer
+```
+
+Os créditos fazem parte do programa: a página F8, a janela por cima, o launcher e a log mostram-nos. Versões que os
+tirem violam a licença (secção 7(b)).
+
+Também assenta no trabalho de outras pessoas, creditadas em [CREDITS.md](CREDITS.md): o mapa das funções do jogo do
+VIper (contribuição Whiplash, LGPL), a tabela de nativas do rage.tools, a NativeDB do ScriptHook VI (CC BY 4.0) e o motor VIctory.
+
+## Aviso legal
+
+Este repositório e as versões não têm ficheiros de nenhum jogo, nem nada extraído de um jogo: só o nosso código. Precisas
+da tua **própria cópia legal** do jogo; este projeto não fornece nenhuma nem ajuda a obtê-la. Só para um jogador.
+"Xbox" é uma marca da Microsoft; os outros nomes pertencem aos seus donos. Sem ligação nem aprovação da Microsoft ou de
+qualquer editora de jogos. Titulares de direitos: vejam o [LEGAL.md](LEGAL.md) para nos contactar.
+
+## Comunidade
+
+Dúvidas, bugs, ideias: **[discord.gg/gtaport](https://discord.gg/gtaport)**.
+
+## Bom saber
+
+- Só para um jogador, na tua própria cópia do jogo.
+- Alguns cheats ainda estão em teste (marcados "being tested" no menu).
+- Os antivírus às vezes desconfiam de trainers, porque mudam a memória de um jogo e lhe metem uma DLL. O código está todo aqui.
