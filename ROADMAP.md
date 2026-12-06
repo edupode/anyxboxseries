@@ -65,7 +65,7 @@ editor, written, read back and loaded.
 |---|---|---|
 | C1 | **DEV section**: coordinates and heading on screen, teleport to typed coordinates, copy where you are, free camera, hide the HUD (photo mode), screen filters (the game's time-cycle modifiers), load closed interiors, what is under the crosshair (model, owner, health) | Each one seen in a picture |
 | C2 | **Native console**: call any script native by name (the NativeDB names we already use) with typed arguments, results shown; a list of favourites | A native's result checked against the game |
-| C3 | **All 62 of the game's own cheats** in F8, by name. Mapped 6 Dec ([GAME-CHEATS.md](https://github.com/edupode/Xbox-game-trainer/blob/main/docs/GAME-CHEATS.md)): this build's own table has 16 entries (14 effects) and none of the final game's 62 ids is in its code, so the list calls the game where it can and our own code elsewhere: 4 in the game's table, 6 in F8, 26 close, 26 to do | Each cheat's effect seen |
+| C3 | **All 62 of the game's own cheats** in F8, by name. Mapped 6 Dec ([GAME-CHEATS.md](https://github.com/edupode/Xbox-game-trainer/blob/main/docs/GAME-CHEATS.md)): this build's own table has 16 entries (14 effects) and none of the final game's 62 ids is in its code, so the list calls the game where it can and our own code elsewhere: 4 in the game's table, 6 in F8, 27 close, 25 to do. The F8 GAME CHEATS line with all 62 is in the trainer's main branch (6 Dec), out with 1.7.0 | Each cheat's effect seen |
 | C4 | **Switch between Lucia and Jason** anywhere; wear a saved outfit; paint and tune the car you are in; spawn people and animals by name | Pictures |
 | C5 | **Hotkeys** for any F8 line, cheat presets, and an on-screen list of what is on | Kept across games |
 | C6 | **Tuning switches**: the game's wanted, crime and flee tuning, and more people and cars on strong PCs, as data overrides | The game reads them (log) and behaves so |
@@ -75,7 +75,7 @@ editor, written, read back and loaded.
 | # | What | Check |
 |---|---|---|
 | D1 | **Story missions**: find each mission's flags with Compare on saves taken before and after it, then a Missions tab to mark one done or play it again | The game loads the save at the right point |
-| D2 | **Where you start**: put the save's start point (the start part already holds x, y, z and the interior) on a named place or typed coordinates | The game loads there, outdoors and indoors |
+| D2 | **Where you start**: in the trainer's main branch (6 Dec), out with 1.7.0 as experimental. The World tab puts the start point on a place (home, the stash, your own F8 places) or typed x y z; the save keeps it twice (the start part and the player's position) and both are written, nothing else; the harness checks it | The game loads there, outdoors and indoors |
 | D3 | **Cars**: decode the vehicle record bytes (model, colours, parts) so any car can be put in a garage | The car is there in the game |
 | D4 | **Wardrobe by name**: every piece and outfit by its in-game name, tattoos and hair if the save holds them | Names match the game |
 | D5 | **Names everyone shares**: done in the trainer's main branch (6 Dec), out with 1.7.0. [names/save-names.txt](https://github.com/edupode/Xbox-game-trainer/blob/main/names/save-names.txt) is read when Everything opens; "Suggest a name..." makes a line from what you know (checked against the hash when it is the game's name), shows it at once and opens an issue | A new name shows on another PC |

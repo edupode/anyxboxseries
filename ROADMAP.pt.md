@@ -65,7 +65,7 @@ relido e carregado.
 |---|---|---|
 | C1 | **Secção DEV**: coordenadas e direção no ecrã, teleporte para coordenadas escritas, copiar onde estás, câmara livre, esconder o HUD (modo foto), filtros de ecrã (os modificadores de time-cycle do jogo), abrir interiores fechados, o que está na mira (modelo, dono, vida) | Cada um visto numa imagem |
 | C2 | **Consola de nativas**: chamar qualquer nativa de script pelo nome (os nomes da NativeDB que já usamos) com argumentos escritos, e ver o resultado; uma lista de favoritas | O resultado comparado com o jogo |
-| C3 | **Os 62 cheats do próprio jogo** no F8, pelo nome. Mapeados a 6 dez ([GAME-CHEATS.md](https://github.com/edupode/Xbox-game-trainer/blob/main/docs/GAME-CHEATS.md)): a tabela desta build tem 16 entradas (14 efeitos) e nenhum dos 62 ids do jogo final está no seu código, por isso a lista chama o jogo onde dá e o nosso código no resto: 4 na tabela do jogo, 6 já no F8, 26 quase, 26 por fazer | O efeito de cada um visto |
+| C3 | **Os 62 cheats do próprio jogo** no F8, pelo nome. Mapeados a 6 dez ([GAME-CHEATS.md](https://github.com/edupode/Xbox-game-trainer/blob/main/docs/GAME-CHEATS.md)): a tabela desta build tem 16 entradas (14 efeitos) e nenhum dos 62 ids do jogo final está no seu código, por isso a lista chama o jogo onde dá e o nosso código no resto: 4 na tabela do jogo, 6 já no F8, 27 quase, 25 por fazer. A linha GAME CHEATS do F8 com os 62 está no ramo main do trainer (6 dez), sai com a 1.7.0 | O efeito de cada um visto |
 | C4 | **Trocar entre a Lucia e o Jason** em qualquer lado; vestir um conjunto guardado; pintar e afinar o carro onde estás; criar pessoas e animais pelo nome | Imagens |
 | C5 | **Teclas de atalho** para qualquer linha do F8, conjuntos de cheats, e uma lista no ecrã do que está ligado | Guardado entre jogos |
 | C6 | **Interruptores de afinação**: as tabelas de procurado, crime e fuga do jogo, e mais pessoas e carros em PCs fortes, como dados sobrepostos | O jogo lê-os (log) e comporta-se assim |
@@ -75,7 +75,7 @@ relido e carregado.
 | # | O quê | Verificação |
 |---|---|---|
 | D1 | **Missões da história**: descobrir as marcas de cada missão com Comparar em saves de antes e depois dela, e depois uma aba Missões para marcar uma como feita ou jogá-la de novo | O jogo carrega o save no ponto certo |
-| D2 | **Onde começas**: pôr o ponto de início do save (a parte do início já guarda x, y, z e o interior) num sítio com nome ou em coordenadas escritas | O jogo carrega lá, na rua e dentro de casa |
+| D2 | **Onde começas**: no ramo main do trainer (6 dez), sai com a 1.7.0 como experimental. A aba Mundo põe o ponto de início num sítio (casa, o esconderijo, os teus sítios do F8) ou em x y z escritos; o save guarda-o duas vezes (a parte do início e a posição do jogador) e as duas são escritas, mais nada; o harness verifica | O jogo carrega lá, na rua e dentro de casa |
 | D3 | **Carros**: decifrar os bytes do registo de cada veículo (modelo, cores, peças) para pôr qualquer carro numa garagem | O carro está lá no jogo |
 | D4 | **Roupa pelo nome**: cada peça e conjunto pelo nome do jogo, tatuagens e cabelo se o save os tiver | Os nomes batem com o jogo |
 | D5 | **Nomes partilhados por todos**: feito no ramo main do trainer (6 dez), sai com a 1.7.0. O [names/save-names.txt](https://github.com/edupode/Xbox-game-trainer/blob/main/names/save-names.txt) é lido ao abrir Tudo; "Sugerir um nome..." faz uma linha com o que sabes (verificada contra o hash quando é o nome do jogo), mostra-a logo e abre uma issue | Um nome novo aparece noutro PC |
