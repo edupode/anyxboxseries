@@ -6,11 +6,19 @@
 
 **Our GTA VI on PC project, in one place: the edupode engine, Julia's Launcher, the F8 cheats and the save editor.**
 
+| 📦 Loads | 🎬 Boots | 📋 Menu | 🌴 World | 🎮 Playable |
+|:-:|:-:|:-:|:-:|:-:|
+| ✅ | ✅ | ✅ | ✅ | ✅ |
+
+GTA VI is playable on the edupode engine: walking and driving in story mode, with saves, at about 23 rendered FPS on an RTX 5070 Ti Laptop GPU.
+
 [![Julia's Launcher](https://img.shields.io/github/v/release/edupode/cold-project-vi?label=Julia%27s%20Launcher&style=for-the-badge&color=ff5fa2)](https://github.com/edupode/cold-project-vi/releases/latest)
 [![Xbox Game Trainer](https://img.shields.io/github/v/release/edupode/Xbox-game-trainer?label=Xbox%20Game%20Trainer&style=for-the-badge&color=107c10)](https://github.com/edupode/Xbox-game-trainer/releases/latest)
 ![Windows x64](https://img.shields.io/static/v1?label=Platform&message=Windows%20x64%20%7C%20Linux&color=1f6feb&style=for-the-badge)
 ![NVIDIA | AMD | INTEL](https://img.shields.io/static/v1?label=GPU&message=NVIDIA%20%7C%20AMD%20%7C%20INTEL&color=76b900&style=for-the-badge)
 ![No game files](https://img.shields.io/static/v1?label=Game%20files&message=none&color=555&style=for-the-badge)
+[![Downloads](https://img.shields.io/github/downloads/edupode/cold-project-vi/total?label=Downloads&style=for-the-badge&color=f0883e)](https://github.com/edupode/cold-project-vi/releases)
+[![Last sync](https://img.shields.io/github/last-commit/edupode/anyxboxseries?label=Last%20sync&style=for-the-badge&color=8957e5)](SOURCES.md)
 
 **[Download Julia's Launcher](https://github.com/edupode/cold-project-vi/releases/latest)** ·
 **[Download Xbox Game Trainer](https://github.com/edupode/Xbox-game-trainer/releases/latest)** ·
@@ -22,7 +30,7 @@
 
 ---
 
-## What this is
+## 🧩 What this is
 
 | | |
 |---|---|
@@ -33,7 +41,15 @@
 `engine/` and `trainer/` are copied here from their own repositories every 3 hours, so this repository always has the
 code of the latest releases. Which commit each folder is at: [SOURCES.md](SOURCES.md).
 
-## Only here: F8 cheats and a save editor
+## 🚀 Start in three steps
+
+1. **Download** [Julia's Launcher](https://github.com/edupode/cold-project-vi/releases/latest) (Windows installer or Linux package).
+2. **Point it at your own copy of the game.** It picks the settings for your card (NVIDIA, AMD or Intel) and keeps itself up to date.
+3. **Play**, and press **F8** in the game for the cheats. Your saves: Hardware & ID > **Edit saves**.
+
+<a id="only-here-f8-cheats-and-a-save-editor"></a>
+
+## ✨ Only here: F8 cheats and a save editor
 
 Press **F8** in the game. No other launcher has cheats or a save editor built in.
 
@@ -60,7 +76,7 @@ In Julia's Launcher (Hardware & ID > **Edit saves**) or the trainer's own window
 - **New save from this one**: a new slot made from your save, with every tab at its most if you want.
 - A backup before every change.
 
-## Made and tested by edupode
+## 🧪 Made and tested by edupode
 
 Most of the time went into testing: in the running game, on real saves, and in timed runs on real hardware.
 
@@ -74,7 +90,7 @@ Most of the time went into testing: in the running game, on real saves, and in t
 | 🖼️ **Screenshots in every game test** | faces, hair, water and streets looked at, not only the frame rate |
 | 🧪 **7 Xbox Game Trainer releases in 6 days** | from the first test build on 1 December to 1.5.0 on 6 December |
 
-## Where it stands (6 December 2026)
+## 📈 Where it stands (6 December 2026)
 
 **[Julia's Launcher 0.3.61](https://github.com/edupode/cold-project-vi/releases/latest)** with Xbox Game Trainer
 1.5.0. Measured on an NVIDIA RTX 5070 Ti Laptop GPU, walking outdoors, frames the game rendered (frame generation not
@@ -91,7 +107,7 @@ but it takes some rendered frames to do it. The goal is 30 rendered frames a sec
 
 Known issues: a GPU hang (0x887A0006) now and then; some plants and boats drawn neon green.
 
-## The players' hardware
+## 🖥️ The players' hardware
 
 The PCs whose players turned **Hardware sharing** on in Julia's Launcher (averages only), brought here with the code:
 
@@ -129,7 +145,7 @@ The PCs whose players turned **Hardware sharing** on in Julia's Launcher (averag
 The full page, with every card and maker: [docs/HARDWARE-STATS.md](docs/HARDWARE-STATS.md) (updated 2026-12-06).
 <!-- hardware:end -->
 
-## What is in this repository
+## 📁 What is in this repository
 
 | Folder | What | From |
 |---|---|---|
@@ -141,7 +157,7 @@ The full page, with every card and maker: [docs/HARDWARE-STATS.md](docs/HARDWARE
 To build: [engine/README.md](engine/README.md) and [trainer/README.md](trainer/README.md). To change the code, send
 it to its own repository; a copy here is replaced at the next sync.
 
-## Download
+## ⬇️ Download
 
 | What | Where |
 |---|---|
@@ -150,16 +166,24 @@ it to its own repository; a copy here is replaced at the next sync.
 
 You need your own copy of the game. Nothing here contains game files. Single player only.
 
-## Credits
+## 🙏 Credits
 
 The engine started from VIctory (Marvisak). The code we ported from other forks is credited by name in
 [engine/README.md](engine/README.md); the save editor follows Save Garage by NotHGM, credited in
 [trainer/CREDITS.md](trainer/CREDITS.md). Everything else, and the testing of all of it, is edupode's.
 
-## Licence
+## 📜 Licence
 
 `engine/` and `trainer/` are GPL-3.0 ([LICENSE](LICENSE)); the trainer adds the attribution terms in
 [trainer/LICENSE](trainer/LICENSE). The old layer in `Old/` keeps the Common Public Attribution License 1.0
 ([Old/LICENSE](Old/LICENSE)), crediting **AnyXboxSeries by edupode**.
 
 Not affiliated with or endorsed by the game's developer or publisher, or by Microsoft.
+
+<div align="center">
+
+**[⬇️ Julia's Launcher](https://github.com/edupode/cold-project-vi/releases/latest)** · **[🎮 Xbox Game Trainer](https://github.com/edupode/Xbox-game-trainer/releases/latest)** · **[💬 Discord](https://discord.gg/gtaport)**
+
+<img src="https://capsule-render.vercel.app/api?type=waving&height=110&section=footer&color=0:ff5fa2,50:5f6dff,100:107c10" alt="" width="100%"/>
+
+</div>
