@@ -31,6 +31,9 @@ editor, written, read back and loaded.
 - **The highest frame rates reported** elsewhere are on AMD: RAZDA4A XEN Wave 11 (52 FPS on an RX 9070 XT) and
   Victory Fast (36.5 FPS on the same card), both as press reports, frame generation not always stated.
   PortWatch's verified board without frame generation tops out at 20-25 FPS (CGBJ, Belobug, VIctory-NVIDIA).
+  XEN's own pages (read 6 Dec, before its repository was taken down) give **12.9 FPS without frame generation**
+  walking on an RX 9060 XT and about 31 on a Ryzen 7800X3D; the 52 counts frame generation. XEN ships only
+  executables, no source, so nothing of it can be ported; its ideas are listed under B1.
 - **No hidden developer menu in this build.** The executable is a `master` (final) build: a scan of its
   214,796 text strings found no debug menu, widget bank or developer command line, only `CHEAT%d` (the game's own
   cheat codes) and tuning tables (wanted, crime, flee, task). So we build our own developer tools on top of the
@@ -50,7 +53,7 @@ editor, written, read back and loaded.
 
 | # | What | Check |
 |---|---|---|
-| B1 | **Read the fastest builds**: XEN Wave 11 and Victory Fast (what they changed, with or without frame generation), and the VIctory-NVIDIA change behind its reported +60 %. Port what is measured, with credit | A/B walking outdoors, 8 minutes, frames the game rendered |
+| B1 | **Read the fastest builds**. Done for XEN (6 Dec): binaries only; its ideas we do not have yet are content-addressed descriptor tables with reused SRV templates, batched physical page mapping that skips mappings already in place, a faster audio decoder, an intro skip and a "compiling shaders" banner (we already keep upload and read-back buffers). VIctory-NVIDIA is Darner, read on 4 Dec: its measured switches are the list to port. Victory Fast: no source found | A/B walking outdoors, 8 minutes, frames the game rendered |
 | B2 | **Mandy's list for NVIDIA**: paired lanes for the ~34 wave64 programs we run approximately, PORT_DESCRIPTORS, COPY_SCOPED, ALIAS_DIRECT | Same A/B, plus pictures (shadows, hair, temporal resolves) |
 | B3 | Renderer ports 2, 5 and 7 (we have 1 and 6) | Same A/B |
 | B4 | The mid-game crash at `victory-image.dll+0x23cf683` (2-20 minutes in, NVIDIA and AMD) | Players' reports after the release |
@@ -62,7 +65,7 @@ editor, written, read back and loaded.
 |---|---|---|
 | C1 | **DEV section**: coordinates and heading on screen, teleport to typed coordinates, copy where you are, free camera, hide the HUD (photo mode), screen filters (the game's time-cycle modifiers), load closed interiors, what is under the crosshair (model, owner, health) | Each one seen in a picture |
 | C2 | **Native console**: call any script native by name (the NativeDB names we already use) with typed arguments, results shown; a list of favourites | A native's result checked against the game |
-| C3 | **All 62 of the game's own cheats** in F8, by name, mapped from its cheat table (we call 16 today) | Each cheat's effect seen |
+| C3 | **All 62 of the game's own cheats** in F8, by name. Mapped 6 Dec ([GAME-CHEATS.md](https://github.com/edupode/Xbox-game-trainer/blob/main/docs/GAME-CHEATS.md)): this build's own table has 16 entries (14 effects) and none of the final game's 62 ids is in its code, so the list calls the game where it can and our own code elsewhere: 4 in the game's table, 6 in F8, 26 close, 26 to do | Each cheat's effect seen |
 | C4 | **Switch between Lucia and Jason** anywhere; wear a saved outfit; paint and tune the car you are in; spawn people and animals by name | Pictures |
 | C5 | **Hotkeys** for any F8 line, cheat presets, and an on-screen list of what is on | Kept across games |
 | C6 | **Tuning switches**: the game's wanted, crime and flee tuning, and more people and cars on strong PCs, as data overrides | The game reads them (log) and behaves so |
@@ -75,9 +78,9 @@ editor, written, read back and loaded.
 | D2 | **Where you start**: put the save's start point (the start part already holds x, y, z and the interior) on a named place or typed coordinates | The game loads there, outdoors and indoors |
 | D3 | **Cars**: decode the vehicle record bytes (model, colours, parts) so any car can be put in a garage | The car is there in the game |
 | D4 | **Wardrobe by name**: every piece and outfit by its in-game name, tattoos and hair if the save holds them | Names match the game |
-| D5 | **Names everyone shares**: a names file in the trainer's repository, fetched at start; "Suggest a name" exports what you found with Compare, ready to send | A new name shows on another PC |
+| D5 | **Names everyone shares**: done in the trainer's main branch (6 Dec), out with 1.7.0. [names/save-names.txt](https://github.com/edupode/Xbox-game-trainer/blob/main/names/save-names.txt) is read when Everything opens; "Suggest a name..." makes a line from what you know (checked against the hash when it is the game's name), shows it at once and opens an issue | A new name shows on another PC |
 | D6 | **Snapshots**: every version of a save kept, a timeline, restore any, compare any two | Restore gives the same bytes |
-| D7 | Each written save is already read back; add a check that every part the edit did not touch stays byte for byte the same | The harness |
+| D7 | Each written save is already read back; the harness now also checks that a value set changes no other byte, and that a money edit changes only the planned values (done 6 Dec) | The harness: all passed on two saves |
 
 ## E. Everywhere
 
@@ -89,7 +92,7 @@ editor, written, read back and loaded.
 
 ## Order
 
-1. **Now**: A1 draft, D7, D5, C3 mapping, B1 reading (no game needed).
+1. **Now**: A1 draft, D7, D5, C3 mapping, B1 reading (no game needed). Done on 6 Dec, except posting A1.
 2. **Trainer 1.7.0**: C1 DEV section, C3 the 62 cheats, D2 start point, D5 shared names.
 3. **Launcher 0.3.63**: A2 PortWatch Lab test, A3 memory figures, E1 languages.
 4. **Engine**: B1 and B2 ports, one at a time, measured; B4 the mid-game crash.
