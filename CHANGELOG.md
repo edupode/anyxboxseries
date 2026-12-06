@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.0: 2026-12-06
+
+- The front page leads with what only this work has: the F8 cheats (Xbox Game Trainer) and the save editor, built into Julia's Launcher.
+- Xbox Game Trainer 1.5.0's save editor: every value of a save in a searchable tree, compare two saves, a new save from an open one.
+- Julia's Launcher 0.3.61 carries it; it runs on the edupode engine, our own engine based on VIctory (the engine of 0.3.60, the same measured frame times).
+
 ## 2026-12-06: new front page
 
 - The README now says where the work stands: GTA VI runs through edupode's VIctory engine build, released as Julia's Launcher 0.3.60 (5 December 2026), with the measured frame times; downloads for the launcher, Xbox Game Trainer and the layer's sample.
