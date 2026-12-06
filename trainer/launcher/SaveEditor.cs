@@ -132,6 +132,8 @@ namespace XboxGameTrainer
         readonly PsToggle[] skills = new PsToggle[2], special = new PsToggle[2], consumables = new PsToggle[2];
         PsNumber health, hour, minute, rel;
         PsToggle armour, map;
+        ComboBox startPlace;
+        TextBox startAt;
 
         PsLabel keyState, status;
         PsList slots;
@@ -433,6 +435,7 @@ namespace XboxGameTrainer
             levelFields[0] = new PsNumber[3]; levelFields[1] = new PsNumber[3];
             skills[0] = skills[1] = special[0] = special[1] = consumables[0] = consumables[1] = null;
             health = hour = minute = rel = null; armour = map = null;
+            startPlace = null; startAt = null;
             toggles.Clear(); numbers.Clear();
         }
 
@@ -716,6 +719,67 @@ namespace XboxGameTrainer
             map = new PsToggle { Enabled = more.MapHave >= 0 && more.MapMissing > 0, On = Was("map", false) };
             Row(App.L("Reveal the whole map", "Revelar o mapa todo"), more.MapHave < 0 ? App.L("not found in this save", "não encontrado neste save")
                 : more.MapHave + " / " + SaveMore.MapTotal + App.L(" regions", " regiões"), map);
+
+            // Where the save loads the player: a place (the F8 places included) or typed coordinates.
+            var places = StartPlaces();
+            startPlace = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 190, BackColor = Ps.Field, ForeColor = Ps.Text, FlatStyle = FlatStyle.Flat, Font = Ps.Ui(10f), Enabled = more.Start != null };
+            startPlace.Items.Add(App.L("As in the save", "Como está no save"));
+            foreach (var p in places) startPlace.Items.Add(p.Key);
+            startAt = new TextBox { Width = 190, BackColor = Ps.Field, ForeColor = Ps.Text, BorderStyle = BorderStyle.FixedSingle, Font = Ps.Ui(10.5f), Enabled = more.Start != null };
+            string here = more.Start != null ? XYZ(more.Start) : "";
+            startAt.Text = Was("starttext", here);
+            startPlace.SelectedIndex = 0;
+            for (int i = 0; i < places.Count; i++) if (XYZ(places[i].Value) == startAt.Text) startPlace.SelectedIndex = i + 1;
+            startPlace.SelectedIndexChanged += (s, e) =>
+            {
+                int i = startPlace.SelectedIndex;
+                startAt.Text = i <= 0 ? here : XYZ(places[i - 1].Value);
+            };
+            Row(App.L("Where you start (experimental)", "Onde começas (experimental)"), more.Start == null ? App.L("not found in this save", "não encontrado neste save")
+                : App.L("a place, or x y z typed below; load the save to check it", "um sítio, ou x y z escritos em baixo; carrega o save para confirmar"), startPlace);
+            Row("x  y  z", App.L("metres on the map, as F8 shows them", "metros no mapa, como o F8 os mostra"), startAt);
+        }
+
+        /// The places a save may start at: the trainer's built-in ones, then the player's own F8 places (teleports.txt).
+        static List<KeyValuePair<string, double[]>> StartPlaces()
+        {
+            var o = new List<KeyValuePair<string, double[]>>
+            {
+                new KeyValuePair<string, double[]>(App.L("Home: mailbox", "Casa: caixa do correio"), new[] { -2325.37, -5550.42, 2.94 }),
+                new KeyValuePair<string, double[]>(App.L("Home: safe", "Casa: cofre"), new[] { -2352.34, -5533.29, 7.00 }),
+                new KeyValuePair<string, double[]>(App.L("Product stash", "Esconderijo do produto"), new[] { -1841.14, -2886.64, 4.97 }),
+            };
+            try
+            {
+                var f = Path.Combine(App.Home, "teleports.txt");
+                if (File.Exists(f))
+                    foreach (var line0 in File.ReadAllLines(f))
+                    {
+                        var line = line0.Split('#')[0].Trim();
+                        int bar = line.IndexOf('|');
+                        double[] at;
+                        if (bar <= 0 || !ParseXYZ(line.Substring(bar + 1), out at)) continue;
+                        o.Add(new KeyValuePair<string, double[]>(line.Substring(0, bar).Trim(), at));
+                        if (o.Count >= 200) break;
+                    }
+            }
+            catch (Exception) { }
+            return o;
+        }
+
+        static string XYZ(double[] v) { return string.Join("  ", v.Select(x => x.ToString("0.00", CultureInfo.InvariantCulture))); }
+
+        /// Three numbers (spaces or commas between them, a dot for decimals) on the map, or false.
+        static bool ParseXYZ(string s, out double[] at)
+        {
+            at = null;
+            var parts = (s ?? "").Split(new[] { ' ', ',', ';', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length != 3) return false;
+            var v = new double[3];
+            for (int i = 0; i < 3; i++) if (!double.TryParse(parts[i], NumberStyles.Float, CultureInfo.InvariantCulture, out v[i])) return false;
+            if (!SaveMore.StartAllowed(v[0], v[1], v[2])) return false;
+            at = v;
+            return true;
         }
 
         // ---- writing ----
@@ -790,6 +854,7 @@ namespace XboxGameTrainer
             if (hour != null && hour.Enabled) asked["time"] = new[] { (int)hour.Value, (int)minute.Value };
             if (rel != null && rel.Enabled) asked["rel"] = (int)rel.Value;
             if (map != null) asked["map"] = map.On;
+            if (startAt != null && startAt.Enabled) asked["starttext"] = startAt.Text.Trim();
             foreach (var kv in toggles) if (kv.Value.Enabled) asked[kv.Key] = kv.Value.On;
             foreach (var kv in numbers) if (kv.Value.Enabled) asked[kv.Key] = (int)kv.Value.Value;
         }
@@ -932,6 +997,13 @@ namespace XboxGameTrainer
                 if (tm != null && (tm[0] != more.Hour || tm[1] != more.Minute)) { e.Hour = tm[0]; e.Minute = tm[1]; }
                 if (Asked("rel") is int && (int)Asked("rel") != more.Rel) e.Rel = (int)Asked("rel");
                 e.Map = Asked("map") is bool && (bool)Asked("map");
+                var stx = Asked("starttext") as string;
+                if (stx != null && more.Start != null && stx != XYZ(more.Start))
+                {
+                    double[] at;
+                    if (!ParseXYZ(stx, out at)) throw new SaveException(App.L("Where you start: three numbers, x y z, within the map.", "Onde começas: três números, x y z, dentro do mapa."));
+                    if (Enumerable.Range(0, 3).Any(i => Math.Abs(at[i] - more.Start[i]) > 0.005)) e.Start = at;
+                }
                 if (e.Any) j = SaveMore.Apply(j, e, log);
                 j = ApplyParts(j, log);
             }

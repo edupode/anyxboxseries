@@ -42,8 +42,15 @@ namespace XboxGameTrainer
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch (Exception) { }
             text = SaveMoney.ExportJson(jsav);
             foreach (var e in edits) text = SaveTree.ApplyText(text, e);
+            SharedNames.LoadKept();
             Build();
             Reload(null);
+            // The names everyone shares, from the trainer's repository: the tree shows them once they came.
+            Shown += (s, e) => SharedNames.Fetch(t =>
+            {
+                try { BeginInvoke(new Action(() => { if (!IsDisposed && SaveTree.AddShared(t) > 0) Reload(Selected != null ? SaveTree.Path(Selected) : null); })); }
+                catch (Exception) { }
+            });
         }
 
         static TextBox Box(int w)
@@ -102,6 +109,10 @@ namespace XboxGameTrainer
             var cmp = new PsButton(App.L("Compare with another save...", "Comparar com outro save..."), false) { Location = new Point(x - 4, 554) };
             cmp.Width = cmp.Fit(240);
             cmp.Click += (s, e) => Compare();
+            var suggest = new PsButton(App.L("Suggest a name...", "Sugerir um nome..."), false) { Location = new Point(cmp.Right + 6, 554) };
+            suggest.Width = suggest.Fit(170);
+            suggest.Click += (s, e) => Suggest();
+            Controls.Add(suggest);
             diffs = new ListView
             {
                 Location = new Point(x, 598), Size = new Size(490, 158), View = View.Details, FullRowSelect = true, BackColor = Ps.Field, ForeColor = Ps.Text,
@@ -132,8 +143,8 @@ namespace XboxGameTrainer
             foreach (var k in doc.Root.Kids) tree.Nodes.Add(Make(k));
             tree.EndUpdate();
             info.Text = App.L("Every value of the save. The keys are the game's hashes; ", "Todos os valores do save. As chaves são hashes do jogo; ")
-                + SaveTree.NameCount + App.L(" names are known from the editor's own tables and shown where they match. A value with no known meaning can break the save: a backup is made before every write.",
-                                             " nomes vêm das tabelas do próprio editor e aparecem onde batem. Um valor sem significado conhecido pode estragar o save: fica uma cópia antes de cada gravação.");
+                + SaveTree.NameCount + App.L(" names are known (from the editor's own tables and the names players share) and shown where they match. A value with no known meaning can break the save: a backup is made before every write.",
+                                             " nomes são conhecidos (das tabelas do próprio editor e dos nomes que os jogadores partilham) e aparecem onde batem. Um valor sem significado conhecido pode estragar o save: fica uma cópia antes de cada gravação.");
             if (reveal != null)
             {
                 var n = SaveTree.Find(doc, reveal);
@@ -255,6 +266,63 @@ namespace XboxGameTrainer
             text = SaveMoney.ExportJson(jsav);
             foreach (var e in edits) text = SaveTree.ApplyText(text, e);
             Reload(null);
+        }
+
+        // ---- suggest a name ----
+
+        /// A line for the shared names file from what the player knows of the selected key, sent as an issue.
+        void Suggest()
+        {
+            var n = Selected;
+            uint h;
+            if (n == null || n.Key == null || !n.Key.StartsWith("$0x") || n.Key.Length != 11 || SaveTree.Label(n.Key) != n.Key
+                || !uint.TryParse(n.Key.Substring(3), System.Globalization.NumberStyles.HexNumber, System.Globalization.CultureInfo.InvariantCulture, out h))
+            {
+                MessageBox.Show(this, App.L("Pick a value whose key is a hash with no name yet (\"$0x...\").", "Escolhe um valor cuja chave é um hash ainda sem nome (\"$0x...\")."), Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            var said = Ask(App.L("What is ", "O que é ") + n.Key.Substring(1) + "?",
+                App.L("The game's own name if you know it (lower case, like bank_checking: it is checked against the hash), or a few words in English on what it holds (like \"chapter reached\"). Compare with a save from before and after something helps find it.",
+                      "O nome do próprio jogo se o souberes (minúsculas, como bank_checking: é verificado contra o hash), ou poucas palavras em inglês sobre o que guarda (como \"chapter reached\"). Comparar com um save de antes e depois de algo ajuda a descobrir."));
+            if (said == null) return;
+            said = said.Trim();
+            string line = SaveCodec.Joaat(said) == h ? said : "0x" + h.ToString("x8") + " " + said;
+            uint lh; string ln;
+            if (said.Length == 0 || !SaveTree.SharedLine(line, out lh, out ln) || lh != h)
+            {
+                MessageBox.Show(this, App.L("Up to 60 letters, digits, spaces and _ - . , ' ( ) / & +, please.", "Até 60 letras, algarismos, espaços e _ - . , ' ( ) / & +, por favor."), Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            var path = SaveTree.Path(n);
+            var details = new System.Text.StringBuilder();
+            details.Append(SaveCodec.Joaat(said) == h ? "The name matches the hash.\n" : "A description (the game's name is not known).\n");
+            details.Append("Where: " + SaveTree.Pretty(path) + "\n");
+            if (n.Kids == null) details.Append("Value in my save: " + SaveTree.Shown(doc, n) + "\n");
+            foreach (var r in rows) if (r[0] == path || r[0].StartsWith(path + "/")) { details.Append("Compared: " + SaveTree.Pretty(r[0]) + " " + r[1] + " -> " + r[2] + "\n"); if (details.Length > 1500) break; }
+            details.Append("Xbox Game Trainer " + App.Version);
+            try { Clipboard.SetText(line + "\r\n\r\n" + details.ToString().Replace("\n", "\r\n")); } catch (Exception) { }
+            SaveTree.AddShared(line);
+            Reload(path);
+            try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(SharedNames.IssueUrl(line, details.ToString())) { UseShellExecute = true }); } catch (Exception) { }
+            info.Text = App.L("Shown here from now on, copied, and an issue page opened to share it (a GitHub account is needed to send it).",
+                              "Aparece aqui a partir de agora, copiado, e aberta uma página de issue para o partilhar (é preciso uma conta GitHub para o enviar).");
+        }
+
+        /// One line of text asked in a small window; null when it is closed.
+        string Ask(string title, string help)
+        {
+            using (var f = new PsForm { FormBorderStyle = FormBorderStyle.FixedDialog, StartPosition = FormStartPosition.CenterParent, ClientSize = new Size(560, 230), Text = title, MaximizeBox = false, MinimizeBox = false })
+            {
+                f.Controls.Add(new PsLabel(title, Ps.Semi(12f), Ps.Text) { Location = new Point(20, 14) });
+                f.Controls.Add(new PsLabel(help, Ps.Ui(9f), Ps.Muted) { AutoSize = false, Location = new Point(20, 44), Size = new Size(520, 80) });
+                var box = Box(520); box.Location = new Point(20, 130); box.MaxLength = 64;
+                var ok = new PsButton("OK", true) { Location = new Point(16, 172) };
+                ok.Width = ok.Fit(90);
+                ok.Click += (s, e) => { f.DialogResult = DialogResult.OK; f.Close(); };
+                box.KeyDown += (s, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; f.DialogResult = DialogResult.OK; f.Close(); } };
+                f.Controls.AddRange(new Control[] { box, ok });
+                return f.ShowDialog(this) == DialogResult.OK ? box.Text : null;
+            }
         }
 
         // ---- compare ----

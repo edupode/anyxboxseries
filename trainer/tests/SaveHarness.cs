@@ -23,6 +23,16 @@ namespace XboxGameTrainer
 
         static bool Throws(Action a) { try { a(); return false; } catch (SaveException) { return true; } }
 
+        /// The bytes two saves differ in, once their common start and common end are set aside (D7: an edit must
+        /// leave every byte outside what it planned to change as it was).
+        static void Window(byte[] a, byte[] b, out int oldLen, out int newLen)
+        {
+            int n = Math.Min(a.Length, b.Length), p = 0, s = 0;
+            while (p < n && a[p] == b[p]) p++;
+            while (s < n - p && a[a.Length - 1 - s] == b[b.Length - 1 - s]) s++;
+            oldLen = a.Length - p - s; newLen = b.Length - p - s;
+        }
+
         static IEnumerable<TNode> All(TNode n)
         {
             yield return n;
@@ -51,6 +61,14 @@ namespace XboxGameTrainer
             Check(Throws(() => SaveTree.ApplyText(syn.Text, new TreeEdit { Path = "/a", Op = "copy" })), "copy refused outside a list");
             Check(Throws(() => SaveTree.ApplyText(syn.Text, new TreeEdit { Path = "/zz", Op = "set", Value = "1" })), "a path not there refused");
 
+            Console.WriteLine("shared names");
+            int before = SaveTree.NameCount;
+            uint sh; string sn;
+            Check(SaveTree.SharedLine("bank_checking", out sh, out sn) && sh == SaveCodec.Joaat("bank_checking"), "a name: hashed as the game does");
+            Check(SaveTree.SharedLine("0x2118c848 start point x y z", out sh, out sn) && sh == 0x2118c848u && sn == "start point x y z", "a hash and words");
+            Check(!SaveTree.SharedLine("0x2118c848 <script>", out sh, out sn) && !SaveTree.SharedLine("Bank Checking", out sh, out sn), "anything else refused");
+            int got = SaveTree.AddShared("# a comment\nbank_checking\n0x2118c848 start point x y z  # where the save loads\n0x2118c848 again\n\nnot ok!\n");
+            Check(got == 1 && SaveTree.NameCount == before + 1 && SaveTree.Label("$0x2118c848") == "start point x y z · 0x2118c848", "the file read: comments skipped, our own names first, the first line for a hash kept");
             var jsavs = new List<byte[]>(); var raws = new List<byte[]>();
             for (int s = 1; s < args.Length; s++)
             {
@@ -89,8 +107,43 @@ namespace XboxGameTrainer
                 var rows = SaveTree.Compare(jsav, nj);
                 Check(rows.Count == 1 && rows[0][0] == path && rows[0][1] == was && rows[0][2] == now, "compare finds exactly that value");
                 Check(SaveTree.Compare(jsav, jsav).Count == 0, "a save compared with itself: nothing");
+                int wo, wn;
+                Window(jsav, nj, out wo, out wn);
+                Check(wo <= was.Length && wn <= now.Length, "everything else byte for byte as it was (" + wo + " bytes became " + wn + ")");
+                Check(SaveTree.Apply(jsav, new List<TreeEdit>(), null).SequenceEqual(jsav), "no edits: the same bytes");
                 var enc = SaveCodec.Encode(nj, raw, keys);
                 Check(SaveCodec.Decode(enc, keys).SequenceEqual(nj), "the edited save encodes and decodes the same");
+
+                // Money (D7): one character's single-row pocket or stash one more; the only values that change are that
+                // row and the money stats that follow it, each by one, and the bytes around them stay as they were.
+                var line = SaveMoney.Read(jsav).FirstOrDefault(l => l.Rows == 1 && l.Value < 50000000);
+                if (line == null) Console.WriteLine("        no single-row money line in this save: money check skipped");
+                else
+                {
+                    var nm = SaveMoney.Set(jsav, line.Inventory, line.Kind, line.Value + 1, new List<string>());
+                    var mrows = SaveTree.Compare(jsav, nm);
+                    Console.WriteLine("        money " + line.Inventory + " " + line.Kind + " " + line.Value + " -> " + (line.Value + 1) + ": " + mrows.Count + " values changed");
+                    long d0, d1;
+                    Check(mrows.Count >= 1 && mrows.All(r => long.TryParse(r[1], out d0) && long.TryParse(r[2], out d1) && d1 == d0 + 1), "money: only the planned values changed, each by one");
+                    int grow = mrows.Sum(r => r[2].Length - r[1].Length);
+                    Check(nm.Length - jsav.Length == grow && SaveMoney.Read(nm).Any(l => l.Inventory == line.Inventory && l.Kind == line.Kind && l.Value == line.Value + 1), "money: reads back, and the save grows only by the new digits");
+                }
+
+                // The start point (D2): moved by a metre each way; only its numbers change, in the start section and in the
+                // player's own position, and they read back.
+                var st = SaveMore.Read(jsav).Start;
+                if (st == null) Console.WriteLine("        no start point in this save: start check skipped");
+                else
+                {
+                    var to = new[] { st[0] + 1, st[1] - 1, st[2] + 0.5 };
+                    var ns = SaveMore.Apply(jsav, new MoreEdit { Start = to }, new List<string>());
+                    var srows = SaveTree.Compare(jsav, ns);
+                    Console.WriteLine("        start " + string.Join(", ", st) + " -> " + string.Join(", ", to) + ": " + srows.Count + " values changed");
+                    Check(srows.Count >= 3 && srows.Count <= 6 && srows.All(r => r[0].EndsWith("/$x") || r[0].EndsWith("/$y") || r[0].EndsWith("/$z")), "start: only x, y, z changed");
+                    var back = SaveMore.Read(ns).Start;
+                    Check(back != null && Math.Abs(back[0] - to[0]) < 1e-5 && Math.Abs(back[1] - to[1]) < 1e-5 && Math.Abs(back[2] - to[2]) < 1e-5, "start: reads back");
+                    Check(Throws(() => SaveMore.Apply(jsav, new MoreEdit { Start = new[] { 50000.0, 0, 0 } }, null)), "start: off the map refused");
+                }
 
                 // A list deep in the save: copy its first item, then remove the copy: the save as it was.
                 var list = nodes.First(n => n.Kind == TKind.Arr && n.Kids.Count > 0 && SaveTree.Path(n).Split('/').Length > 4);

@@ -38,6 +38,7 @@ namespace XboxGameTrainer
         public double Armour = -1, ArmourMax;
         public int Hour = -1, Minute;
         public int MapHave = -1, MapMissing;
+        public double[] Start;                         // where the save loads the player: x, y, z (null if not found)
     }
 
     /// The changes asked for; what is left as it is stays as it was.
@@ -49,13 +50,14 @@ namespace XboxGameTrainer
         public double Health = -1;
         public bool Armour, Map;
         public int Hour = -1, Minute = -1;
+        public double[] Start;                         // a new start point: x, y, z
 
         public bool Any
         {
             get
             {
                 return Levels.Any(x => x != null) || Skills.Any(x => x) || Special.Any(x => x) || Consumables.Any(x => x)
-                    || Rel >= 0 || Health >= 0 || Armour || Map || Hour >= 0;
+                    || Rel >= 0 || Health >= 0 || Armour || Map || Hour >= 0 || Start != null;
             }
         }
     }
@@ -238,8 +240,29 @@ namespace XboxGameTrainer
                 s.MapHave = have.Count;
                 s.MapMissing = Known().Count(k => !have.Contains(k.Key));
             });
+            Try(() =>
+            {
+                var p = StartPoint(Root(j, SecSpawn, out t));
+                if (p != null) s.Start = new[] { Dbl(p["$x"]), Dbl(p["$y"]), Dbl(p["$z"]) };
+            });
             return s;
         }
+
+        /// The start section's point (x, y, z), or null when it is not as expected.
+        static JNode StartPoint(JNode root)
+        {
+            var p = SaveMoney.Path(root, Script, "$0xec2a7ce9", "$0x45a134ec", "$0xdee94c27", "$0x2118c848");
+            return p != null && new[] { "$x", "$y", "$z" }.All(k => p[k] != null && p[k].Num != null) ? p : null;
+        }
+
+        /// The place a start point may be put: the map's extent with room, and from under the sea to high up.
+        public static bool StartAllowed(double x, double y, double z)
+        {
+            return !double.IsNaN(x) && !double.IsNaN(y) && !double.IsNaN(z) && Math.Abs(x) <= 12000 && Math.Abs(y) <= 12000 && z >= -100 && z <= 2500;
+        }
+
+        /// A coordinate the way the game writes them in this section: six decimals ("-1841.139038").
+        static string Coord(double v) { return v.ToString("0.000000", CultureInfo.InvariantCulture); }
 
         static void Try(Action a) { try { a(); } catch (SaveException) { } catch (Exception) { } }
 
@@ -340,6 +363,30 @@ namespace XboxGameTrainer
                 });
             if (e.Hour >= 0) o = SetTime(o, e.Hour, e.Minute, log);
             if (e.Map) o = RevealMap(o, log);
+            if (e.Start != null) o = SetStart(o, e.Start, log);
+            return o;
+        }
+
+        /// Where the save loads the player, in both places the game keeps it: the start section's point and the
+        /// player's own position (the same three numbers in game-written saves). Nothing else of either changes.
+        static byte[] SetStart(byte[] jsav, double[] at, List<string> log)
+        {
+            if (at.Length != 3 || !StartAllowed(at[0], at[1], at[2])) throw new SaveException("a start point within the map: x and y up to 12000 either way, z from -100 to 2500");
+            string was = null;
+            var o = Edit(jsav, SecSpawn, (t, root) =>
+            {
+                var p = StartPoint(root);
+                if (p == null) throw new SaveException("the start point is not where the editor expects it");
+                was = p["$x"].Num + ", " + p["$y"].Num + ", " + p["$z"].Num;
+                return new List<Ed> { Set(p["$x"], Coord(at[0])), Set(p["$y"], Coord(at[1])), Set(p["$z"], Coord(at[2])) };
+            });
+            o = Edit(o, SecPed, (t, root) =>
+            {
+                var p = SaveMoney.Path(root, Code, "$0xe528fe31", "$0x0c928991");
+                if (p == null || new[] { "$x", "$y", "$z" }.Any(k => p[k] == null || p[k].Num == null)) return null;   // older saves: the start section alone
+                return new List<Ed> { Set(p["$x"], Coord(at[0])), Set(p["$y"], Coord(at[1])), Set(p["$z"], Coord(at[2])) };
+            });
+            log.Add("start point: " + was + " -> " + Coord(at[0]) + ", " + Coord(at[1]) + ", " + Coord(at[2]));
             return o;
         }
 

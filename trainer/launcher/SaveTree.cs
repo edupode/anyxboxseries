@@ -252,6 +252,8 @@ namespace XboxGameTrainer
 
         static Dictionary<uint, string> names;
 
+        static readonly Dictionary<uint, string> shared = new Dictionary<uint, string>();
+
         static Dictionary<uint, string> Names()
         {
             if (names != null) return names;
@@ -261,8 +263,59 @@ namespace XboxGameTrainer
                 uint h = SaveCodec.Joaat(s);
                 if (!d.ContainsKey(h)) d[h] = s;
             }
+            lock (shared) foreach (var kv in shared) if (!d.ContainsKey(kv.Key)) d[kv.Key] = kv.Value;
             return names = d;
         }
+
+        /// The names everyone shares (names/save-names.txt in the trainer's repository), added to our own: a line is a
+        /// name the game hashes ("bank_checking") or a hash and a few words on what it is ("0x2e4a1cda chapter
+        /// reached"); "#" starts a comment. Only plain names and short plain words are taken; our own names win.
+        /// Returns how many hashes it named that were not named before.
+        public static int AddShared(string text)
+        {
+            if (text == null) return 0;
+            int added = 0;
+            var known = Names();
+            lock (shared)
+            {
+                foreach (var line0 in text.Split('\n'))
+                {
+                    var line = line0;
+                    int c = line.IndexOf('#');
+                    if (c >= 0) line = line.Substring(0, c);
+                    line = line.Trim();
+                    if (line.Length == 0) continue;
+                    uint h; string name;
+                    if (!SharedLine(line, out h, out name) || shared.ContainsKey(h) || known.ContainsKey(h)) continue;
+                    shared[h] = name;
+                    added++;
+                }
+                names = null;
+            }
+            return added;
+        }
+
+        /// One line of the shared names file read, or false where it is not one.
+        public static bool SharedLine(string line, out uint hash, out string name)
+        {
+            hash = 0; name = null;
+            if (line.StartsWith("0x") && line.Length > 11 && line[10] == ' ')
+            {
+                var words = line.Substring(11).Trim();
+                if (words.Length == 0 || words.Length > 60 || !uint.TryParse(line.Substring(2, 8), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out hash)) return false;
+                foreach (var ch in words) if (!(char.IsLetterOrDigit(ch) || " _-.,'()/&+".IndexOf(ch) >= 0)) return false;
+                name = words;
+                return true;
+            }
+            if (line.Length > 64) return false;
+            foreach (var ch in line) if (!((ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9') || ch == '_')) return false;
+            hash = SaveCodec.Joaat(line);
+            name = line;
+            return true;
+        }
+
+        /// How many hashes the shared names file named.
+        public static int SharedCount { get { lock (shared) return shared.Count; } }
 
         /// How many hashes the editor can name.
         public static int NameCount { get { return Names().Count; } }

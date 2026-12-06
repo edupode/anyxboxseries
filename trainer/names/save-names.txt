@@ -1,0 +1,7 @@
+# Xbox Game Trainer: save names everyone shares. The save editor's Everything window reads this file when it opens.
+# A line is either a name the game hashes (lower case, checked against the hash: bank_checking) or a hash and a
+# few plain words on what it holds (0x2118c848 start point x y z). "#" starts a comment. Our own tables win over
+# this file. Suggest a line from the editor ("Suggest a name..."), or open an issue or a pull request.
+
+# The start section of a save: where the game loads the player (seen in two saves, 6 Dec 2026).
+0x2118c848 start point x y z

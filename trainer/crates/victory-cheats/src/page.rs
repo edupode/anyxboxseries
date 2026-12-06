@@ -138,16 +138,115 @@ enum T {
     DryOff,
     /// Money in the pocket: 10,000, or a million.
     Money(bool),
+    /// One of the final game's 62 cheats ([`GAME_CHEATS`]), picked with Left/Right.
+    GameCheat,
+}
+
+/// What a game cheat does here (docs/GAME-CHEATS.md): this build's own cheat table has 16 entries, so most of the
+/// final game's 62 are the trainer's own lines doing the same or nearly; the rest say why not yet.
+#[derive(Clone, Copy)]
+enum Gc {
+    /// One of the game's own effects, through the trainer.
+    Game(trainer::Action),
+    /// A trainer switch (`trainer::Switch::ALL`).
+    Switch(u8),
+    /// A trainer toggle (`more::Toggle::ALL`).
+    Toggle(u8),
+    Ask(Ask),
+    /// The first weapon whose name has this word.
+    Weapon(&'static str),
+    /// The first vehicle whose name has this word.
+    Vehicle(&'static str),
+    /// The clock three hours on.
+    Later,
+    /// Not done yet: why.
+    No(&'static str),
+}
+
+const NO_BUILD: Gc = Gc::No("NOT IN THIS BUILD YET");
+const NO_AMMO: Gc = Gc::No("AMMO TYPES: COMING");
+const NO_FILTER: Gc = Gc::No("SCREEN FILTERS: COMING");
+
+/// The final game's 62 story cheats, in its order (the save editor's list), and what each does here.
+const GAME_CHEATS: [(&str, Gc); 62] = [
+    ("$250,000", Gc::Ask(Ask::AddMoney(250_000))),
+    ("DRUNK", Gc::Toggle(12)),
+    ("RAISE HEAT LEVEL", NO_BUILD),
+    ("RAISE WANTED LEVEL", Gc::Game(trainer::Action::WantedStep(true))),
+    ("SUPER JUMP", Gc::Toggle(8)),
+    ("UNLIMITED FOCUS", NO_BUILD),
+    ("NO FALL DAMAGE", Gc::Toggle(3)),
+    ("PARACHUTE", Gc::Weapon("PARACHUTE")),
+    ("BODY ARMOR", Gc::Game(trainer::Action::GameHealth)),
+    ("REPAIR VEHICLE", Gc::Game(trainer::Action::RepairCar)),
+    ("UNLIMITED NITROUS", NO_BUILD),
+    ("MAX AMMO", Gc::Ask(Ask::GiveAllWeapons)),
+    ("INFINITE AMMO", Gc::Switch(1)),
+    ("NO RELOAD", Gc::Switch(1)),
+    ("ALL EXPLOSIVE WEAPONS", Gc::Ask(Ask::GiveAllWeapons)),
+    ("INCENDIARY AMMO", NO_AMMO),
+    ("EXPLODING BOTTLES", NO_AMMO),
+    ("EXPLOSIVE SHOTGUN", NO_AMMO),
+    ("HAUNERS H-AT", NO_BUILD),
+    ("ATTACK FORCE", Gc::Ask(Ask::Bodyguards)),
+    ("EXPLODING BALLS", NO_AMMO),
+    ("VEHICLE FORCE", NO_BUILD),
+    ("INTERSTATE AMBULANCE", Gc::Vehicle("AMBULANCE")),
+    ("AIRBOAT 09", Gc::Vehicle("AIRBOAT")),
+    ("BRAVADO BANSHEE", Gc::Vehicle("BANSHEE")),
+    ("TUFF BMX", Gc::Vehicle("BMX")),
+    ("MAIBATSU BOOMAZOOM", Gc::Vehicle("BOOMAZOOM")),
+    ("NAGASAKI CARBON RS", Gc::Vehicle("CARBON")),
+    ("'65 VAPID DOMINATOR", Gc::Vehicle("DOMINATOR")),
+    ("PROGEN EMERUS", Gc::Vehicle("EMERUS")),
+    ("INFLATABLE FLAMINGO", Gc::Vehicle("FLAMINGO")),
+    ("MTL PUMPER", Gc::Vehicle("PUMPER")),
+    ("VAPID STANIER G2 TAXI", Gc::Vehicle("TAXI")),
+    ("HAUNERS P-996 LAZER", Gc::Vehicle("LAZER")),
+    ("HVY BULLDOZER", Gc::Vehicle("BULLDOZER")),
+    ("LAPWING MALLARD", Gc::Vehicle("MALLARD")),
+    ("BRIMSTONE GOLFER", Gc::Vehicle("GOLFER")),
+    ("HAUNERS RHINO TANK", Gc::Vehicle("RHINO")),
+    ("MAIBATSU SANCHEZ", Gc::Vehicle("SANCHEZ")),
+    ("NAGASAKI SEA SPARROW", Gc::Vehicle("SPARROW")),
+    ("SPEEDER 700 GT", Gc::Vehicle("SPEEDER")),
+    ("TRUFFADE THRAX", Gc::Vehicle("THRAX")),
+    ("WESTERN ZOMBIE BOBBER", Gc::Vehicle("ZOMBIE")),
+    ("MOVE TIME FORWARD", Gc::Later),
+    ("PAUSE TIME OF DAY", Gc::Toggle(1)),
+    ("CYCLE WEATHER", Gc::Game(trainer::Action::NextWeather)),
+    ("GOLDEN HOUR", NO_FILTER),
+    ("POWDERED SUGAR", NO_FILTER),
+    ("PINHOLE", NO_FILTER),
+    ("NEON JUNGLE", NO_FILTER),
+    ("YESTERYEAR", NO_FILTER),
+    ("CATACLYSM", NO_FILTER),
+    ("VIDEOTAPE", NO_FILTER),
+    ("DARK MIRROR", NO_FILTER),
+    ("MIGRAINE", NO_FILTER),
+    ("DOLLHOUSE", NO_FILTER),
+    ("BUBBLEGUM", NO_FILTER),
+    ("FAST FORWARD", NO_FILTER),
+    ("FISHEYE", NO_FILTER),
+    ("FADED GLORY", NO_FILTER),
+    ("PIXEL ART", NO_FILTER),
+    ("HELLSCAPE", NO_FILTER),
+];
+
+/// The first entry of a list whose name has `word` (case not minded).
+fn named<H: Copy>(list: &[(H, String)], word: &str) -> Option<H> {
+    list.iter().find(|x| x.1.to_ascii_uppercase().contains(word)).map(|x| x.0)
 }
 
 /// The trainer's sections, in the menu's order.
-const SECTIONS: [(&str, &[T]); 6] = [
+const SECTIONS: [(&str, &[T]); 7] = [
     ("PLAYER", &[T::Switch(0), T::Switch(1), T::Switch(2), T::Switch(3), T::Toggle(0), T::Toggle(3), T::Toggle(4), T::Toggle(5), T::Toggle(8), T::Toggle(16), T::Toggle(12), T::Toggle(13), T::Toggle(14), T::Money(false), T::Money(true), T::Run, T::Heal, T::DryOff, T::Wanted, T::CallOffPolice, T::AllowWeapons, T::GameHealth]),
     ("WEAPONS", &[T::GiveAll, T::Weapon]),
     ("VEHICLES", &[T::Vehicle, T::Car, T::Repair, T::Flip, T::Boost, T::Toggle(2), T::Toggle(10), T::Toggle(6), T::Toggle(7), T::Toggle(9), T::Toggle(11), T::CarMine, T::UnlockCars]),
     ("TELEPORT", &[T::Waypoint, T::Ahead, T::SavePlace, T::Place]),
     ("WORLD", &[T::Density, T::Hour, T::Toggle(1), T::Weather, T::NextWeather, T::Slow, T::PutOutFires]),
     ("CHAOS", &[T::ArmAll, T::Riot, T::AttackMe, T::Toggle(15), T::Bodyguards, T::LaunchCars, T::LaunchPeople, T::ExplodeCars, T::Explosion, T::PopHeads, T::Clear]),
+    ("GAME CHEATS (THE FINAL GAME'S 62)", &[T::GameCheat]),
 ];
 
 /// The next index of a list of `len` (`by` steps, round).
@@ -185,13 +284,15 @@ pub(super) struct Page {
     weapon: usize,
     place: usize,
     weather: usize,
+    /// The game cheat picked ([`GAME_CHEATS`]).
+    game: usize,
 }
 
 impl Page {
     pub(super) fn new() -> Page {
         let _ = keys();
         let at = Row::Trainer(T::Switch(0));
-        Page { at, typed: String::new(), kind: Kind::Whole, note: String::new(), seen: (false, 0, 0), car: 0, vehicle: 0, weapon: 0, place: 0, weather: 0 }
+        Page { at, typed: String::new(), kind: Kind::Whole, note: String::new(), seen: (false, 0, 0), car: 0, vehicle: 0, weapon: 0, place: 0, weather: 0, game: 0 }
     }
 
     pub(super) fn open() -> bool {
@@ -396,6 +497,7 @@ impl Page {
                 trainer::act(trainer::Action::SpawnCar(self.car));
                 self.note = format!(" CAR {}...", self.car + 1);
             }
+            Row::Trainer(T::GameCheat) => self.game_cheat(),
             Row::Trainer(T::Repair) => {
                 trainer::act(trainer::Action::RepairCar);
                 self.note = " REPAIRING THE VEHICLE...".to_owned();
@@ -577,6 +679,38 @@ impl Page {
         self.note = format!(" {} {}", t.label(), if on { "ON" } else { "OFF" });
     }
 
+    /// Enter on the game cheat picked: the game's effect, the trainer line doing the same, or why not yet.
+    fn game_cheat(&mut self) {
+        let (name, what) = GAME_CHEATS[self.game % GAME_CHEATS.len()];
+        match what {
+            Gc::Game(a) => {
+                trainer::act(a);
+                self.note = format!(" {name}...");
+            }
+            Gc::Switch(i) => self.trainer_switch(i),
+            Gc::Toggle(i) => self.toggle(i),
+            Gc::Ask(a) => {
+                self.ask(a);
+                if more::ask_available(a) {
+                    self.note = format!(" {name}...");
+                }
+            }
+            Gc::Weapon(word) => match named(&more::weapons(), word) {
+                Some(h) => self.ask(Ask::GiveWeapon(h)),
+                None => self.note = format!(" {name}: NO SUCH WEAPON IN THIS BUILD (OR THE LIST LOADS IN THE WORLD)"),
+            },
+            Gc::Vehicle(word) => match named(&more::vehicles(), word) {
+                Some(h) => self.ask(Ask::SpawnVehicle(h)),
+                None => self.note = format!(" {name}: NO SUCH VEHICLE IN THIS BUILD (OR THE LIST LOADS IN THE WORLD)"),
+            },
+            Gc::Later => match more::hour() {
+                Some(h) => self.ask(Ask::Hour((h + 3) % 24)),
+                None => self.note = " THE CLOCK IS READ ONCE YOU ARE IN THE WORLD".to_owned(),
+            },
+            Gc::No(why) => self.note = format!(" {name}: {why}"),
+        }
+    }
+
     fn ask(&mut self, a: Ask) {
         if !more::ask_available(a) {
             self.note = " NOT IN THIS GAME VERSION".to_owned();
@@ -593,6 +727,7 @@ impl Page {
             Row::Trainer(T::Weapon) => self.weapon = round(self.weapon, by, more::weapons().len()),
             Row::Trainer(T::Place) => self.place = round(self.place, by, more::places().len()),
             Row::Trainer(T::Weather) => self.weather = round(self.weather, by, more::weathers().len() + 1),
+            Row::Trainer(T::GameCheat) => self.game = round(self.game, by, GAME_CHEATS.len()),
             _ => return false,
         }
         true
@@ -612,6 +747,10 @@ impl Page {
             Row::Trainer(T::Place) => {
                 let n: Vec<String> = more::places().iter().map(|x| x.0.clone()).collect();
                 self.place = jump(&n, self.place, letter);
+            }
+            Row::Trainer(T::GameCheat) => {
+                let n: Vec<String> = GAME_CHEATS.iter().map(|x| x.0.to_owned()).collect();
+                self.game = jump(&n, self.game, letter);
             }
             _ => return false,
         }
@@ -663,6 +802,16 @@ impl Page {
                 ("WEATHER", format!("< {name} >  ENTER{}", held.map_or(String::new(), |h| format!("  (HELD: {h})"))))
             }
             T::NextWeather => ("NEXT WEATHER (GAME CHEAT)", "ENTER".to_owned()),
+            T::GameCheat => {
+                let (name, what) = GAME_CHEATS[self.game % GAME_CHEATS.len()];
+                let state = match what {
+                    Gc::No(why) => why.to_owned(),
+                    Gc::Switch(i) => trainer::Switch::ALL.get(usize::from(i)).map_or(String::new(), |&s| if trainer::is_on(s) { "ON".to_owned() } else { "OFF".to_owned() }),
+                    Gc::Toggle(i) => Toggle::ALL.get(usize::from(i)).map_or(String::new(), |&t| if more::is_on(t) { "ON".to_owned() } else { "OFF".to_owned() }),
+                    _ => "ENTER".to_owned(),
+                };
+                ("GAME CHEATS (A-Z JUMPS)", format!("< {name} >  {}/{}  {state}", self.game + 1, GAME_CHEATS.len()))
+            }
             T::Density => ("PEOPLE AND TRAFFIC (MORE FPS WHEN LOWER)", if more::density_available() { format!("< {:.0}% >", more::density() * 100.0) } else { off() }),
             T::Slow => ("GAME SPEED (SLOW MOTION)", if more::slow_available() { format!("< {:.2}X >", more::slow()) } else { off() }),
             T::ArmAll => ("ARM EVERYONE AROUND", enter(Ask::ArmEveryone)),
@@ -850,5 +999,25 @@ impl Page {
         out.push(Line::plain(if self.note.is_empty() { crate::CREDITS_LINE } else { &self.note }, Tone::Note, Tone::Back));
         out.push(Line::plain(" ENTER DOES  LEFT/RIGHT CHANGES  A-Z, PGUP/PGDN IN LISTS", Tone::Muted, Tone::Back));
         out
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_game_cheats_point_at_lines_that_exist() {
+        let names: std::collections::HashSet<&str> = GAME_CHEATS.iter().map(|x| x.0).collect();
+        assert_eq!(names.len(), 62, "62 different names");
+        for (name, what) in GAME_CHEATS {
+            assert!(name.chars().all(|c| c.is_ascii() && !c.is_ascii_lowercase()), "{name}: upper case, as the box draws");
+            match what {
+                Gc::Switch(i) => assert!(usize::from(i) < trainer::Switch::ALL.len(), "{name}"),
+                Gc::Toggle(i) => assert!(usize::from(i) < Toggle::ALL.len(), "{name}"),
+                _ => {}
+            }
+        }
+        assert_eq!(GAME_CHEATS.iter().filter(|x| matches!(x.1, Gc::No(_))).count(), 25, "25 still to do, as docs/GAME-CHEATS.md counts");
     }
 }

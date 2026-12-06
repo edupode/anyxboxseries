@@ -57,8 +57,8 @@ un.cmd` (every path found back, export/import identical, the new
     27,686 readable strings have no menu, widget or console names; the menus are compiled out). Its scripts were
     asked by name (`trainer scriptexists <names...>`, 2 Dec): of 78 usual debug-menu names (debug, debug_menu,
     dev_menu, test_menu, cheat_menu, mission_launcher, z_menu, j_skip, bugstar, qa_menu...) none is there; only
-    `gym` is (what it does is not known yet). The game keeps its own cheat table (16 entries, `trainer gamecheat <n>`; what
-    0, 1 and 5 do is still unknown). Next: the names in the game's script archives instead of guesses.
+    `gym` is (what it does is not known yet). The game keeps its own cheat table (16 entries, `trainer gamecheat <n>`; 0 and
+    1 are one function not named yet, 5 is empty; the 62 cheats of the final game, one by one: [GAME-CHEATS.md](GAME-CHEATS.md)). Next: the names in the game's script archives instead of guesses.
 
 ## Asked, and why not now
 
