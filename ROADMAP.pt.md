@@ -31,6 +31,9 @@ relido e carregado.
 - **Os FPS mais altos anunciados** noutros sítios são em AMD: RAZDA4A XEN Wave 11 (52 FPS numa RX 9070 XT) e
   Victory Fast (36,5 FPS na mesma placa), em notícias, nem sempre dizendo se há geração de frames. O quadro
   verificado do PortWatch sem geração de frames chega aos 20-25 FPS (CGBJ, Belobug, VIctory-NVIDIA).
+  As páginas da própria XEN (lidas a 6 dez, antes de o repositório ser retirado) dão **12,9 FPS sem geração de
+  frames** a andar numa RX 9060 XT e cerca de 31 num Ryzen 7800X3D; os 52 contam com geração de frames. A XEN
+  só publica executáveis, sem código, por isso nada dela se pode trazer; as ideias estão no B1.
 - **Não há menu de desenvolvimento escondido nesta build.** O executável é uma build `master` (final): nos seus
   214.796 textos não há menu de debug, banco de widgets nem linha de comandos de desenvolvimento, só `CHEAT%d` (os
   códigos de cheat do próprio jogo) e tabelas de afinação (procurado, crime, fuga, tarefas). Por isso fazemos as
@@ -50,7 +53,7 @@ relido e carregado.
 
 | # | O quê | Verificação |
 |---|---|---|
-| B1 | **Ler as builds mais rápidas**: XEN Wave 11 e Victory Fast (o que mudaram, com ou sem geração de frames), e a mudança do VIctory-NVIDIA por trás dos +60 % anunciados. Trazer o que for medido, com crédito | A/B a andar na rua, 8 minutos, frames desenhados pelo jogo |
+| B1 | **Ler as builds mais rápidas**. Feito para a XEN (6 dez): só executáveis; as ideias que ainda não temos são tabelas de descritores endereçadas pelo conteúdo com modelos de SRV reutilizados, mapeamento de páginas físicas em lote que salta os que já estão feitos, um descodificador de áudio mais rápido, saltar a intro e um aviso de "a compilar shaders" (buffers de upload e de leitura já os guardamos). O VIctory-NVIDIA é o Darner, lido a 4 dez: os seus interruptores medidos são a lista a trazer. Victory Fast: código não encontrado | A/B a andar na rua, 8 minutos, frames desenhados pelo jogo |
 | B2 | **A lista do Mandy para NVIDIA**: paired lanes nos ~34 programas wave64 que corremos aproximados, PORT_DESCRIPTORS, COPY_SCOPED, ALIAS_DIRECT | O mesmo A/B, mais imagens (sombras, cabelo, resolves temporais) |
 | B3 | Portas 2, 5 e 7 do renderer (temos a 1 e a 6) | O mesmo A/B |
 | B4 | O crash a meio do jogo em `victory-image.dll+0x23cf683` (2-20 minutos, NVIDIA e AMD) | Relatórios dos jogadores depois da release |
@@ -62,7 +65,7 @@ relido e carregado.
 |---|---|---|
 | C1 | **Secção DEV**: coordenadas e direção no ecrã, teleporte para coordenadas escritas, copiar onde estás, câmara livre, esconder o HUD (modo foto), filtros de ecrã (os modificadores de time-cycle do jogo), abrir interiores fechados, o que está na mira (modelo, dono, vida) | Cada um visto numa imagem |
 | C2 | **Consola de nativas**: chamar qualquer nativa de script pelo nome (os nomes da NativeDB que já usamos) com argumentos escritos, e ver o resultado; uma lista de favoritas | O resultado comparado com o jogo |
-| C3 | **Os 62 cheats do próprio jogo** no F8, pelo nome, a partir da sua tabela de cheats (hoje chamamos 16) | O efeito de cada um visto |
+| C3 | **Os 62 cheats do próprio jogo** no F8, pelo nome. Mapeados a 6 dez ([GAME-CHEATS.md](https://github.com/edupode/Xbox-game-trainer/blob/main/docs/GAME-CHEATS.md)): a tabela desta build tem 16 entradas (14 efeitos) e nenhum dos 62 ids do jogo final está no seu código, por isso a lista chama o jogo onde dá e o nosso código no resto: 4 na tabela do jogo, 6 já no F8, 26 quase, 26 por fazer | O efeito de cada um visto |
 | C4 | **Trocar entre a Lucia e o Jason** em qualquer lado; vestir um conjunto guardado; pintar e afinar o carro onde estás; criar pessoas e animais pelo nome | Imagens |
 | C5 | **Teclas de atalho** para qualquer linha do F8, conjuntos de cheats, e uma lista no ecrã do que está ligado | Guardado entre jogos |
 | C6 | **Interruptores de afinação**: as tabelas de procurado, crime e fuga do jogo, e mais pessoas e carros em PCs fortes, como dados sobrepostos | O jogo lê-os (log) e comporta-se assim |
@@ -75,9 +78,9 @@ relido e carregado.
 | D2 | **Onde começas**: pôr o ponto de início do save (a parte do início já guarda x, y, z e o interior) num sítio com nome ou em coordenadas escritas | O jogo carrega lá, na rua e dentro de casa |
 | D3 | **Carros**: decifrar os bytes do registo de cada veículo (modelo, cores, peças) para pôr qualquer carro numa garagem | O carro está lá no jogo |
 | D4 | **Roupa pelo nome**: cada peça e conjunto pelo nome do jogo, tatuagens e cabelo se o save os tiver | Os nomes batem com o jogo |
-| D5 | **Nomes partilhados por todos**: um ficheiro de nomes no repositório do trainer, lido ao arrancar; "Sugerir um nome" exporta o que descobriste com Comparar, pronto a enviar | Um nome novo aparece noutro PC |
+| D5 | **Nomes partilhados por todos**: feito no ramo main do trainer (6 dez), sai com a 1.7.0. O [names/save-names.txt](https://github.com/edupode/Xbox-game-trainer/blob/main/names/save-names.txt) é lido ao abrir Tudo; "Sugerir um nome..." faz uma linha com o que sabes (verificada contra o hash quando é o nome do jogo), mostra-a logo e abre uma issue | Um nome novo aparece noutro PC |
 | D6 | **Instantâneos**: cada versão de um save guardada, uma linha do tempo, restaurar qualquer uma, comparar quaisquer duas | Restaurar dá os mesmos bytes |
-| D7 | Cada save escrito já é relido; juntar uma verificação de que tudo o que a edição não tocou fica igual byte a byte | O harness |
+| D7 | Cada save escrito já é relido; o harness agora também verifica que mudar um valor não mexe em mais nenhum byte, e que uma edição de dinheiro só muda os valores planeados (feito a 6 dez) | O harness: tudo passou em dois saves |
 
 ## E. Em todo o lado
 
@@ -89,7 +92,7 @@ relido e carregado.
 
 ## Ordem
 
-1. **Agora**: rascunho do A1, D7, D5, mapa do C3, leitura do B1 (sem precisar do jogo).
+1. **Agora**: rascunho do A1, D7, D5, mapa do C3, leitura do B1 (sem precisar do jogo). Feito a 6 dez, menos publicar o A1.
 2. **Trainer 1.7.0**: C1 secção DEV, C3 os 62 cheats, D2 ponto de início, D5 nomes partilhados.
 3. **Launcher 0.3.63**: A2 teste do PortWatch Lab, A3 números de memória, E1 línguas.
 4. **Motor**: portas do B1 e B2, uma de cada vez, medidas; B4 o crash a meio do jogo.
