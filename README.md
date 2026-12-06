@@ -1,56 +1,84 @@
+<div align="center">
+
 # AnyXboxSeries
 
-![Windows x64](https://img.shields.io/static/v1?label=Platform&message=Windows%20x64&color=1f6feb)
-![Experimental](https://img.shields.io/static/v1?label=Status&message=Experimental&color=d29922)
+**edupode's work to play GTA VI on a Windows PC: the early AnyXboxSeries layer, and the VIctory engine build it led to,
+shipped as Julia's Launcher.**
 
-AnyXboxSeries is an experimental C++20 translation layer for Xbox Series X and S on Windows x64. It gives you a way to inspect a build, check its imports, and test a compatible module through the same Direct3D 12 loader.
+[![Julia's Launcher](https://img.shields.io/github/v/release/edupode/cold-project-vi?label=Julia%27s%20Launcher&style=for-the-badge&color=ff5fa2)](https://github.com/edupode/cold-project-vi/releases/latest)
+[![Xbox Game Trainer](https://img.shields.io/github/v/release/edupode/Xbox-game-trainer?label=Xbox%20Game%20Trainer&style=for-the-badge&color=107c10)](https://github.com/edupode/Xbox-game-trainer/releases/latest)
+![Windows x64](https://img.shields.io/static/v1?label=Platform&message=Windows%20x64%20%7C%20Linux&color=1f6feb&style=for-the-badge)
+![No game files](https://img.shields.io/static/v1?label=Game%20files&message=none&color=555&style=for-the-badge)
 
-GTA VI is the only game target at this stage. The project started with an Xbox build whose manifest named an executable that was missing from the copy we examined. The loader takes a build folder and a module at runtime, which leaves room to investigate other games later.
+</div>
 
-## Download for Windows
+---
 
-Extract the latest portable Windows x64 ZIP and double-click `Start-SignalRun.cmd` to open the sample. [Download the Windows preview](https://github.com/edupode/anyxboxseries/releases).
+## Where it stands (6 December 2026)
 
-~~~powershell
-.\bin\wsx_bootstrap.exe --sample
-~~~
+GTA VI runs on PC through **edupode's build of the VIctory engine** (an Xbox Series layer for Windows), released as
+**[Julia's Launcher 0.3.60](https://github.com/edupode/cold-project-vi/releases/latest)** on 5 December 2026. The
+launcher sets the engine up for the PC it runs on (NVIDIA, AMD and Intel cards, 4 GB cards included) and updates
+itself.
 
-Signal Run is a small Windows game that tests the loader's menu, frame presentation and input. It reads controller buttons through the Windows GameInput runtime, with XInput as a fallback. Use the arrow keys or D pad to move. Enter or A confirms, Esc or B exits, and Y restarts. Run the bootstrap without `--sample` for the standalone graphics check.
+Measured on an NVIDIA RTX 5070 Ti Laptop GPU, walking outdoors, frames the game rendered (frame generation not
+counted), runs of each engine taken in turns:
 
-See [Build on Windows](docs/BUILD.md) to compile or contribute changes. The [shader tools](docs/SHADERS.md) require Python for container preparation and Microsoft's DXC for runtime HLSL compilation.
+| Engine | Median | Series |
+|---|---|---|
+| 0.3.59 | 18.6 and 19.5 FPS | 8-minute walks, warm caches |
+| 0.3.60 before its last port | 21.4 and 22.3 FPS | the same series |
+| 0.3.60 as released | 42.9 and 41.6 ms a frame (23-24 FPS) | a later series; 43.5 and 44.0 ms without that last port |
 
-## Current status
+Frame generation can show more frames on top (about 75 shown at 4X and 107 at 6X on the same laptop, one run each),
+but it takes some rendered frames to do it. The goal is 30 rendered frames a second without it.
 
-The graphics probe and Signal Run have passed on an NVIDIA RTX 5070 Ti Laptop GPU and in WARP. Signal Run verifies a real DXGI swap chain and reads back pixels from its menu and game frames. The GTA VI build examined remains blocked before the game starts. It needs the title executable and support for the APIs it calls. See [Compatibility](docs/COMPATIBILITY.md).
+What changed in 0.3.60: the engine's submit work split across threads and the guest-memory guard (sixmoon's port,
+credited to Biskwit, Belobug and trustno1-coder), batched journal reads, the retired-object queues split in 16, 4-6 GB
+cards kept under their memory, and old shader caches pruned after 21 days. Full notes:
+[release notes](https://github.com/edupode/cold-project-vi/blob/edupode/docs/RELEASE-NOTES.md).
 
-The [local status dashboard](docs/status.html) summarizes only measurements and capabilities verified in this repository. It does not count GTA VI startup or menu rendering as working.
+Known issues: a GPU hang (0x887A0006) now and then, seen with the older engine too; some plants and boats drawn neon
+green.
 
-The Direct3D 12 shader probe checks SM 6.6 compute and DXR 1.1 inline ray tracing. The preparation tool can inspect DXBC/DXIL, unpack FSSM, and lift a subset of RDNA 2 scalar instructions into HLSL for the compute probe.
+## Download
 
-![A verified Direct3D 12 test frame](docs/frame.png)
+| What | Where |
+|---|---|
+| **Julia's Launcher** (the engine, set up for you; Windows installer, Linux packages) | [Releases](https://github.com/edupode/cold-project-vi/releases/latest) |
+| **Xbox Game Trainer** (F8 cheats in the game, and a save editor) | [Releases](https://github.com/edupode/Xbox-game-trainer/releases/latest) |
+| **The AnyXboxSeries layer's sample** (Signal Run, a small Windows test game) | [Releases](https://github.com/edupode/anyxboxseries/releases) |
 
-## What each part does
+You need your own copy of the game. Nothing here contains game files.
 
-In viewer/source, Launcher.cs runs the resource viewer and PackageReader.cs reads MicrosoftGame.Config, the package manifest, and the layout files. It checks which files are present, looks for PE entry points, and opens the PNGs in the selected folder. The build.ps1 script compiles the viewer with the .NET Framework compiler.
+## What is in this repository
 
-In tools, inspect_xbox_imports.py reads regular and delay load imports with Visual Studio DUMPBIN. It checks the requested libraries against the build folder, System32, and the Windows API set contracts. With `--shims`, it also compares those imports with the export tables of candidate DLLs.
+| Folder | What |
+|---|---|
+| `native/`, `viewer/`, `tools/`, `wsx-compat/` | The AnyXboxSeries layer: Direct3D 12 loader, PE mapper, import checker, shader tools. Described in [docs/LAYER.md](docs/LAYER.md). |
+| `victory/` | A snapshot of the VIctory engine sources as they were on 25 November 2026. The current sources are in [edupode/cold-project-vi](https://github.com/edupode/cold-project-vi/tree/edupode) (branch `edupode`). |
+| `NetRumble-Windows/` | A small Godot test game used for controller and presentation tests. |
 
-`inspect_ui_resources.py` indexes RBF0 schema roots in readable zlib streams in local RPF9 archives. It reports stream offsets and aggregate schema counts without writing archive data.
+The layer itself never started GTA VI (its status is in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)); what it
+found went into the VIctory build.
 
-`rbf0_tree.py` walks the readable zlib streams in an RPF9 archive, parses complete RBF0 record trees, and can search their strings. It is read-only and does not recover the encrypted archive table of contents or turn UI resources into a running game.
+## Credits
 
-In native, bootstrap.cpp opens a DLL and passes a Direct3D 12 device and an optional build path to its WsxStartV1 entry point. The function signature lives in boot_api.h. The included implementation in boot_graphics.cpp opens the build manifest when given a path and draws the test frame. `startup_trace.cpp` launches a selected Windows executable and records its loaded images, debug strings, exceptions, and exit status for startup diagnosis.
+The VIctory engine build stands on VIctory (Marvisak) and the forks credited in
+[Julia's Launcher's README](https://github.com/edupode/cold-project-vi/tree/edupode#readme): the cgbj build,
+Leonida's and AnyXboxSeries's work, VIctory-NVIDIA (trustno1-coder) and the forks it brought in, fxceless's rendering
+fixes and an AMD fork (avatarmanz/VIctory-7900XTX). The layer's own references are in [CREDITS.md](CREDITS.md).
 
-The Direct3D bridge is implemented in d3d12_xs.cpp, with its exports declared in d3d12_xs.def. It forwards two root signature functions to the Windows runtime and records the result in shim_log.txt. The `xmem` target builds the four named exports used by the package DLLs from the MIT-licensed Xbox2Windows shim; its upstream license is installed alongside the portable build. `wsx_xmem_shim_test` checks those exports, heap allocation, a graphics allocation query, and the unsupported working-set result. `wsx_pe_map.dll` builds the Xbox2Windows PE mapper, and its synthetic fixture checks mapping an AMD64 executable, running its entry point and releasing the mapped image. This fixture does not contain game code. graphics_runtime.h declares the device and frame operations implemented in graphics_probe.cpp. graphics_probe_main.cpp exposes those operations as a standalone test. root_signature_test.cpp checks the round trip and error cases, and CMakeLists.txt assembles the native targets and tests.
+## Licence
 
-sample_game.cpp implements Signal Run as a Windows module that reuses `WsxStartV1`. It handles keyboard messages and reads gamepad state through GameInput, falling back to XInput when GameInput is unavailable. window_presenter.cpp creates the DXGI swap chain, presents the frames and supports pixel readback in the tests.
+The AnyXboxSeries layer is open source under the [Common Public Attribution License 1.0](LICENSE). Keep the licence
+and attribution notices with redistributed code; a product that includes covered code and shows it through a
+graphical interface must credit **AnyXboxSeries by edupode** as Section 14 and Exhibit B set out. The exact
+attribution is in [CREDITS.md](CREDITS.md). The VIctory sources under `victory/` keep their own GPL-3.0 licence.
 
-## Licence and credits
-
-AnyXboxSeries is open source under the [Common Public Attribution License 1.0](LICENSE). You may use, modify and redistribute the covered code without a licence fee under its terms.
-
-Keep the licence and attribution notices with redistributed code. If a product includes covered code and exposes it through a graphical interface, it must prominently credit **AnyXboxSeries by edupode** as specified in Section 14 and Exhibit B. This applies to products that combine AnyXboxSeries with other code. The licence also sets source availability terms for distributing or deploying covered changes. The exact attribution is in [CREDITS.md](CREDITS.md).
+Not affiliated with or endorsed by the game's developer or publisher, or by Microsoft.
 
 ## Contributing
 
-Report the commands and results when you contribute a change, especially if it affects startup or driver selection. The branch and push workflow is in [CONTRIBUTING.md](CONTRIBUTING.md).
+Report the commands and results when you contribute a change, especially if it affects startup or driver selection.
+The branch and push workflow is in [CONTRIBUTING.md](CONTRIBUTING.md).

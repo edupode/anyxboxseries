@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-06: new front page
+
+- The README now says where the work stands: GTA VI runs through edupode's VIctory engine build, released as Julia's Launcher 0.3.60 (5 December 2026), with the measured frame times; downloads for the launcher, Xbox Game Trainer and the layer's sample.
+- The AnyXboxSeries layer's description moved to docs/LAYER.md, its links adjusted.
+
 ## v0.4.0-preview.4 — 2026-11-21
 
 ### Added
