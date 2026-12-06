@@ -14,6 +14,8 @@ that no other launcher has built in.**
 **[Download Xbox Game Trainer](https://github.com/edupode/Xbox-game-trainer/releases/latest)** ·
 **[Discord](https://discord.gg/gtaport)**
 
+*Made and tested by edupode, one release at a time.*
+
 </div>
 
 ---
@@ -46,6 +48,25 @@ In Julia's Launcher (Hardware & ID > **Edit saves**) or the trainer's own window
 - The tabs: money, Lucia and Jason (levels, bars, skills), weapons, wardrobe, cars and garages, progress (challenges,
   awards, the 62 cheats) and the world (collectibles, map places, robberies), after Save Garage by NotHGM.
 - A backup before every change.
+
+## Made and tested by edupode
+
+The AnyXboxSeries layer, the edupode engine build in Julia's Launcher, Xbox Game Trainer and its save editor are
+edupode's work. Most of the time went into testing: in the running game, on real saves, and in timed runs on real
+hardware.
+
+| | |
+|---|---|
+| 🚀 **62 launcher releases in 10 days** | Julia's Launcher 0.3.0 (27 November 2026) to 0.3.61 (6 December 2026), each one built and published with notes on what it changed |
+| 🛠️ **244 of the 504 engine commits** | on the engine's `edupode` branch since 26 November; the rest come from the forks credited below, merged and tried here |
+| 🎮 **Cheats traced in the running game** | money, health, ammo, cars and the rest found in the game's memory and tried in the game before they shipped; the health cheat checked in three separate runs |
+| 💾 **The save editor tried on real saves** | each value read, changed, written back and read again across a save's ~160,000 values, with a check that the edited save still decodes the same |
+| 📈 **FPS measured, not guessed** | 8-minute walks outdoors, engines run in turns on the same laptop, only the frames the game rendered counted |
+| 🖼️ **Screenshots in every game test** | faces, hair, water and streets looked at, not only the frame rate |
+| 🧪 **7 Xbox Game Trainer releases in 6 days** | from the first test build on 1 December to 1.5.0 on 6 December |
+
+Found something wrong? Tell us on [Discord](https://discord.gg/gtaport): your card, the launcher version and what
+you did help the most.
 
 ## Where it stands (6 December 2026)
 
@@ -101,6 +122,7 @@ The VIctory engine build stands on VIctory (Marvisak) and the forks credited in
 [Julia's Launcher's README](https://github.com/edupode/cold-project-vi/tree/edupode#readme): the cgbj build,
 Leonida's and AnyXboxSeries's work, VIctory-NVIDIA (trustno1-coder) and the forks it brought in, fxceless's rendering
 fixes and an AMD fork (avatarmanz/VIctory-7900XTX). The layer's own references are in [CREDITS.md](CREDITS.md).
+Everything not credited to someone else, and the testing of all of it, is edupode's.
 
 ## Licence
 
