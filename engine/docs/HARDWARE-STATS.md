@@ -2,7 +2,7 @@
 
 The hardware of the PCs whose players turned **Hardware sharing** on in Julia's Launcher: averages only
 (groups of fewer than 3 PCs are folded into "other"). Updated every 6 hours by
-[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2026-12-06T20:27:06.766Z.
+[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2026-12-07T07:59:39.691Z.
 
 **829 PCs** (829 seen in the last 30 days).
 
@@ -15,7 +15,7 @@ The hardware of the PCs whose players turned **Hardware sharing** on in Julia's 
 | Share of PCs | |
 |---|---|
 | Resizable BAR on in the BIOS | 52.1% |
-| Resizable BAR given to the game (D3D12) | 57.7% |
+| Resizable BAR given to the game (D3D12) | 57.3% |
 | Laptops | 15.6% |
 | System disk is an SSD | 75.2% |
 | 16 GB of RAM or less | 44.4% |
@@ -40,15 +40,15 @@ FPS medians with and without Resizable BAR for the game apart: the PCs without i
 |---|---|---|---|---|---|---|---|---|---|
 | RTX 3060 | 62 | 12 | 10.7 | 21 | 5.8 | 8 | 10.7 | 3.5 | 53 |
 | RTX 4060 | 41 | 8 | 10.6 | 16 |  |  | 10.6 | 4.8 | 59 |
-| RTX 5060 | 41 | 8 | 10.6 | 18 | 8.8 | 5 | 11.2 | 4.9 | 71 |
-| RTX 5070 | 31 | 12 | 13.7 | 17 | 13.2 | 3 | 13.7 | 5.8 | 74 |
+| RTX 5060 | 41 | 8 | 11.2 | 19 | 8.8 | 5 | 11.2 | 4.8 | 71 |
+| RTX 5070 | 31 | 12 | 13.7 | 17 | 13.2 | 3 | 13.2 | 5.8 | 74 |
 | AMD Radeon RX 9070 XT | 28 | 16 | 16.8 | 12 |  |  | 15.7 | 9 | 82 |
 | RTX 5060 Ti | 28 | 13 | 12.1 | 12 |  |  | 10.4 | 4.3 | 61 |
 | RTX 3070 | 25 | 8 | 11.5 | 11 | 13.7 | 5 | 11.7 | 3.7 | 52 |
 | RTX 3060 Ti | 23 | 8 | 13.7 | 9 | 8.1 | 3 | 13.7 | 5.8 | 61 |
-| RTX 3080 | 23 | 10 | 10.6 | 10 | 14.1 | 6 | 11.4 | 6.1 | 52 |
+| RTX 3080 | 23 | 10 | 10 | 10 | 14.1 | 6 | 11.4 | 6.1 | 52 |
 | AMD Radeon RX 6600 | 23 | 8 | 22.7 | 6 | 10.6 | 4 | 13.2 | 3.7 | 43 |
-| RTX 4060 Ti | 18 | 10 | 11.9 | 8 |  |  | 11.4 | 6.4 | 72 |
+| RTX 4060 Ti | 18 | 10 | 12.5 | 8 |  |  | 12.3 | 7 | 72 |
 | RTX 4060 Laptop GPU | 17 | 8 | 8.6 | 10 |  |  | 9 | 3.6 | 94 |
 | RTX 4070 | 17 | 12 | 17 | 8 |  |  | 17.1 | 8.2 | 65 |
 | RTX 3050 | 17 | 7 | 7.7 | 5 | 4.5 | 4 | 5.5 | 3.4 | 41 |
@@ -59,10 +59,10 @@ FPS medians with and without Resizable BAR for the game apart: the PCs without i
 | RTX 2060 | 14 | 6 |  |  | 6.9 | 5 | 6.2 | 1.9 | 0 |
 | RTX 4050 Laptop GPU | 14 | 6 | 9.9 | 7 |  |  | 8.3 | 4.9 | 79 |
 | RTX 5060 Laptop GPU | 14 | 8 | 10.9 | 6 |  |  | 10.9 | 5.2 | 79 |
-| RTX 5080 | 12 | 16 | 18 | 4 |  |  | 14 | 8.6 | 83 |
+| RTX 5080 | 12 | 16 | 22 | 3 |  |  | 14 | 7.6 | 75 |
 | RTX 3050 Laptop GPU | 12 | 4 | 2.8 | 4 |  |  | 2.8 | 2.1 | 83 |
 | RTX 4070 SUPER | 11 | 12 | 13.4 | 8 |  |  | 13.4 | 7.8 | 91 |
-| RTX 4070 Laptop GPU | 10 | 8 | 10.8 | 8 |  |  | 10.7 | 4.2 | 90 |
+| RTX 4070 Laptop GPU | 10 | 8 | 10.7 | 7 |  |  | 10.7 | 4.2 | 80 |
 | GTX 1660 SUPER | 10 | 6 |  |  | 5.9 | 6 | 5.9 | 2.1 | 0 |
 | RTX 5070 Ti Laptop GPU | 9 | 12 | 13.3 | 6 |  |  | 13.3 | 5.7 | 78 |
 | AMD Radeon RX 6650 XT | 9 | 8 | 12.3 | 4 |  |  | 12.5 | 2 | 56 |
@@ -89,7 +89,7 @@ FPS medians with and without Resizable BAR for the game apart: the PCs without i
 | AMD Radeon(TM) 890M Graphics | 4 | 9 |  |  |  |  |  |  | 75 |
 | AMD Radeon RX 6600 XT | 4 | 8 |  |  |  |  | 21.9 | 10.6 | 75 |
 | RTX 3070 Laptop GPU | 4 | 8 |  |  |  |  |  |  | 75 |
-| RTX 4090 | 4 | 24 |  |  |  |  |  |  | 100 |
+| RTX 4090 | 4 | 24 |  |  |  |  |  |  | 75 |
 | AMD Radeon RX 580 2048SP | 4 | 8 |  |  |  |  |  |  | 0 |
 | AMD  Radeon RX 7800 XT | 4 | 16 |  |  |  |  | 15.1 | 11.2 | 25 |
 | unknown GPU | 4 | 8 |  |  |  |  |  |  | 0 |
@@ -117,39 +117,39 @@ the first 90 seconds left out; a median of the PCs' medians, for groups of 3 PCs
 | | FPS |
 |---|---|
 | **Base** (the game's own frames), median | **11.9** |
-| Base, the fastest quarter | 15.1 |
+| Base, the fastest quarter | 14.7 |
 | Base, the slowest 5 % of each game | 5.5 |
-| **With frame generation**, median | **22.9 FPS on the screen (11.4 FPS base, 126 PCs that played with it)** |
+| **With frame generation**, median | **23 FPS on the screen (11.5 FPS base, 126 PCs that played with it)** |
 
 | Base FPS | 10 or more | 15 or more | 20 or more | 30 or more |
 |---|---|---|---|---|
-| Share of these PCs | 65% | 25% | 11% | 5% |
+| Share of these PCs | 64% | 25% | 11% | 5% |
 
 The figures below count every PC, with Resizable BAR or without.
 
-**291 PCs measured with launcher 0.3.50 or later**: 11.4 FPS median, 14.4 for the fastest quarter, 4.9 in the slowest 5 %; about **17.2 FPS on the screen** with the frame generation each PC played with.
+**293 PCs measured with launcher 0.3.50 or later**: 11.4 FPS median, 14.3 for the fastest quarter, 4.9 in the slowest 5 %; about **17.2 FPS on the screen** with the frame generation each PC played with.
 
 | The game's own FPS | 10 or more | 15 or more | 20 or more | 30 or more |
 |---|---|---|---|---|
-| Share of these PCs | 59% | 23% | 11% | 5% |
+| Share of these PCs | 59% | 23% | 10% | 5% |
 
-**453 PCs measured since 0.3.21 (older, slower engines included)**: 11.7 FPS median, 16.1 for the fastest quarter, 4.6 in the slowest 5 %; about **15.4 FPS on the screen** with the frame generation each PC played with.
+**454 PCs measured since 0.3.21 (older, slower engines included)**: 11.7 FPS median, 16.1 for the fastest quarter, 4.7 in the slowest 5 %; about **15.5 FPS on the screen** with the frame generation each PC played with.
 
 | The game's own FPS | 10 or more | 15 or more | 20 or more | 30 or more |
 |---|---|---|---|---|
 | Share of these PCs | 61% | 30% | 17% | 10% |
 
-**With Resizable BAR for the game: 11.9 FPS median (299 PCs) with it; 9.3 FPS median (109 PCs) without it.** Setup in Julia's Launcher turns it on in NVIDIA's driver; the BIOS side is the player's (the launcher's guide shows how).
+**With Resizable BAR for the game: 11.9 FPS median (298 PCs) with it; 9.3 FPS median (109 PCs) without it.** Setup in Julia's Launcher turns it on in NVIDIA's driver; the BIOS side is the player's (the launcher's guide shows how).
 
 | Preset | PCs measured | FPS median | FPS slowest 5 % |
 |---|---|---|---|
-| Recommended | 125 | 13.3 | 5.9 |
-| Ultra Low | 113 | 9.9 | 3.4 |
+| Recommended | 125 | 13 | 5.7 |
+| Ultra Low | 112 | 9.9 | 3.5 |
 | Fastest | 65 | 11.6 | 5.9 |
-| Modest PC | 52 | 11.1 | 3.6 |
+| Modest PC | 53 | 11.2 | 3.6 |
 | Custom | 51 | 12.6 | 4.7 |
-| Sharp | 20 | 15.5 | 7 |
-| Classic cgbj | 11 | 10.2 | 5.7 |
+| Sharp | 21 | 15.3 | 7.3 |
+| Classic cgbj | 11 | 10.2 | 6 |
 | Recommended-v2 | 7 | 10.1 | 7.4 |
 | Fastest-v2 | 3 | 9.9 | 3.5 |
 | Ultra Low-v2 | 3 | 6.5 | 5.5 |
@@ -158,9 +158,9 @@ The figures below count every PC, with Resizable BAR or without.
 
 | Series | PCs measured | FPS median, ReBAR on | PCs | FPS median, ReBAR off | PCs | FPS median, all |
 |---|---|---|---|---|---|---|
-| RTX 30 | 115 | 10.9 | 78 | 10.4 | 30 | 11 |
-| RTX 50 | 105 | 11.9 | 83 | 8.9 | 12 | 11.9 |
-| RTX 40 | 86 | 11.6 | 74 | 15.4 | 8 | 11.8 |
+| RTX 30 | 115 | 10.7 | 78 | 10.4 | 30 | 11 |
+| RTX 50 | 106 | 11.9 | 83 | 8.9 | 12 | 11.8 |
+| RTX 40 | 86 | 11.8 | 73 | 15.4 | 8 | 11.9 |
 | Radeon RX 6000 | 30 | 14.7 | 19 | 15.7 | 5 | 13.8 |
 | Radeon RX 7000 | 29 | 12.5 | 16 | 14.7 | 7 | 12.7 |
 | GTX 16 | 25 |  |  | 6.2 | 23 | 6.2 |
@@ -176,11 +176,11 @@ game's FPS times the multiplier (the last column). Generated frames look smoothe
 
 | Frame generation | PCs measured | Game's FPS median | FPS slowest 5 % | On the screen (about) |
 |---|---|---|---|---|
-| DLSS FG | 84 | 10.4 | 5.6 | 10.4 |
+| DLSS FG | 83 | 10 | 5.5 | 10 |
 | OFF | 51 | 10.7 | 4.9 | 10.7 |
-| SMOOTH MOTION | 49 | 12.8 | 5.7 | 12.8 |
+| SMOOTH MOTION | 51 | 13.3 | 5.7 | 13.3 |
 | VI 4X | 12 | 10.5 | 5.7 | 42.0 |
-| FSR 3 | 10 | 10.4 | 5.7 | 10.4 |
+| FSR 3 | 11 | 10.5 | 5.9 | 10.5 |
 | VI 2X | 8 | 8.5 | 3.4 | 17.0 |
 
 ## Processors
