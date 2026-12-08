@@ -118,7 +118,7 @@ What comes next, for the engine, the cheats and the save editor: [ROADMAP.md](RO
 The PCs whose players turned **Hardware sharing** on in Julia's Launcher (averages only), brought here with the code:
 
 <!-- hardware:start -->
-**827 PCs** (827 seen in the last 30 days).
+**836 PCs** (836 seen in the last 30 days).
 
 | Average | |
 |---|---|
@@ -128,27 +128,27 @@ The PCs whose players turned **Hardware sharing** on in Julia's Launcher (averag
 
 | Share of PCs | |
 |---|---|
-| Resizable BAR on in the BIOS | 52.2% |
-| Resizable BAR given to the game (D3D12) | 57.8% |
-| Laptops | 15.6% |
+| Resizable BAR on in the BIOS | 51.9% |
+| Resizable BAR given to the game (D3D12) | 57.3% |
+| Laptops | 15.7% |
 | System disk is an SSD | 75.1% |
-| 16 GB of RAM or less | 44.4% |
+| 16 GB of RAM or less | 44.3% |
 | 8 GB of video memory or less | 58.6% |
 
 | Card | PCs | Video memory (GB) | FPS median, ReBAR on | PCs | FPS median, ReBAR off | PCs | FPS median, all | FPS slowest 5 % | Resizable BAR for the game (%) |
 |---|---|---|---|---|---|---|---|---|---|
-| RTX 3060 | 62 | 12 | 10.7 | 21 | 4.7 | 7 | 10.7 | 3.6 | 53 |
+| RTX 3060 | 62 | 12 | 10.7 | 21 | 5.8 | 8 | 10.7 | 3.5 | 53 |
 | RTX 4060 | 41 | 8 | 10.6 | 16 |  |  | 10.6 | 4.8 | 59 |
-| RTX 5060 | 41 | 8 | 10.6 | 18 | 8.8 | 5 | 11.2 | 4.9 | 71 |
-| RTX 5070 | 31 | 12 | 13.7 | 17 | 13.2 | 3 | 13.7 | 5.8 | 74 |
-| AMD Radeon RX 9070 XT | 28 | 16 | 16.8 | 12 |  |  | 15.7 | 9 | 82 |
+| RTX 5060 | 41 | 8 | 11.2 | 19 | 8.8 | 5 | 11.2 | 4.8 | 71 |
+| RTX 5070 | 31 | 12 | 13.7 | 17 | 13.2 | 3 | 13.2 | 5.8 | 74 |
+| AMD Radeon RX 9070 XT | 29 | 16 | 16.8 | 12 |  |  | 15.7 | 9 | 83 |
 | RTX 5060 Ti | 28 | 13 | 12.1 | 12 |  |  | 10.4 | 4.3 | 61 |
 | RTX 3070 | 25 | 8 | 11.5 | 11 | 13.7 | 5 | 11.7 | 3.7 | 52 |
-| RTX 3060 Ti | 23 | 8 | 13.7 | 9 | 8.1 | 3 | 13.7 | 5.8 | 61 |
-| RTX 3080 | 23 | 10 | 9.9 | 9 | 14.1 | 6 | 11.4 | 6.1 | 48 |
-| AMD Radeon RX 6600 | 23 | 8 | 22.7 | 6 | 10.6 | 4 | 15.4 | 4.9 | 48 |
+| RTX 3060 Ti | 23 | 8 | 11.8 | 9 | 8.1 | 3 | 11.8 | 5.8 | 61 |
+| RTX 3080 | 23 | 10 | 10 | 10 | 13.7 | 6 | 11.4 | 5.8 | 52 |
+| AMD Radeon RX 6600 | 23 | 8 | 22.7 | 6 | 10.6 | 4 | 13.2 | 3.7 | 43 |
 
-The full page, with every card and maker: [docs/HARDWARE-STATS.md](docs/HARDWARE-STATS.md) (updated 2026-12-06).
+The full page, with every card and maker: [docs/HARDWARE-STATS.md](docs/HARDWARE-STATS.md) (updated 2026-12-08).
 <!-- hardware:end -->
 
 ## 📁 What is in this repository
