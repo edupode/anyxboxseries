@@ -2,7 +2,7 @@
 
 The hardware of the PCs whose players turned **Hardware sharing** on in Julia's Launcher: averages only
 (groups of fewer than 3 PCs are folded into "other"). Updated every 6 hours by
-[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2026-12-08T18:14:31.325Z.
+[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2026-12-09T03:45:13.773Z.
 
 **836 PCs** (836 seen in the last 30 days).
 
@@ -44,7 +44,7 @@ FPS medians with and without Resizable BAR for the game apart: the PCs without i
 | RTX 5070 | 31 | 12 | 13.7 | 17 | 13.2 | 3 | 13.2 | 5.8 | 74 |
 | AMD Radeon RX 9070 XT | 29 | 16 | 16.8 | 12 |  |  | 15.7 | 9 | 83 |
 | RTX 5060 Ti | 28 | 13 | 12.1 | 12 |  |  | 10.4 | 4.3 | 61 |
-| RTX 3070 | 25 | 8 | 11.5 | 11 | 13.7 | 5 | 11.7 | 3.7 | 52 |
+| RTX 3070 | 25 | 8 | 11.5 | 11 | 13.7 | 5 | 11.7 | 3.2 | 52 |
 | RTX 3060 Ti | 23 | 8 | 11.8 | 9 | 8.1 | 3 | 11.8 | 5.8 | 61 |
 | RTX 3080 | 23 | 10 | 10 | 10 | 13.7 | 6 | 11.4 | 5.8 | 52 |
 | AMD Radeon RX 6600 | 23 | 8 | 22.7 | 6 | 10.6 | 4 | 13.2 | 3.7 | 43 |
@@ -144,7 +144,7 @@ The figures below count every PC, with Resizable BAR or without.
 
 | Preset | PCs measured | FPS median | FPS slowest 5 % |
 |---|---|---|---|
-| Recommended | 127 | 13 | 5.8 |
+| Recommended | 127 | 13 | 5.7 |
 | Ultra Low | 111 | 9.9 | 3.5 |
 | Fastest | 66 | 11.6 | 6.1 |
 | Modest PC | 52 | 11.1 | 3.6 |
@@ -181,7 +181,7 @@ game's FPS times the multiplier (the last column). Generated frames look smoothe
 | SMOOTH MOTION | 53 | 12.8 | 5.7 | 12.8 |
 | OFF | 51 | 10.7 | 4.9 | 10.7 |
 | VI 4X | 13 | 12.7 | 7 | 50.8 |
-| FSR 3 | 11 | 10.2 | 5.9 | 10.2 |
+| FSR 3 | 11 | 10.2 | 5.4 | 10.2 |
 | VI 2X | 8 | 8.5 | 3.5 | 17.0 |
 
 ## Processors
