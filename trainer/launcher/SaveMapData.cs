@@ -1,4 +1,4 @@
-// Xbox Game Trainer, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
+// Julia's Trainer Mod Loader, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
 //
 // The map's regions, for "Reveal the whole map": the 52 named regions (type 2, joaat of the name) and the 837
 // unnamed cells (type 1), as Save Garage lists them (engine/fogdata.py, from game-written saves that reveal the whole

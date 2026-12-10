@@ -1,4 +1,4 @@
-// Xbox Game Trainer, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
+// Julia's Trainer Mod Loader, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
 //
 // The save editor's "Everything" window: every value of the open save in a tree (names where our sources know the
 // hash), search, set a value, copy or remove a list item, and compare with another save. The changes are queued in the
@@ -38,7 +38,7 @@ namespace XboxGameTrainer
             StartPosition = FormStartPosition.CenterParent;
             ClientSize = new Size(1200, 780);
             MinimumSize = new Size(1000, 640);
-            Text = App.L("Everything in the save", "Tudo no save") + " - " + slotName + " - Xbox Game Trainer " + App.Version + " - by edupode";
+            Text = App.L("Everything in the save", "Tudo no save") + " - " + slotName + " - Julia's Trainer Mod Loader " + App.Version + " - by edupode";
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch (Exception) { }
             text = SaveMoney.ExportJson(jsav);
             foreach (var e in edits) text = SaveTree.ApplyText(text, e);
@@ -299,7 +299,7 @@ namespace XboxGameTrainer
             details.Append("Where: " + SaveTree.Pretty(path) + "\n");
             if (n.Kids == null) details.Append("Value in my save: " + SaveTree.Shown(doc, n) + "\n");
             foreach (var r in rows) if (r[0] == path || r[0].StartsWith(path + "/")) { details.Append("Compared: " + SaveTree.Pretty(r[0]) + " " + r[1] + " -> " + r[2] + "\n"); if (details.Length > 1500) break; }
-            details.Append("Xbox Game Trainer " + App.Version);
+            details.Append("Julia's Trainer Mod Loader " + App.Version);
             try { Clipboard.SetText(line + "\r\n\r\n" + details.ToString().Replace("\n", "\r\n")); } catch (Exception) { }
             SaveTree.AddShared(line);
             Reload(path);

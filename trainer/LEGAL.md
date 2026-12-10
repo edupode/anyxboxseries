@@ -1,6 +1,6 @@
 # Legal notice
 
-**Xbox Game Trainer** is an independent, open-source tool by **edupode**, published under the
+**Julia's Trainer Mod Loader** is an independent, open-source tool by **edupode**, published under the
 GPL-3.0 with an attribution term ([LICENSE](LICENSE)).
 
 ## What this repository contains

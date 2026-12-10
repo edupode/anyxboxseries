@@ -1,4 +1,4 @@
-// Xbox Game Trainer, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
+// Julia's Trainer Mod Loader, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
 //
 // The save names everyone shares: names/save-names.txt in the trainer's repository, read when the Everything window
 // opens (the copy kept from the last time first, then the repository's in the background), and "Suggest a name": a

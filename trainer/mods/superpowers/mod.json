@@ -1,0 +1,26 @@
+{
+  "id": "superpowers",
+  "name": { "en": "Superpowers", "pt": "Superpoderes", "fr": "Superpouvoirs", "es": "Superpoderes", "de": "Superkräfte", "it": "Superpoteri" },
+  "description": {
+    "en": "Fly, fire a laser from your eyes and throw everyone around with a shockwave, invincible. By @edupode, after the superhero script mods of GTA V.",
+    "pt": "Voa, dispara um laser dos olhos e atira toda a gente pelo ar com uma onda de choque, invencível. Por @edupode, a partir dos mods de super-herói do GTA V.",
+    "fr": "Vole, tire un laser avec les yeux et projette tout le monde avec une onde de choc, invincible. Par @edupode.",
+    "es": "Vuela, dispara un láser con los ojos y lanza a todos por los aires con una onda expansiva, invencible. Por @edupode.",
+    "de": "Fliege, schieße einen Laser aus den Augen und wirf alle mit einer Schockwelle durch die Luft, unverwundbar. Von @edupode.",
+    "it": "Vola, spara un laser dagli occhi e scaraventa tutti con un'onda d'urto, invincibile. Di @edupode."
+  },
+  "keys": {
+    "en": "G: fly on/off (W flies where you look, SHIFT faster) · X held: eye laser · Z: shockwave. Change them in superpowers.ini.",
+    "pt": "G: voar sim/não (W voa para onde olhas, SHIFT mais rápido) · X premido: laser dos olhos · Z: onda de choque. Muda-as no superpowers.ini.",
+    "fr": "G : voler (W avance où tu regardes, MAJ plus vite) · X maintenu : laser · Z : onde de choc.",
+    "es": "G: volar (W vuela hacia donde miras, SHIFT más rápido) · X mantenida: láser · Z: onda expansiva.",
+    "de": "G: Fliegen an/aus (W fliegt in Blickrichtung, UMSCHALT schneller) · X halten: Laser · Z: Schockwelle.",
+    "it": "G: volo sì/no (W vola dove guardi, MAIUSC più veloce) · X tenuto: laser · Z: onda d'urto."
+  },
+  "author": "edupode",
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/edupode/Xbox-game-trainer/tree/main/mods/superpowers",
+  "game_exe": ["1.0.2.1"],
+  "min_launcher": "1.7.0",
+  "conflicts": []
+}

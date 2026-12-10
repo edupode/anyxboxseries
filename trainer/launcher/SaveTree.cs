@@ -1,4 +1,4 @@
-// Xbox Game Trainer, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
+// Julia's Trainer Mod Loader, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
 //
 // The save editor's "everything" view: the save's whole JSON as a tree that keeps every key in its order (a key that
 // appears twice is two nodes), names for the game's hashed keys where our own sources know the string behind them,

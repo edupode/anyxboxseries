@@ -1,4 +1,5 @@
-# Builds the cheats DLL and XboxGameTrainer.exe on every push; a tag v* makes a release with both.
+# Builds the cheats DLL and JuliasTrainerModLoader.exe (also as XboxGameTrainer.exe) on every push and runs the tests;
+# a tag v* makes a release with them and announces it on Discord (DISCORD_WEBHOOK, nobody pinged).
 name: build
 on:
   push:
@@ -18,17 +19,61 @@ jobs:
       - name: Build
         shell: cmd
         run: call "%GITHUB_WORKSPACE%\build.cmd"
+      - name: Tests
+        shell: pwsh
+        run: |
+          cargo test --workspace
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cmd /c tests\catalog.cmd
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -I tests/rename.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -I tests/announce.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         with:
-          name: xbox-game-trainer
+          name: julias-trainer-mod-loader
           path: |
+            JuliasTrainerModLoader.exe
             XboxGameTrainer.exe
             victory_cheats.dll
+      - name: Release notes
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          # docs/ANNOUNCEMENT.md only when its first line names this version, so old notes are never reused.
+          # Write it English first, then Portuguese, then a line each in French, Spanish, German and Italian.
+          $notes = "Julia's Trainer Mod Loader $env:TAG. Download JuliasTrainerModLoader.exe (or XboxGameTrainer.exe, the same program under its old name) and run it."
+          if (Test-Path docs/ANNOUNCEMENT.md) {
+            $written = (Get-Content docs/ANNOUNCEMENT.md -Raw).Trim()
+            if (($written -split "`n")[0] -match [regex]::Escape($env:TAG.TrimStart('v'))) { $notes = $written }
+          }
+          Set-Content -Path "$env:RUNNER_TEMP/notes.md" -Value $notes -Encoding utf8
       - name: Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          name: Julia's Trainer Mod Loader ${{ github.ref_name }}
+          body_path: ${{ runner.temp }}/notes.md
           files: |
+            JuliasTrainerModLoader.exe
             XboxGameTrainer.exe
             victory_cheats.dll
           prerelease: ${{ contains(github.ref_name, '-') }}
+      - name: Announce on Discord
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          $url = "https://github.com/${{ github.repository }}/releases/tag/$env:TAG"
+          $text = "Julia's Trainer Mod Loader $env:TAG is out.`nPT: saiu o Julia's Trainer Mod Loader $env:TAG.`n$url"
+          # The written text only when it is about this version (its first line names it), so an old one is never posted again.
+          if (Test-Path docs/ANNOUNCEMENT.md) {
+            $written = (Get-Content docs/ANNOUNCEMENT.md -Raw).Trim()
+            if (($written -split "`n")[0] -match [regex]::Escape($env:TAG.TrimStart('v'))) { $text = $written + "`n" + $url }
+          }
+          ./.github/announce.ps1 -Text $text

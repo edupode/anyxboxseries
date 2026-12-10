@@ -1,4 +1,4 @@
-// Xbox Game Trainer, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
+// Julia's Trainer Mod Loader, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
 //
 // The look of the windows: a console home screen. A deep blue that fades down, thin white type, rounded cards,
 // and a white ring around what has the focus. Every control here paints itself, so the windows look the same on every

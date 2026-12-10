@@ -2,7 +2,7 @@
 //! over the game's, that never takes the focus and lets clicks through. While it is open the keys it uses
 //! are taken from the game (a low-level keyboard hook) and handed to the page, as the engine does for its box.
 //!
-//! Xbox Game Trainer by edupode: https://github.com/edupode/Xbox-game-trainer
+//! Julia's Trainer Mod Loader by edupode: https://github.com/edupode/Xbox-game-trainer
 
 use std::ffi::c_void;
 use std::sync::atomic::{AtomicBool, AtomicIsize, Ordering};
@@ -270,7 +270,7 @@ unsafe extern "system" fn keyboard(code: i32, wp: WPARAM, lp: LPARAM) -> LRESULT
 pub fn start() {
     let _ = std::thread::Builder::new().name("xbox game trainer window".into()).spawn(|| {
         let class = wide("XboxGameTrainerPage");
-        let title = wide("Xbox Game Trainer by edupode");
+        let title = wide("Julia's Trainer Mod Loader by edupode");
         let mut module = std::ptr::null_mut();
         // SAFETY: our own DLL, found from one of its functions; the handle is not counted.
         unsafe {

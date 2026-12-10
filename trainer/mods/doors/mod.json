@@ -1,0 +1,14 @@
+{
+  "id": "doors",
+  "name": { "en": "Every door opens", "pt": "Todas as portas abrem", "fr": "Toutes les portes s'ouvrent", "es": "Todas las puertas se abren", "de": "Jede Tür geht auf", "it": "Ogni porta si apre" },
+  "description": {
+    "en": "Doors the game keeps locked open when you push them: shops, back rooms, gates.",
+    "pt": "As portas que o jogo mantém trancadas abrem quando as empurras: lojas, salas dos fundos, portões."
+  },
+  "author": "edupode",
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/edupode/Xbox-game-trainer/tree/main/mods/doors",
+  "game_exe": ["1.0.2.1"],
+  "min_launcher": "1.7.0",
+  "conflicts": []
+}

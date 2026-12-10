@@ -1,4 +1,4 @@
-// Xbox Game Trainer, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
+// Julia's Trainer Mod Loader, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
 //
 // The save editor's weapon options: each character's ammo (set, or filled to a full load, and the ordinary types they
 // lack added), the guns they lack added the way the game writes a gun it gives you (verified recipes, experimental

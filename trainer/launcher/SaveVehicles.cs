@@ -1,4 +1,4 @@
-// Xbox Game Trainer, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
+// Julia's Trainer Mod Loader, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
 //
 // The save editor's vehicles and garages: each garage and its parking spots and the cars in them, a parked car's
 // plate, giving a garage, adding a car to a free spot, the three upgrades a parked car can take (turbo, transmission,

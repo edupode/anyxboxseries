@@ -1,0 +1,35 @@
+{
+  "id": "car-glass",
+  "name": {
+    "en": "Shatter Car Glass",
+    "pt": "Partir Vidros dos Carros",
+    "fr": "Briser les vitres",
+    "es": "Romper cristales",
+    "de": "Autoscheiben zerschlagen",
+    "it": "Rompi i vetri"
+  },
+  "description": {
+    "en": "One key breaks every window of every car around you (25 m). By @edupode.",
+    "pt": "Uma tecla parte todos os vidros de todos os carros à tua volta (25 m). Por @edupode.",
+    "fr": "Une touche brise toutes les vitres des voitures autour de toi. Par @edupode.",
+    "es": "Una tecla rompe todos los cristales de los coches a tu alrededor. Por @edupode.",
+    "de": "Eine Taste zerschlägt alle Scheiben der Autos um dich herum. Von @edupode.",
+    "it": "Un tasto rompe tutti i vetri delle auto intorno a te. Di @edupode."
+  },
+  "keys": {
+    "en": "B: break the windows of every car within 25 m (radius in car-glass.ini).",
+    "pt": "B: partir os vidros de todos os carros a 25 m (o raio está no car-glass.ini).",
+    "fr": "B : briser les vitres à 25 m.",
+    "es": "B: romper los cristales a 25 m.",
+    "de": "B: Scheiben im Umkreis von 25 m zerschlagen.",
+    "it": "B: rompi i vetri entro 25 m."
+  },
+  "author": "edupode",
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/edupode/Xbox-game-trainer/tree/main/mods/car-glass",
+  "game_exe": [
+    "1.0.2.1"
+  ],
+  "min_launcher": "1.7.0",
+  "conflicts": []
+}

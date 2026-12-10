@@ -1,0 +1,17 @@
+[package]
+name = "mod-quick-shower"
+description = "Julia's Trainer Mod Loader by edupode: a quick shower."
+version = "1.0.1"
+authors.workspace = true
+repository.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "quick_shower"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+vi-mod-kit.workspace = true

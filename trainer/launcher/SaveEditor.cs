@@ -1,4 +1,4 @@
-// Xbox Game Trainer, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
+// Julia's Trainer Mod Loader, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
 //
 // The save editor: a window that lists the game's save slots on this PC and changes what is in them: each
 // character's money (pocket and home stash), levels, skills, special meter and consumables, and the health, armour,
@@ -162,7 +162,7 @@ namespace XboxGameTrainer
         {
             SuspendLayout();
             Controls.Clear();
-            Text = App.L("Save editor", "Editor de saves") + " - Xbox Game Trainer " + App.Version + " - by edupode";
+            Text = App.L("Save editor", "Editor de saves") + " - Julia's Trainer Mod Loader " + App.Version + " - by edupode";
 
             Controls.Add(new PsLabel(App.L("Save editor", "Editor de saves"), Ps.Light(26f), Ps.Text) { Location = new Point(36, 22) });
             Controls.Add(new PsLabel(App.L("Close the game first. A copy of the save is kept before every change.", "Fecha o jogo primeiro. Antes de cada mudança fica uma cópia do save."), Ps.Ui(10f), Ps.Muted) { Location = new Point(40, 72) });
@@ -1096,7 +1096,7 @@ namespace XboxGameTrainer
                 foreach (var n in free) num.Items.Add(SaveCreator.Name(n));
                 num.SelectedIndex = 0;
                 f.Controls.Add(new PsLabel(App.L("Name", "Nome"), Ps.Ui(10.5f), Ps.Text) { Location = new Point(24, 114) });
-                var title = new TextBox { Location = new Point(200, 110), Width = 330, BackColor = Ps.Field, ForeColor = Ps.Text, BorderStyle = BorderStyle.FixedSingle, Font = Ps.Ui(10.5f), Text = (slot.Title ?? slot.Name) + " (trainer)" };
+                var title = new TextBox { Location = new Point(200, 110), Width = 330, BackColor = Ps.Field, ForeColor = Ps.Text, BorderStyle = BorderStyle.FixedSingle, Font = Ps.Ui(10.5f), MaxLength = SaveCreator.TitleMax, Text = SaveCreator.DefaultTitle(slot.Title, slot.Name) };
                 f.Controls.Add(new PsLabel(App.L("Everything at most", "Tudo no máximo"), Ps.Ui(10.5f), Ps.Text) { Location = new Point(24, 156) });
                 var most = new PsToggle { Location = new Point(200, 152), On = true };
                 f.Controls.Add(new PsLabel(App.L("$50M each, bars, skills, guns, clothes, garages, the progress and world options, the 62 cheats; plus what the tabs and Everything ask for now. This save is not changed.",

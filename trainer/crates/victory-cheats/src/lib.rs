@@ -1,10 +1,10 @@
-//! Xbox Game Trainer, by edupode (https://github.com/edupode/Xbox-game-trainer): the F8 cheats menu as a DLL
+//! Julia's Trainer Mod Loader, by edupode (https://github.com/edupode/Xbox-game-trainer): the F8 cheats menu as a DLL
 //! for any VIctory build.
 //!
 //! - In an engine with mod API version 2 (Julia's Launcher 0.3.57 and later), from the mods folder beside
 //!   victory.exe: the engine calls [`victory_mod_init`] with its table and draws the page in its own box.
 //! - In any other build ([`standalone`]): loaded from `%LOCALAPPDATA%ictory\mods` (NV, NV-Next, Foxhound) or
-//!   put in the game by the Xbox Game Trainer launcher; the DLL finds the game itself and draws the page in a
+//!   put in the game by the Julia's Trainer Mod Loader launcher; the DLL finds the game itself and draws the page in a
 //!   window of its own ([`overlay`]).
 //!
 //! Either way the trainer hooks the game's own cheat-input handler and calls the game's functions, and the
@@ -36,7 +36,7 @@ pub const CREDITS_LINE: &str = " CREDITS: EDUPODE - GITHUB.COM/EDUPODE/XBOX-GAME
 /// The credits, for anyone who asks the DLL (a NUL-terminated string).
 #[unsafe(no_mangle)]
 pub extern "C" fn xbox_game_trainer_credits() -> *const std::ffi::c_char {
-    c"Xbox Game Trainer by edupode - https://github.com/edupode/Xbox-game-trainer".as_ptr()
+    c"Julia's Trainer Mod Loader (formerly Xbox Game Trainer) by edupode - https://github.com/edupode/Xbox-game-trainer".as_ptr()
 }
 
 /// Windows calls this when the DLL is loaded: a build without a mod loader for it gets the standalone start.
@@ -113,12 +113,12 @@ pub unsafe extern "C" fn victory_mod_init(table: *const victory_mod_api::ModApi)
     let Some(table) = (unsafe { table.as_ref() }) else { return 1 };
     if table.version < 2 {
         // An engine without the F8 page in its mod API: say so in its log and stay out of the way.
-        let note = c"Xbox Game Trainer needs Julia's Launcher 0.3.57 or later (mod API version 2)";
+        let note = c"Julia's Trainer Mod Loader needs Julia's Launcher 0.3.57 or later (mod API version 2)";
         (table.log)(note.as_ptr());
         return 2;
     }
     if !standalone::claim() {
-        let note = c"Xbox Game Trainer by edupode: already running in this game (a second copy stays out)";
+        let note = c"Julia's Trainer Mod Loader by edupode: already running in this game (a second copy stays out)";
         (table.log)(note.as_ptr());
         return 3;
     }

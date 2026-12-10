@@ -1,0 +1,14 @@
+{
+  "id": "quick-shower",
+  "name": { "en": "Quick shower", "pt": "Banho rápido", "fr": "Douche rapide", "es": "Ducha rápida", "de": "Schnelle Dusche", "it": "Doccia veloce" },
+  "description": {
+    "en": "Showers take a fraction of the time. Every shower is logged, to tune it after a game test.",
+    "pt": "Os banhos demoram uma fração do tempo. Cada banho fica no registo, para afinar depois de um teste no jogo."
+  },
+  "author": "edupode",
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/edupode/Xbox-game-trainer/tree/main/mods/quick-shower",
+  "game_exe": ["1.0.2.1"],
+  "min_launcher": "1.7.0",
+  "conflicts": []
+}

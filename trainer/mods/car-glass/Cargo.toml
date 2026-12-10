@@ -1,0 +1,17 @@
+[package]
+name = "mod-car-glass"
+description = "Julia's Trainer Mod Loader by edupode: every car window around you shatters at a key."
+version = "1.0.0"
+authors.workspace = true
+repository.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "car_glass"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+vi-mod-kit.workspace = true

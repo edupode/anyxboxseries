@@ -1,0 +1,115 @@
+# Julia's Trainer Mod Loader (formerly Xbox Game Trainer), by edupode: releases a catalog mod.
+# A tag mod-<id>-v<x.y.z> builds mods/<id> (Cargo package mod-<id>, the same version), releases <id>.dll, puts it in
+# catalog/mods.json, signs the catalog with the CATALOG_SIGNING_KEY secret, commits it to main and announces the
+# mod on Discord (DISCORD_WEBHOOK, nobody pinged), unless the tag says `batch`: see mods-batch.yml.
+name: mod release
+on:
+  push:
+    tags: ['mod-*']
+permissions:
+  contents: write
+# One group per tag: a shared group keeps only one pending run and cancels the others when several mod tags are
+# pushed together. The catalog step below retries its push instead.
+concurrency:
+  group: mod-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Which mod
+        id: mod
+        shell: pwsh
+        run: |
+          if ($env:TAG -notmatch '^mod-([a-z0-9-]{1,40})-v(\d+\.\d+\.\d+)$') { throw "the tag $env:TAG is not mod-<id>-v<x.y.z>" }
+          $id = $Matches[1]; $version = $Matches[2]
+          # actions/checkout may leave a lightweight copy of the tag: fetch the annotated one to read its note.
+          git fetch --quiet --force origin "refs/tags/$($env:TAG):refs/tags/$($env:TAG)"
+          $note = (git for-each-ref "refs/tags/$env:TAG" --format='%(contents:subject)' | Out-String).Trim()
+          "note=$note" >> $env:GITHUB_OUTPUT
+          $meta = Get-Content "mods/$id/mod.json" -Raw | ConvertFrom-Json
+          if ($meta.id -ne $id) { throw "mods/$id/mod.json says id $($meta.id)" }
+          $cargo = Get-Content "mods/$id/Cargo.toml" -Raw
+          if ($cargo -notmatch "(?m)^version\s*=\s*`"$([regex]::Escape($version))`"") { throw "mods/$id/Cargo.toml is not at version $version" }
+          Copy-Item "mods/$id/mod.json" "$env:RUNNER_TEMP/mod.json"
+          "id=$id" >> $env:GITHUB_OUTPUT
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "lib=$($id -replace '-', '_')" >> $env:GITHUB_OUTPUT
+      - name: Rust (from rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+      - name: Test and build
+        shell: pwsh
+        run: |
+          cargo test -p "mod-${{ steps.mod.outputs.id }}"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cargo build --release -p "mod-${{ steps.mod.outputs.id }}"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Copy-Item "target/release/${{ steps.mod.outputs.lib }}.dll" "$env:RUNNER_TEMP/${{ steps.mod.outputs.id }}.dll"
+          Copy-Item "$env:RUNNER_TEMP/${{ steps.mod.outputs.id }}.dll" "${{ steps.mod.outputs.id }}.dll"
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.mod.outputs.id }}.dll
+          body: |
+            A mod for Julia's Trainer Mod Loader by edupode. Install it from the trainer: Mods, then Install.
+            Source: https://github.com/${{ github.repository }}/tree/${{ github.ref_name }}/mods/${{ steps.mod.outputs.id }}
+      - name: The catalog on main
+        shell: pwsh
+        env:
+          CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+        run: |
+          if ([string]::IsNullOrEmpty($env:CATALOG_SIGNING_KEY)) { throw 'the CATALOG_SIGNING_KEY secret is not set' }
+          cmd /c tools\build.cmd
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Copy-Item target\CatalogTool.exe "$env:RUNNER_TEMP\CatalogTool.exe"
+          $tool = "$env:RUNNER_TEMP\CatalogTool.exe"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          $keys = [regex]::Matches((Get-Content launcher\Catalog.cs -Raw), 'FromHex\("([0-9a-f]{64})"\)') | ForEach-Object { $_.Groups[1].Value }
+          $pushed = $false
+          for ($try = 1; $try -le 6 -and -not $pushed; $try++) {
+          git fetch -q origin main
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          git checkout -q -B main origin/main
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $tool set catalog\mods.json "$env:RUNNER_TEMP\mod.json" "$env:RUNNER_TEMP\${{ steps.mod.outputs.id }}.dll" $env:TAG
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $tool sign catalog\mods.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $good = $false
+          foreach ($k in $keys) { & $tool verify catalog\mods.json $k; if ($LASTEXITCODE -eq 0) { $good = $true } }
+          if (-not $good) { throw 'the catalog is not signed with a key the launcher knows' }
+          git add catalog/mods.json catalog/mods.json.sig
+          git commit -q -m "Catalog: ${{ steps.mod.outputs.id }} ${{ steps.mod.outputs.version }}"
+          git push origin main
+          if ($LASTEXITCODE -eq 0) { $pushed = $true } else { Write-Host "main moved (another mod's catalog commit): try $try again"; Start-Sleep -Seconds (5 * $try) }
+          }
+          if (-not $pushed) { throw 'the catalog could not be pushed to main after 6 tries' }
+      - name: Announce on Discord
+        # A tag made with `git tag -a <tag> -m batch` is part of a batch: the batch gets one post of its own
+        # (mods-batch.yml), so this mod gets none.
+        if: ${{ !startsWith(steps.mod.outputs.note, 'batch') }}
+        shell: pwsh
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          $meta = Get-Content "$env:RUNNER_TEMP/mod.json" -Raw -Encoding utf8 | ConvertFrom-Json
+          # English first, then Portuguese, then the other languages' names.
+          function Pick($o, $lang) { if ($o -and $o.$lang) { $o.$lang } elseif ($o) { $o.en } else { '' } }
+          $version = '${{ steps.mod.outputs.version }}'
+          $new = $version -eq '1.0.0'
+          $url = "https://github.com/${{ github.repository }}/releases/tag/$env:TAG"
+          $en = Pick $meta.name 'en'; $pt = Pick $meta.name 'pt'
+          $lines = @()
+          $lines += if ($new) { "**New mod** for Julia's Trainer Mod Loader: **$en** $version - open the trainer, Mods, Install." } else { "**Mod update** for Julia's Trainer Mod Loader: **$en** $version - open the trainer, Mods, Update." }
+          $lines += (Pick $meta.description 'en')
+          $lines += if ($new) { "PT: **Novo mod**: **$pt** - abre o trainer, Mods, Instalar. $(Pick $meta.description 'pt')" } else { "PT: **Atualização**: **$pt** - abre o trainer, Mods, Atualizar. $(Pick $meta.description 'pt')" }
+          $lines += "FR: $(Pick $meta.name 'fr') · ES: $(Pick $meta.name 'es') · DE: $(Pick $meta.name 'de') · IT: $(Pick $meta.name 'it')"
+          $lines += $url
+          $text = $lines -join "`n"
+          ./.github/announce.ps1 -Text $text

@@ -1,0 +1,35 @@
+{
+  "id": "low-gravity",
+  "name": {
+    "en": "Low Gravity",
+    "pt": "Gravidade Baixa",
+    "fr": "Gravité faible",
+    "es": "Gravedad baja",
+    "de": "Niedrige Schwerkraft",
+    "it": "Gravità ridotta"
+  },
+  "description": {
+    "en": "Jump like on the Moon: the whole world falls slowly, people, cars and you. By @edupode.",
+    "pt": "Salta como na Lua: o mundo todo cai devagar, pessoas, carros e tu. Por @edupode.",
+    "fr": "Saute comme sur la Lune : tout le monde tombe lentement. Par @edupode.",
+    "es": "Salta como en la Luna: todo cae despacio, gente, coches y tú. Por @edupode.",
+    "de": "Springe wie auf dem Mond: alles fällt langsam. Von @edupode.",
+    "it": "Salta come sulla Luna: tutto cade piano. Di @edupode."
+  },
+  "keys": {
+    "en": "L: low gravity on/off. level = moon, low or none in low-gravity.ini.",
+    "pt": "L: gravidade baixa sim/não. level = moon, low ou none no low-gravity.ini.",
+    "fr": "L : gravité faible oui/non.",
+    "es": "L: gravedad baja sí/no.",
+    "de": "L: niedrige Schwerkraft an/aus.",
+    "it": "L: gravità ridotta sì/no."
+  },
+  "author": "edupode",
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/edupode/Xbox-game-trainer/tree/main/mods/low-gravity",
+  "game_exe": [
+    "1.0.2.1"
+  ],
+  "min_launcher": "1.7.0",
+  "conflicts": []
+}

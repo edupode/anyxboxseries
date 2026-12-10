@@ -1,0 +1,282 @@
+{
+  "format": 1,
+  "updated": "2026-12-09T18:56:34Z",
+  "mods": [
+    {
+      "id": "body-swap",
+      "name": {
+        "en": "Body Swap",
+        "pt": "Trocar de Corpo",
+        "fr": "Échange de corps",
+        "es": "Cambio de cuerpo",
+        "de": "Körpertausch",
+        "it": "Scambio di corpo"
+      },
+      "description": {
+        "en": "Take the look of the person nearest to you, and go back to your own character with another key. By @edupode.",
+        "pt": "Fica com o aspeto da pessoa mais perto de ti e volta ao teu personagem com outra tecla. Por @edupode.",
+        "fr": "Prends l'apparence de la personne la plus proche, puis reviens à ton personnage. Par @edupode.",
+        "es": "Toma el aspecto de la persona más cercana y vuelve a tu personaje con otra tecla. Por @edupode.",
+        "de": "Nimm das Aussehen der nächsten Person an und kehre mit einer anderen Taste zurück. Von @edupode.",
+        "it": "Prendi l'aspetto della persona più vicina e torna al tuo personaggio con un altro tasto. Di @edupode."
+      },
+      "keys": {
+        "en": "F6: become the person nearest to you (30 m) · F7: back to your character.",
+        "pt": "F6: virar a pessoa mais perto de ti (30 m) · F7: voltar ao teu personagem.",
+        "fr": "F6 : devenir la personne la plus proche · F7 : revenir.",
+        "es": "F6: convertirte en la persona más cercana · F7: volver.",
+        "de": "F6: zur nächsten Person werden · F7: zurück.",
+        "it": "F6: diventa la persona più vicina · F7: torna indietro."
+      },
+      "author": "edupode",
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/edupode/Xbox-game-trainer/tree/main/mods/body-swap",
+      "game_exe": [
+        "1.0.2.1"
+      ],
+      "min_launcher": "1.7.0",
+      "conflicts": [],
+      "version": "1.0.0",
+      "file": "https://github.com/edupode/Xbox-game-trainer/releases/download/mod-body-swap-v1.0.0/body-swap.dll",
+      "sha256": "7417e3fca17870bf95a9d522d1aa896157a582d1129dbc96b50b61a37e600b6e",
+      "size": 246784
+    },
+    {
+      "id": "car-glass",
+      "name": {
+        "en": "Shatter Car Glass",
+        "pt": "Partir Vidros dos Carros",
+        "fr": "Briser les vitres",
+        "es": "Romper cristales",
+        "de": "Autoscheiben zerschlagen",
+        "it": "Rompi i vetri"
+      },
+      "description": {
+        "en": "One key breaks every window of every car around you (25 m). By @edupode.",
+        "pt": "Uma tecla parte todos os vidros de todos os carros à tua volta (25 m). Por @edupode.",
+        "fr": "Une touche brise toutes les vitres des voitures autour de toi. Par @edupode.",
+        "es": "Una tecla rompe todos los cristales de los coches a tu alrededor. Por @edupode.",
+        "de": "Eine Taste zerschlägt alle Scheiben der Autos um dich herum. Von @edupode.",
+        "it": "Un tasto rompe tutti i vetri delle auto intorno a te. Di @edupode."
+      },
+      "keys": {
+        "en": "B: break the windows of every car within 25 m (radius in car-glass.ini).",
+        "pt": "B: partir os vidros de todos os carros a 25 m (o raio está no car-glass.ini).",
+        "fr": "B : briser les vitres à 25 m.",
+        "es": "B: romper los cristales a 25 m.",
+        "de": "B: Scheiben im Umkreis von 25 m zerschlagen.",
+        "it": "B: rompi i vetri entro 25 m."
+      },
+      "author": "edupode",
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/edupode/Xbox-game-trainer/tree/main/mods/car-glass",
+      "game_exe": [
+        "1.0.2.1"
+      ],
+      "min_launcher": "1.7.0",
+      "conflicts": [],
+      "version": "1.0.0",
+      "file": "https://github.com/edupode/Xbox-game-trainer/releases/download/mod-car-glass-v1.0.0/car-glass.dll",
+      "sha256": "04c125f0bfaace3af0794393df99cbed954847bcdd58d91951987e44c150e0cf",
+      "size": 262144
+    },
+    {
+      "id": "doors",
+      "name": {
+        "en": "Every door opens",
+        "pt": "Todas as portas abrem",
+        "fr": "Toutes les portes s'ouvrent",
+        "es": "Todas las puertas se abren",
+        "de": "Jede Tür geht auf",
+        "it": "Ogni porta si apre"
+      },
+      "description": {
+        "en": "Doors the game keeps locked open when you push them: shops, back rooms, gates.",
+        "pt": "As portas que o jogo mantém trancadas abrem quando as empurras: lojas, salas dos fundos, portões."
+      },
+      "author": "edupode",
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/edupode/Xbox-game-trainer/tree/main/mods/doors",
+      "game_exe": [
+        "1.0.2.1"
+      ],
+      "min_launcher": "1.7.0",
+      "conflicts": [],
+      "version": "1.0.1",
+      "file": "https://github.com/edupode/Xbox-game-trainer/releases/download/mod-doors-v1.0.1/doors.dll",
+      "sha256": "a6c11c3e81ca8cab63bf402fd1ec4a34ccf4f59eb0811b099f644b6fdb4b19a8",
+      "size": 253952
+    },
+    {
+      "id": "gravity-gun",
+      "name": {
+        "en": "Gravity Gun",
+        "pt": "Arma da Gravidade",
+        "fr": "Pistolet à gravité",
+        "es": "Pistola de gravedad",
+        "de": "Gravitationskanone",
+        "it": "Pistola gravitazionale"
+      },
+      "description": {
+        "en": "Grab the person or car you look at, carry it in the air and throw it far. By @edupode.",
+        "pt": "Agarra a pessoa ou o carro para onde olhas, leva-o pelo ar e atira-o longe. Por @edupode.",
+        "fr": "Attrape la personne ou la voiture que tu regardes et lance-la. Par @edupode.",
+        "es": "Agarra a la persona o el coche que miras y lánzalo lejos. Por @edupode.",
+        "de": "Greife die Person oder das Auto, das du ansiehst, und wirf es weit. Von @edupode.",
+        "it": "Afferra la persona o l'auto che guardi e lanciala lontano. Di @edupode."
+      },
+      "keys": {
+        "en": "T: grab / drop what you look at · Y: throw it where you look.",
+        "pt": "T: agarrar / largar o que estás a olhar · Y: atirar para onde olhas.",
+        "fr": "T : attraper / lâcher · Y : lancer.",
+        "es": "T: agarrar / soltar · Y: lanzar.",
+        "de": "T: greifen / loslassen · Y: werfen.",
+        "it": "T: afferra / lascia · Y: lancia."
+      },
+      "author": "edupode",
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/edupode/Xbox-game-trainer/tree/main/mods/gravity-gun",
+      "game_exe": [
+        "1.0.2.1"
+      ],
+      "min_launcher": "1.7.0",
+      "conflicts": [],
+      "version": "1.0.0",
+      "file": "https://github.com/edupode/Xbox-game-trainer/releases/download/mod-gravity-gun-v1.0.0/gravity-gun.dll",
+      "sha256": "5879e905c79fd40431db4bea3d132e09505d914a44a98da98e4c7b809519a50a",
+      "size": 267264
+    },
+    {
+      "id": "low-gravity",
+      "name": {
+        "en": "Low Gravity",
+        "pt": "Gravidade Baixa",
+        "fr": "Gravité faible",
+        "es": "Gravedad baja",
+        "de": "Niedrige Schwerkraft",
+        "it": "Gravità ridotta"
+      },
+      "description": {
+        "en": "Jump like on the Moon: the whole world falls slowly, people, cars and you. By @edupode.",
+        "pt": "Salta como na Lua: o mundo todo cai devagar, pessoas, carros e tu. Por @edupode.",
+        "fr": "Saute comme sur la Lune : tout le monde tombe lentement. Par @edupode.",
+        "es": "Salta como en la Luna: todo cae despacio, gente, coches y tú. Por @edupode.",
+        "de": "Springe wie auf dem Mond: alles fällt langsam. Von @edupode.",
+        "it": "Salta come sulla Luna: tutto cade piano. Di @edupode."
+      },
+      "keys": {
+        "en": "L: low gravity on/off. level = moon, low or none in low-gravity.ini.",
+        "pt": "L: gravidade baixa sim/não. level = moon, low ou none no low-gravity.ini.",
+        "fr": "L : gravité faible oui/non.",
+        "es": "L: gravedad baja sí/no.",
+        "de": "L: niedrige Schwerkraft an/aus.",
+        "it": "L: gravità ridotta sì/no."
+      },
+      "author": "edupode",
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/edupode/Xbox-game-trainer/tree/main/mods/low-gravity",
+      "game_exe": [
+        "1.0.2.1"
+      ],
+      "min_launcher": "1.7.0",
+      "conflicts": [],
+      "version": "1.0.0",
+      "file": "https://github.com/edupode/Xbox-game-trainer/releases/download/mod-low-gravity-v1.0.0/low-gravity.dll",
+      "sha256": "68b8032e0414df0e35ef6f18d586fd344677b95f3f023bb00222a687fde3ec56",
+      "size": 237568
+    },
+    {
+      "id": "quick-shower",
+      "name": {
+        "en": "Quick shower",
+        "pt": "Banho rápido",
+        "fr": "Douche rapide",
+        "es": "Ducha rápida",
+        "de": "Schnelle Dusche",
+        "it": "Doccia veloce"
+      },
+      "description": {
+        "en": "Showers take a fraction of the time. Every shower is logged, to tune it after a game test.",
+        "pt": "Os banhos demoram uma fração do tempo. Cada banho fica no registo, para afinar depois de um teste no jogo."
+      },
+      "author": "edupode",
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/edupode/Xbox-game-trainer/tree/main/mods/quick-shower",
+      "game_exe": [
+        "1.0.2.1"
+      ],
+      "min_launcher": "1.7.0",
+      "conflicts": [],
+      "version": "1.0.1",
+      "file": "https://github.com/edupode/Xbox-game-trainer/releases/download/mod-quick-shower-v1.0.1/quick-shower.dll",
+      "sha256": "b12730ba454658ff6c284381fdc3dba8c9fddbcbe45548918a8fb31509cd32a0",
+      "size": 253440
+    },
+    {
+      "id": "superpowers",
+      "name": {
+        "en": "Superpowers",
+        "pt": "Superpoderes",
+        "fr": "Superpouvoirs",
+        "es": "Superpoderes",
+        "de": "Superkräfte",
+        "it": "Superpoteri"
+      },
+      "description": {
+        "en": "Fly, fire a laser from your eyes and throw everyone around with a shockwave, invincible. By @edupode, after the superhero script mods of GTA V.",
+        "pt": "Voa, dispara um laser dos olhos e atira toda a gente pelo ar com uma onda de choque, invencível. Por @edupode, a partir dos mods de super-herói do GTA V.",
+        "fr": "Vole, tire un laser avec les yeux et projette tout le monde avec une onde de choc, invincible. Par @edupode.",
+        "es": "Vuela, dispara un láser con los ojos y lanza a todos por los aires con una onda expansiva, invencible. Por @edupode.",
+        "de": "Fliege, schieße einen Laser aus den Augen und wirf alle mit einer Schockwelle durch die Luft, unverwundbar. Von @edupode.",
+        "it": "Vola, spara un laser dagli occhi e scaraventa tutti con un'onda d'urto, invincibile. Di @edupode."
+      },
+      "keys": {
+        "en": "G: fly on/off (W flies where you look, SHIFT faster) · X held: eye laser · Z: shockwave. Change them in superpowers.ini.",
+        "pt": "G: voar sim/não (W voa para onde olhas, SHIFT mais rápido) · X premido: laser dos olhos · Z: onda de choque. Muda-as no superpowers.ini.",
+        "fr": "G : voler (W avance où tu regardes, MAJ plus vite) · X maintenu : laser · Z : onde de choc.",
+        "es": "G: volar (W vuela hacia donde miras, SHIFT más rápido) · X mantenida: láser · Z: onda expansiva.",
+        "de": "G: Fliegen an/aus (W fliegt in Blickrichtung, UMSCHALT schneller) · X halten: Laser · Z: Schockwelle.",
+        "it": "G: volo sì/no (W vola dove guardi, MAIUSC più veloce) · X tenuto: laser · Z: onda d'urto."
+      },
+      "author": "edupode",
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/edupode/Xbox-game-trainer/tree/main/mods/superpowers",
+      "game_exe": [
+        "1.0.2.1"
+      ],
+      "min_launcher": "1.7.0",
+      "conflicts": [],
+      "version": "1.0.0",
+      "file": "https://github.com/edupode/Xbox-game-trainer/releases/download/mod-superpowers-v1.0.0/superpowers.dll",
+      "sha256": "802901aae80aeedaea94b8e922cfb948070956497658116307635fee99415910",
+      "size": 271872
+    },
+    {
+      "id": "zombies",
+      "name": {
+        "en": "Zombies",
+        "pt": "Zumbis",
+        "fr": "Zombies",
+        "es": "Zombis",
+        "de": "Zombies",
+        "it": "Zombi"
+      },
+      "description": {
+        "en": "Survive: the city's people are zombies that hear you sprint, shoot or drive. Broken cars stand on the roads and the sky stays dark.",
+        "pt": "Sobrevive: as pessoas da cidade são zumbis que te ouvem correr, disparar ou conduzir. Carros partidos ficam parados nas estradas e o céu fica escuro."
+      },
+      "author": "edupode",
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/edupode/Xbox-game-trainer/tree/main/mods/zombies",
+      "game_exe": [
+        "1.0.2.1"
+      ],
+      "min_launcher": "1.7.0",
+      "conflicts": [],
+      "version": "1.0.0",
+      "file": "https://github.com/edupode/Xbox-game-trainer/releases/download/mod-zombies-v1.0.0/zombies.dll",
+      "sha256": "0550b0f37dc0c428b98dd76c1c50b55882e5d04a4d599be131837ecbdf025c14",
+      "size": 300544
+    }
+  ]
+}

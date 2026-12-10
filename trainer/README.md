@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🎮 Xbox Game Trainer
+# 🎮 Julia's Trainer Mod Loader
+
+*Formerly Xbox Game Trainer. Now also a mod loader: a catalog of mods that install on any build.*
 
 **Cheats for any VIctory build. Press F8 in the game.**
 
@@ -40,12 +42,13 @@ It works with every VIctory build, without changing any of the build's files:
 | Section | Cheats |
 |---|---|
 | **Money** | **Up to $50,000,000 in your pocket** (type it, or +$1,000,000), kept in your saves · a minus takes money away |
-| **Player** | Invincible · infinite ammo · infinite stamina · never wanted · run speed up to 2x · heal now · wanted level 0-6 · noclip (fly through walls) · never fall over · invisible · breathe under water · super jump · heal fast · drunk · no gravity · everyone ignores you · dry off · call off the police reports |
+| **Player** | Invincible · infinite ammo · infinite stamina · never wanted · run speed up to 2x · heal now · wanted level 0-6 · noclip (fly through walls, where the camera looks) · never fall over · **never fall off bikes** · **shrug off hits** · **ghost** · invisible · breathe under water · super jump · heal fast · drunk · no gravity · everyone ignores you · dry off · call off the police reports |
 | **Weapons** | Give all weapons · any weapon by name (93) |
 | **Vehicles** | Spawn any vehicle by name (327) · the game's 8 cheat cars · repair · flip upright · boost · no damage · bulletproof tyres · car repairs itself · faster car · unbreakable car (no dents) · car always clean · make this car yours · unlock the cars around |
 | **Teleport** | To the map waypoint · 10 m ahead · save places and go back to them · home mailbox, home safe and a product stash for every player |
-| **World** | Time of day · freeze time · any weather · slow motion · **people and traffic density** (fewer = more FPS) · put out the fires around |
-| **Chaos** | Arm everyone · riot · everyone attacks you · throw the cars or the people up · clear the area · bodyguards · blow up the cars around · explosion ahead · pop the heads around · people run from you |
+| **World** | Time of day · freeze time · any weather · **wind 0-40 m/s** · slow motion · **people and traffic density** (fewer = more FPS) · put out the fires around |
+| **Chaos** | Arm everyone · riot · everyone attacks you · throw the cars or the people up · clear the area · bodyguards · blow up the cars around · explosion ahead · pop the heads around · **hands up, everyone** · **everyone cowers** · people run from you |
+| **18+ (adults only)** | ⚠️ **Nudity. For adult players only (18+).** Take your clothes off · everyone around naked. Only characters the game names as adults are ever undressed, never children; anyone else stays dressed |
 | **Memory** | Search the game's memory for a value, keep it, set it, freeze it · named values from `cheats.txt` |
 
 Keys: **Up/Down** pick, **Enter** does it, **Left/Right** change a value, **letters** jump in lists, **Page Up/Down** ten at a time, **Esc** or **F8** close.
@@ -55,6 +58,28 @@ Keys: **Up/Down** pick, **Enter** does it, **Left/Right** change a value, **lett
 - The money goes in your pocket at once and you can spend it; the HUD shows the new figure at your next pickup or the next load.
 - The game normally cuts the pocket to **$20,000** when a save loads. The trainer lifts that limit when the game starts, so **keep the trainer on when you load a save with more**: loaded without it, the pocket goes back to $20,000.
 - **$50,000,000 a box at most** (pocket, stash, account). The game adds money in 32-bit numbers: with higher limits (1.2.0 and 1.3.0 used 999,999,999) the bank showed a negative account limit. A save with more is cut to $50,000,000 when it loads with 1.3.1.
+
+## Mods (1.8.0)
+
+The **Mods** button opens the catalog: mods made for the loader, downloaded and checked (signed list, SHA-256 of every
+file) and installed on any build with one click; **Remove** takes them out again. Mods run beside the F8 cheats, off
+the same hook. Each mod shows how to use it (its keys) in the Mods window.
+
+| Mod | What it does |
+|---|---|
+| **Zombies** | The people shamble, bloodied, and come for you when they hear you: walking is quiet, running and shooting are not. Broken cars stand on the roads, the fog stays, the far lights go out. |
+| **Every door opens** | Locked doors open. `force = on` also opens the ones a mission keeps shut. |
+| **Quick shower** | Showers take a fraction of the time. |
+| **Superpowers** | **G** fly, **X** (held) eye laser, **Z** shockwave that throws people and cars; invincible. |
+| **Gravity gun** | **T** grabs the person or car you look at, **Y** throws it. |
+| **Low gravity** | **L**: the whole world falls slowly, like on the Moon. |
+| **Shatter car glass** | **B** breaks every window of every car within 25 m. |
+| **Body swap** | **F6** turns you into the person nearest to you, **F7** back to your character. |
+
+> 🧪 **Being tested.** The mods were built and checked against the game's code, not yet played. Tell us on
+> [Discord](https://discord.gg/gtaport) what works.
+
+Make your own: the guide and the public API are in [`docs/MODDING.md`](docs/MODDING.md); start from [`mods/example`](mods/example).
 
 ## Save editor
 
@@ -83,6 +108,8 @@ pick one):
   part of the save and which tab it belongs to, and, for a value nobody has worked out yet, how to find out safely
   (compare two saves). About 100 of the save's own keys and 20 of its parts are explained, plus every name the
   editor knows; unnamed keys get a short label in the tree.
+- **New save** (1.7.0): the new save's name is cleaned and cut to what the game holds, and the save is read back
+  from the disk before it shows in the list.
 - **Six languages** (1.6.0): English, Português, Français, Español, Deutsch and Italiano, picked from the menu at
   the top right of the trainer and of the save editor (or `--lang fr`); every text of both windows is translated.
 - **Export JSON / Import JSON**: the whole save as a text file, to change anything else by hand and put it back.
@@ -125,7 +152,7 @@ This is **edupode's** work. You are welcome to use it, change it and share it un
 your mod page, your video description):
 
 ```
-Xbox Game Trainer by edupode — https://github.com/edupode/Xbox-game-trainer
+Julia's Trainer Mod Loader (formerly Xbox Game Trainer) by edupode — https://github.com/edupode/Xbox-game-trainer
 ```
 
 The credits are part of the program: the F8 page, the overlay, the launcher and the log all show them. Builds that

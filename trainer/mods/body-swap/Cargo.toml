@@ -1,0 +1,17 @@
+[package]
+name = "mod-body-swap"
+description = "Julia's Trainer Mod Loader by edupode: become the person nearest to you, and back."
+version = "1.0.0"
+authors.workspace = true
+repository.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "body_swap"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+vi-mod-kit.workspace = true

@@ -1,4 +1,4 @@
-// Xbox Game Trainer: the launcher. By edupode (https://github.com/edupode/Xbox-game-trainer).
+// Julia's Trainer Mod Loader: the launcher. By edupode (https://github.com/edupode/Xbox-game-trainer).
 // Licensed under the GNU GPL v3 or later with an attribution term (see LICENSE): keep the credits.
 //
 // Run it and it does everything, for any VIctory build:
@@ -30,25 +30,25 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Windows.Forms;
 
-[assembly: AssemblyTitle("Xbox Game Trainer by edupode")]
+[assembly: AssemblyTitle("Julia's Trainer Mod Loader by edupode")]
 [assembly: AssemblyDescription("Cheats for any VIctory build (F8). By edupode: github.com/edupode/Xbox-game-trainer")]
 [assembly: AssemblyCompany("edupode")]
-[assembly: AssemblyProduct("Xbox Game Trainer")]
+[assembly: AssemblyProduct("Julia's Trainer Mod Loader")]
 [assembly: AssemblyCopyright("edupode. GPL-3.0-or-later with attribution. github.com/edupode/Xbox-game-trainer")]
-[assembly: AssemblyVersion("1.6.0.0")]
-[assembly: AssemblyFileVersion("1.6.0.0")]
+[assembly: AssemblyVersion("1.10.0.0")]
+[assembly: AssemblyFileVersion("1.10.0.0")]
 
 namespace XboxGameTrainer
 {
     static class App
     {
-        public const string Version = "1.6.0";
+        public const string Version = "1.10.0";
         public const string Repo = "edupode/Xbox-game-trainer";
         public const string Page = "https://github.com/edupode/Xbox-game-trainer";
         public const string Discord = "https://discord.gg/gtaport";
         public const string JuliasLauncher = "https://github.com/edupode/cold-project-vi/releases/latest";
         // Part of the program, shown on every screen: keep it (LICENSE, section 7(b)).
-        public const string Credits = "Xbox Game Trainer by edupode - https://github.com/edupode/Xbox-game-trainer";
+        public const string Credits = "Julia's Trainer Mod Loader (formerly Xbox Game Trainer) by edupode - https://github.com/edupode/Xbox-game-trainer";
         public const string DllName = "victory_cheats.dll";
         // What an engine with mod API 2 carries in its program (Julia's Launcher 0.3.57 and later).
         public const string ApiMarker = "VICTORY_MOD_API=2";
@@ -353,14 +353,14 @@ namespace XboxGameTrainer
         public string Exe;
         public Build Kind;
         public DateTime Start;
-        public bool Injected, Tried;
+        public bool Injected, Tried, ModsTried;
         public string Note = "";
     }
 
     class MainForm : PsForm
     {
         readonly StepView engine = new StepView(), kind = new StepView(), install = new StepView(), update = new StepView(), game = new StepView();
-        readonly PsButton go, pick, remove, discord, saves;
+        readonly PsButton go, pick, remove, discord, saves, mods;
         PsButton lang;
         readonly PsToggle logsBox;
         readonly PsLabel sub, logsText, logsNote;
@@ -377,7 +377,7 @@ namespace XboxGameTrainer
 
         public MainForm()
         {
-            Text = "Xbox Game Trainer " + App.Version + " - by edupode";
+            Text = "Julia's Trainer Mod Loader " + App.Version + " - by edupode";
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             StartPosition = FormStartPosition.CenterScreen;
@@ -385,7 +385,7 @@ namespace XboxGameTrainer
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch (Exception) { }
 
             // The name, as a console's home screen shows a game's.
-            var title = new PsLabel("Xbox Game Trainer", Ps.Light(26f), Ps.Text) { Location = new Point(Left0 - 4, 20) };
+            var title = new PsLabel("Julia's Trainer Mod Loader", Ps.Light(22f), Ps.Text) { Location = new Point(Left0 - 4, 20) };
             var by = new PsLabel("by edupode", Ps.Semi(11f), Ps.Muted);
             by.Location = new Point(title.Left + title.PreferredWidth + 4, title.Top + title.PreferredHeight - by.PreferredHeight - 8);
             sub = new PsLabel("", Ps.Ui(10f), Ps.Muted) { Location = new Point(Left0, 72) };
@@ -445,9 +445,15 @@ namespace XboxGameTrainer
                 using (var f = new SaveEditorForm()) { f.StartPosition = FormStartPosition.CenterParent; f.ShowDialog(this); }
                 Texts(); // the language may have been changed in there
             };
+            mods = new PsButton("", false) { Location = new Point(PillLeft, y) };
+            mods.Click += (s, e) =>
+            {
+                using (var f = new ModsForm(engineExe)) { f.StartPosition = FormStartPosition.CenterParent; f.ShowDialog(this); }
+            };
             Controls.Add(discord);
             Controls.Add(discordLink);
             Controls.Add(saves);
+            Controls.Add(mods);
             y += 58;
 
             // The credits: part of the program, on its main window, always.
@@ -459,7 +465,7 @@ namespace XboxGameTrainer
             credit.LinkClicked += (s, e) => Open(App.Page);
             Controls.Add(credit);
 
-            tray = new NotifyIcon { Icon = Icon, Text = "Xbox Game Trainer by edupode", Visible = false };
+            tray = new NotifyIcon { Icon = Icon, Text = "Julia's Trainer Mod Loader by edupode", Visible = false };
             tray.DoubleClick += (s, e) => ShowAgain();
 
             Texts();
@@ -475,7 +481,7 @@ namespace XboxGameTrainer
                 if (!trayTold)
                 {
                     trayTold = true;
-                    tray.ShowBalloonTip(5000, "Xbox Game Trainer", App.L("Still here: the cheats go in when the game starts. Right-click to quit.", "Continuo aqui: os cheats entram quando o jogo abrir. Clique direito para sair."), ToolTipIcon.Info);
+                    tray.ShowBalloonTip(5000, "Julia's Trainer Mod Loader", App.L("Still here: the cheats go in when the game starts. Right-click to quit.", "Continuo aqui: os cheats entram quando o jogo abrir. Clique direito para sair."), ToolTipIcon.Info);
                 }
             };
 
@@ -517,6 +523,10 @@ namespace XboxGameTrainer
             saves.Text = App.L("Save editor", "Editor de saves");
             saves.Width = saves.Fit(180);
             saves.Left = PillRight - saves.Width;
+            mods.Text = App.L("Mods", "Mods");
+            mods.Width = mods.Fit(110);
+            mods.Left = saves.Left - 6 - mods.Width;
+            discordLink.Visible = discordLink.Left + discordLink.PreferredWidth < mods.Left - 8;
 
             credit.Text = App.L("Made by edupode. Using this work? Credit edupode and link the repository: ", "Feito por edupode. Vais usar este trabalho? Da os creditos ao edupode e poe o link do repositorio: ") + App.Credits;
             credit.Links.Clear();
@@ -577,11 +587,11 @@ namespace XboxGameTrainer
             if (App.Get("share_logs_seen") == "1") return;
             App.Set("share_logs_seen", "1");
             var text = App.L(
-                "When a game closes, Xbox Game Trainer sends edupode a log of that game.\r\n\r\n" +
+                "When a game closes, Julia's Trainer Mod Loader sends edupode a log of that game.\r\n\r\n" +
                 "It shows why the game slows down, breaks or closes, on PCs and builds we do not have.\r\n\r\n" +
                 "Sent: the graphics card, processor, RAM, Windows, which build you played, how long it ran and how it ended, and the end of the game's and the trainer's logs. Your user name is taken out of every path. Never: your files, your saves, your IP address.\r\n\r\n" +
                 "Keep the logs on? (You can change it any time in the trainer's window.)",
-                "Quando um jogo fecha, o Xbox Game Trainer envia ao edupode uma log dessa sessão.\r\n\r\n" +
+                "Quando um jogo fecha, o Julia's Trainer Mod Loader envia ao edupode uma log dessa sessão.\r\n\r\n" +
                 "Ajuda a ver porque o jogo fica lento, falha ou fecha, em PCs e builds que não temos.\r\n\r\n" +
                 "É enviado: a placa gráfica, o processador, a RAM, o Windows, que build jogaste, quanto tempo correu e como acabou, e o fim das logs do jogo e do trainer. O teu nome de utilizador é tirado de todos os caminhos. Nunca: os teus ficheiros, os teus saves, o teu IP.\r\n\r\n" +
                 "Queres manter as logs ligadas? (Podes mudar quando quiseres na janela do trainer.)");
@@ -772,6 +782,13 @@ namespace XboxGameTrainer
                     s.Kind = Builds.Of(s.Exe);
                     sessions[p.Id] = s;
                 }
+                // The catalog's mods that are on, for builds that load no mods folder (after the trainer's turn).
+                if (s.Tried && !s.ModsTried && (s.Kind == Build.Other || s.Kind == Build.BuiltIn))
+                {
+                    s.ModsTried = true;
+                    var put = Mods.InjectInto(p);
+                    if (put != null) s.Note += "; " + put;
+                }
                 if (s.Tried || s.Kind == Build.BuiltIn || s.Kind == Build.ModsFolder) { s.Tried = true; continue; }
                 // A moment for the process to set itself up (and for NV-like builds to load their mods folder).
                 if ((DateTime.Now - s.Start).TotalSeconds < 2) continue;
@@ -893,7 +910,7 @@ namespace XboxGameTrainer
         static string Summary(Session s, int code, List<string> logs)
         {
             var sb = new StringBuilder();
-            sb.AppendLine("Xbox Game Trainer game log");
+            sb.AppendLine("Julia's Trainer Mod Loader game log");
             sb.AppendLine(App.Credits);
             sb.AppendLine("Kind: session (another build)");
             sb.AppendLine("Trainer: v" + App.Version + "   Cheats: " + s.Note);

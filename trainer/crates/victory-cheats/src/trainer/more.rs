@@ -13,6 +13,11 @@ use std::sync::{Mutex, MutexGuard, OnceLock};
 
 use super::{Site, base, cheats, entity_id, lock, note, rd_f32, rd_u32, rd_u64, works};
 
+#[path = "adults.rs"]
+mod adults;
+#[path = "naked.rs"]
+mod naked;
+
 // --- The game's functions (VIper's map; the bytes each starts with in 1.0.2.1) -------------------------
 
 const GET_ARCHETYPE_FROM_HASH: Site = Site { name: "GET_ARCHETYPE_FROM_HASH", rva: 0x000B_F810, bytes: &[0x56, 0x57, 0x55, 0x53, 0x48, 0x85, 0xc9, 0x74, 0x4b, 0x44, 0x8b, 0x15, 0xb4, 0x64, 0x61, 0x07] };
@@ -118,6 +123,23 @@ const SET_PED_AS_GROUP_MEMBER: Native = native("SET_PED_AS_GROUP_MEMBER", 0x04BD
 const GET_PED_GROUP_INDEX: Native = native("GET_PED_GROUP_INDEX", 0x04BC_C890, 0x4B18_598A_0E9D_1ECC);
 const IS_PED_JUMPING: Native = native("IS_PED_JUMPING", 0x04BD_0EA0, 0xFF5F_4068_3125_43A6);
 const SET_ENTITY_VELOCITY: Native = native("SET_ENTITY_VELOCITY", 0x03C1_4F10, 0x9169_2E90_E366_4484);
+// Ideas and flag numbers from Open Menyoo (GPL-3.0, https://github.com/MystifiedSky/Open-Menyoo-dx12), called here
+// through the game's own natives.
+/// (ped, state: 0 the game's, 1 never knocked off).
+const SET_PED_CAN_BE_KNOCKED_OFF_VEHICLE: Native = native("SET_PED_CAN_BE_KNOCKED_OFF_VEHICLE", 0x04BF_8DA0, 0xE4B8_83B7_859A_CA96);
+/// (ped, flag, on).
+const SET_PED_CONFIG_FLAG: Native = native("SET_PED_CONFIG_FLAG", 0x04BD_8670, 0x40BE_3B9C_E6EC_01B3);
+/// (entity, alpha 0-255, skin).
+const SET_ENTITY_ALPHA: Native = native("SET_ENTITY_ALPHA", 0x03C1_2E30, 0xE261_8458_F208_96D4);
+const RESET_ENTITY_ALPHA: Native = native("RESET_ENTITY_ALPHA", 0x03C1_1D20, 0xB886_2654_8BB4_610B);
+/// (speed in m/s).
+const SET_WIND_SPEED: Native = native("SET_WIND_SPEED", 0x03E9_21A0, 0x23FB_5660_2FF3_D27D);
+/// (ped, duration ms, facing ped, time to face ms, flags).
+const TASK_HANDS_UP: Native = native("TASK_HANDS_UP", 0x044C_6A30, 0x8658_06EF_0D15_4CE6);
+/// (ped, duration ms, ped to cower from, 0).
+const TASK_COWER: Native = native("TASK_COWER", 0x044C_4A80, 0x716F_71EA_C14E_0161);
+/// (rotation order) -> pitch, roll, yaw in degrees.
+const GET_GAMEPLAY_CAM_ROT: Native = native("GET_GAMEPLAY_CAM_ROT", 0x03CD_1FC0, 0xA7D6_A859_FDAD_2D4A);
 // The third batch (2 Dec 2026), each handler read in the exe for its cells: an entity (two cells) then a flag or a
 // float at +0x10; the drunk one a flag then a float; the player's own ones a player number (0, the one player).
 const SET_ENTITY_INVINCIBLE: Native = native("SET_ENTITY_INVINCIBLE", 0x03C1_4370, 0x3BD9_0347_5A3C_78C9);
@@ -147,7 +169,7 @@ const SET_PED_WETNESS_AMOUNT: Native = native("_SET_PED_WETNESS_AMOUNT", 0x04BD_
 /// (script name's joaat) -> whether the game has such a script.
 const DOES_SCRIPT_WITH_NAME_HASH_EXIST: Native = native("DOES_SCRIPT_WITH_NAME_HASH_EXIST", 0x0446_8C70, 0x609D_7D7B_5CB1_768B);
 const DENSITY: [Native; 5] = [AMBIENT_PED_DENSITY, SCENARIO_PED_DENSITY, VEHICLE_DENSITY, RANDOM_VEHICLE_DENSITY, PARKED_VEHICLE_DENSITY];
-const NATIVES: [Native; 43] = [
+const NATIVES: [Native; 51] = [
     SET_ENTITY_INVINCIBLE, SET_VEHICLE_CAN_BE_VISIBLY_DAMAGED, SET_VEHICLE_STRONG, SET_VEHICLE_WHEELS_CAN_BREAK, SET_VEHICLE_DIRT_LEVEL,
     SET_VEHICLE_MUD_LEVEL, SET_VEHICLE_IS_STOLEN, SET_VEHICLE_HAS_BEEN_OWNED_BY_PLAYER, SET_VEHICLE_INFLUENCES_WANTED_LEVEL, SET_VEHICLE_DOORS_LOCKED,
     SET_PED_DRUNKNESS, SET_PED_GRAVITY, SET_EVERYONE_IGNORE_PLAYER, SET_PLAYER_HEALTH_RECHARGE_MULTIPLIER, SET_ALL_RANDOM_PEDS_FLEE_THIS_FRAME,
@@ -156,6 +178,8 @@ const NATIVES: [Native; 43] = [
     AMBIENT_PED_DENSITY, SCENARIO_PED_DENSITY, VEHICLE_DENSITY, RANDOM_VEHICLE_DENSITY, PARKED_VEHICLE_DENSITY,
     SET_PED_CAN_RAGDOLL, SET_ENTITY_VISIBLE, SET_VEHICLE_TYRES_CAN_BURST, SET_VEHICLE_FIXED, ADD_EXPLOSION, EXPLODE_VEHICLE, EXPLODE_PED_HEAD,
     SET_PED_MAX_TIME_UNDERWATER, MODIFY_VEHICLE_TOP_SPEED, SET_PED_AS_GROUP_MEMBER, GET_PED_GROUP_INDEX, IS_PED_JUMPING, SET_ENTITY_VELOCITY,
+    SET_PED_CAN_BE_KNOCKED_OFF_VEHICLE, SET_PED_CONFIG_FLAG, SET_ENTITY_ALPHA, RESET_ENTITY_ALPHA, SET_WIND_SPEED, TASK_HANDS_UP, TASK_COWER,
+    GET_GAMEPLAY_CAM_ROT,
 ];
 /// The type constant `_GIVE_WEAPON_COLLECTION_TO_PED` takes last (the scripts' own form).
 const COLLECTION_TYPE: u64 = 0x0665_32DD;
@@ -173,13 +197,7 @@ const FIGHT_ARMED_WHEN_UNARMED: u64 = 5;
 pub(super) fn natives_broken(base: usize) -> Vec<&'static str> {
     NATIVES
         .iter()
-        .filter(|n| {
-            let Some(b) = rd_bytes(base + n.site.rva as usize, 0x100) else { return true };
-            let mut held = vec![0x48, 0xB9];
-            held.extend_from_slice(&n.hash.to_le_bytes());
-            let checks = b[..16].windows(4).any(|w| w == [0x83, 0x79, 0x10, 0x00]);
-            !(checks && b.windows(held.len()).any(|w| w == held.as_slice()))
-        })
+        .filter(|n| !vi_game::native::handler_ok(base, n.site.rva, n.hash))
         .map(|n| n.site.name)
         .collect()
 }
@@ -258,7 +276,8 @@ pub(super) const SITES: &[Site] = &[
     EQUIP_INVENTORY_WEAPON, EQUIP_COMPONENT, EQUIP_REQUEST, PED_WEAPON_MGR_COMPONENT, CLOCK_SET_TIME, CLOCK_IS_PAUSED,
     WEATHER_INDEX, WEATHER_TYPES_READ, WEATHER_RESET_FORCED, WEATHER_SET_NOW_PERSIST, WEATHER_CLEAR_PERSIST,
     TIME_SCALE_SET, WAYPOINT_MGR_READ, GROUND_Z, HEIGHTMAP_HEIGHT, VEHICLE_DELETE, PED_DELETE, PED_CAN_BE_DELETED,
-    ENTITY_SCRIPT_OWNER, VEHICLE_NONRANDOM_OCCUPANT,
+    ENTITY_SCRIPT_OWNER, VEHICLE_NONRANDOM_OCCUPANT, naked::GET_PED_METAPED_DATA, naked::IS_BASE_BODY_CAT,
+    naked::METAPED_REMOVE_CATEGORIES, naked::IS_PED_PROTAG_MALE, naked::IS_PED_PROTAG_FEMALE, naked::IS_PED_DEAD, naked::GET_METAPED_TYPE,
 ];
 
 /// The ped class's virtual `SetPosition(entity, float4*, bool, bool, bool warp)` (vehicles have it at the same slot).
@@ -381,6 +400,10 @@ pub enum Ask {
     ExplosionAhead,
     /// The heads of the people around.
     PopHeads,
+    /// Everyone around puts their hands up, facing the player.
+    HandsUp,
+    /// Everyone around cowers from the player.
+    Cower,
     /// The player's vehicle as the player's own: not stolen, no wanted level for it, doors open.
     CarMine,
     /// The doors of the vehicles around unlocked.
@@ -435,6 +458,8 @@ impl Ask {
             Ask::ExplodeCars => &[EXPLODE_VEHICLE.site, super::ENTITY_TO_SCRIPT_HANDLE, VEHICLE_FROM_ID, PED_COMPONENT_71, super::PED_COMPONENT_51],
             Ask::ExplosionAhead => &[ADD_EXPLOSION.site],
             Ask::PopHeads => &[EXPLODE_PED_HEAD.site, super::ENTITY_TO_SCRIPT_HANDLE],
+            Ask::HandsUp => &[TASK_HANDS_UP.site, super::ENTITY_TO_SCRIPT_HANDLE],
+            Ask::Cower => &[TASK_COWER.site, super::ENTITY_TO_SCRIPT_HANDLE],
             Ask::CarMine => &[
                 SET_VEHICLE_IS_STOLEN.site, SET_VEHICLE_HAS_BEEN_OWNED_BY_PLAYER.site, SET_VEHICLE_INFLUENCES_WANTED_LEVEL.site,
                 SET_VEHICLE_DOORS_LOCKED.site, super::ENTITY_TO_SCRIPT_HANDLE, VEHICLE_FROM_ID, PED_COMPONENT_71, super::PED_COMPONENT_51,
@@ -475,10 +500,15 @@ pub enum Toggle {
     Ignored,
     PeopleFlee,
     FastHeal,
+    BikeGrip,
+    Ghost,
+    Unflinching,
+    NakedMe,
+    NakedWorld,
 }
 
 impl Toggle {
-    pub const ALL: [Toggle; 17] = [
+    pub const ALL: [Toggle; 22] = [
         Toggle::Noclip,
         Toggle::FreezeClock,
         Toggle::CarNoDamage,
@@ -496,6 +526,11 @@ impl Toggle {
         Toggle::Ignored,
         Toggle::PeopleFlee,
         Toggle::FastHeal,
+        Toggle::BikeGrip,
+        Toggle::Ghost,
+        Toggle::Unflinching,
+        Toggle::NakedMe,
+        Toggle::NakedWorld,
     ];
 
     pub fn label(self) -> &'static str {
@@ -517,6 +552,11 @@ impl Toggle {
             Toggle::Ignored => "EVERYONE IGNORES YOU",
             Toggle::PeopleFlee => "PEOPLE RUN FROM YOU",
             Toggle::FastHeal => "HEAL FAST",
+            Toggle::BikeGrip => "NEVER FALL OFF BIKES (NO WINDSCREEN)",
+            Toggle::Ghost => "GHOST (SEE-THROUGH)",
+            Toggle::Unflinching => "SHRUG OFF HITS (NO FLINCHING)",
+            Toggle::NakedMe => "18+ NAKED (ADULTS ONLY)",
+            Toggle::NakedWorld => "18+ EVERYONE NAKED (ADULTS ONLY)",
         }
     }
 
@@ -542,11 +582,87 @@ impl Toggle {
             Toggle::Ignored => &[SET_EVERYONE_IGNORE_PLAYER.site, super::ENTITY_TO_SCRIPT_HANDLE],
             Toggle::PeopleFlee => &[SET_ALL_RANDOM_PEDS_FLEE_THIS_FRAME.site, super::ENTITY_TO_SCRIPT_HANDLE],
             Toggle::FastHeal => &[SET_PLAYER_HEALTH_RECHARGE_MULTIPLIER.site, super::ENTITY_TO_SCRIPT_HANDLE],
+            Toggle::BikeGrip => &[SET_PED_CAN_BE_KNOCKED_OFF_VEHICLE.site, SET_PED_CONFIG_FLAG.site, super::ENTITY_TO_SCRIPT_HANDLE],
+            Toggle::Ghost => &[SET_ENTITY_ALPHA.site, RESET_ENTITY_ALPHA.site, super::ENTITY_TO_SCRIPT_HANDLE],
+            Toggle::Unflinching => &[SET_PED_CONFIG_FLAG.site, super::ENTITY_TO_SCRIPT_HANDLE],
+            Toggle::NakedMe | Toggle::NakedWorld => naked::NEEDS,
         }
     }
 }
 
-static TOGGLES: [AtomicBool; 17] = [const { AtomicBool::new(false) }; 17];
+static TOGGLES: [AtomicBool; 22] = [const { AtomicBool::new(false) }; 22];
+/// The ped config flags Open Menyoo sets to keep the player on a bike or in a car through a crash, each with the
+/// value it takes when on (the opposite when off): 3, 90, 125, 1107 on; 21 and 37 off.
+const BIKE_GRIP_FLAGS: &[(u64, bool)] = &[(3, true), (21, false), (37, false), (90, true), (125, true), (1107, true)];
+/// The ped config flags Open Menyoo sets so hits, bullets and blasts never make the player flinch or stagger.
+const NO_FLINCH_FLAGS: &[(u64, bool)] = &[
+    (26, true), (47, true), (59, true), (198, false), (209, true), (210, true), (227, true), (242, true), (272, true), (273, true),
+    (310, false), (317, true),
+];
+
+/// Wind speeds the menu steps through, in m/s; before the first, the game's own weather decides.
+const WIND_STEPS: [f32; 6] = [0.0, 5.0, 10.0, 20.0, 30.0, 40.0];
+/// The wind asked for, as f32 bits; u32::MAX: the game's own.
+static WIND_NOW: AtomicU32 = AtomicU32::new(u32::MAX);
+static WIND_SENT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+/// The wind step after `now` (`by` 1) or before it (-1): None is the game's own wind.
+pub fn wind_step(now: Option<f32>, by: isize) -> Option<f32> {
+    let i = now.map_or(-1, |w| WIND_STEPS.iter().position(|&s| s >= w - 0.001).unwrap_or(WIND_STEPS.len() - 1) as isize);
+    let next = (i + by).clamp(-1, WIND_STEPS.len() as isize - 1);
+    usize::try_from(next).ok().map(|n| WIND_STEPS[n])
+}
+
+pub fn wind() -> Option<f32> {
+    let bits = WIND_NOW.load(Ordering::Relaxed);
+    (bits != u32::MAX).then(|| f32::from_bits(bits))
+}
+
+pub fn step_wind(by: isize) {
+    WIND_NOW.store(wind_step(wind(), by).map_or(u32::MAX, f32::to_bits), Ordering::Relaxed);
+    WIND_SENT.store(0, Ordering::Relaxed);
+}
+
+pub fn wind_available() -> bool {
+    works(&[SET_WIND_SPEED.site])
+}
+
+/// Once a second while a wind is asked for: the weather would otherwise bring its own back.
+fn apply_wind(now: u64) {
+    let Some(w) = wind() else { return };
+    if !wind_available() || now < WIND_SENT.load(Ordering::Relaxed) {
+        return;
+    }
+    WIND_SENT.store(now + 1000, Ordering::Relaxed);
+    call(SET_WIND_SPEED, &mut [fcell(w)]);
+}
+
+/// The unit vector the camera looks along, from its rotation in degrees (pitch, roll, yaw).
+fn cam_dir(rot: [f32; 3]) -> [f32; 3] {
+    let (p, y) = (rot[0].to_radians(), rot[2].to_radians());
+    [-y.sin() * p.cos(), y.cos() * p.cos(), p.sin()]
+}
+
+/// Noclip's direction for the keys held (W, A, S, D) with the camera looking along `dir`: W and S along the line
+/// of sight (up and down with it), A and D level to its sides. Not normalised when two are held.
+fn fly_step(dir: [f32; 3], w: bool, a: bool, s: bool, d: bool) -> [f32; 3] {
+    let along = f32::from(u8::from(w)) - f32::from(u8::from(s));
+    let side = f32::from(u8::from(d)) - f32::from(u8::from(a));
+    let len = (dir[0] * dir[0] + dir[1] * dir[1]).sqrt();
+    let right = if len > 1e-4 { [dir[1] / len, -dir[0] / len] } else { [1.0, 0.0] };
+    [dir[0] * along + right[0] * side, dir[1] * along + right[1] * side, dir[2] * along]
+}
+
+/// Where the gameplay camera looks, when the native matches this build.
+fn camera_dir() -> Option<[f32; 3]> {
+    if !works(&[GET_GAMEPLAY_CAM_ROT.site]) {
+        return None;
+    }
+    let r = call_ret(GET_GAMEPLAY_CAM_ROT, &mut [2], 2);
+    let rot = [f32::from_bits(r[0] as u32), f32::from_bits((r[0] >> 32) as u32), f32::from_bits(r[1] as u32)];
+    rot.iter().all(|v| v.is_finite()).then(|| cam_dir(rot))
+}
+
 /// The explosion kind `Ask::ExplosionAhead` asks for (the watch file's `explosiontype`). Kind 0 makes nothing in
 /// this game; 1 is a fireball (seen 2 Dec 2026), 2 to 4 smoke and fire.
 static EXPLOSION_KIND: AtomicU32 = AtomicU32::new(1);
@@ -1981,6 +2097,21 @@ pub(super) fn run(a: Ask, ped: usize, now: u64) {
             }
             note(format!("{n} heads"));
         }
+        Ask::HandsUp | Ask::Cower => {
+            let Some(me) = handle(ped) else { return };
+            let mut n = 0;
+            for p in people_around(ped, 40.0, 30) {
+                if let Some(h) = handle(p) {
+                    if a == Ask::HandsUp {
+                        call(TASK_HANDS_UP, &mut [h[0], h[1], 15_000, me[0], me[1], 1_000, 0]);
+                    } else {
+                        call(TASK_COWER, &mut [h[0], h[1], 15_000, me[0], me[1], 0]);
+                    }
+                    n += 1;
+                }
+            }
+            note(format!("{n} people"));
+        }
         Ask::LaunchPeople => {
             let Some(c) = position(ped) else { return };
             let mut n = 0;
@@ -2003,6 +2134,7 @@ pub(super) fn run(a: Ask, ped: usize, now: u64) {
 /// What is held and pending, on every call of the hook.
 pub(super) fn service(ped: usize, now: u64) {
     apply_density();
+    apply_wind(now);
     let mut s = lock(&STATE);
     // The lists: at once, then every 20 s for a few minutes while the game loads names.
     let missing = weapons().is_empty() || weathers().is_empty();
@@ -2139,6 +2271,7 @@ pub(super) fn service(ped: usize, now: u64) {
         return;
     }
     new_switches(ped);
+    naked::tick(ped);
     s.checked = now;
     // Held: a stopped clock, slow motion, the weather, the vehicle's damage.
     if available(Toggle::FreezeClock) {
@@ -2216,6 +2349,7 @@ fn new_switches(ped: usize) {
     for t in [
         Toggle::NoRagdoll, Toggle::Invisible, Toggle::InfiniteBreath, Toggle::TyresProof, Toggle::AutoRepair, Toggle::FastCar,
         Toggle::StrongCar, Toggle::CleanCar, Toggle::Drunk, Toggle::NoGravity, Toggle::Ignored, Toggle::PeopleFlee, Toggle::FastHeal,
+        Toggle::BikeGrip, Toggle::Ghost, Toggle::Unflinching,
     ] {
         if !available(t) {
             continue;
@@ -2251,6 +2385,19 @@ fn new_switches(ped: usize) {
             Toggle::Ignored => call(SET_EVERYONE_IGNORE_PLAYER, &mut [h[0], h[1], u64::from(on)]),
             Toggle::PeopleFlee if on => call(SET_ALL_RANDOM_PEDS_FLEE_THIS_FRAME, &mut [h[0], h[1]]),
             Toggle::FastHeal => call(SET_PLAYER_HEALTH_RECHARGE_MULTIPLIER, &mut [0, fcell(if on { 20.0 } else { 1.0 })]),
+            Toggle::BikeGrip => {
+                call(SET_PED_CAN_BE_KNOCKED_OFF_VEHICLE, &mut [h[0], h[1], u64::from(on)]);
+                for &(flag, when_on) in BIKE_GRIP_FLAGS {
+                    call(SET_PED_CONFIG_FLAG, &mut [h[0], h[1], flag, u64::from(on == when_on)]);
+                }
+            }
+            Toggle::Ghost if on => call(SET_ENTITY_ALPHA, &mut [h[0], h[1], 90, 0]),
+            Toggle::Ghost => call(RESET_ENTITY_ALPHA, &mut [h[0], h[1]]),
+            Toggle::Unflinching => {
+                for &(flag, when_on) in NO_FLINCH_FLAGS {
+                    call(SET_PED_CONFIG_FLAG, &mut [h[0], h[1], flag, u64::from(on == when_on)]);
+                }
+            }
             _ => {}
         }
         if on {
@@ -2289,7 +2436,13 @@ fn noclip(s: &mut State, ped: usize, now: u64) {
         let (w, a, sd, d) = (key_down(0x57), key_down(0x41), key_down(0x53), key_down(0x44));
         let in_vehicle = ent != ped;
         let (mut dx, mut dy) = (0.0, 0.0);
-        if in_vehicle {
+        let dz = f32::from(u8::from(key_down(i32::from(VK_SPACE)))) - f32::from(u8::from(key_down(i32::from(VK_LCONTROL))));
+        // Where the camera looks (Open Menyoo's camera-locked flight): W climbs or dives with it.
+        let cam = camera_dir();
+        if let Some(dir) = cam {
+            let v = fly_step(dir, w, a, sd, d);
+            at = [at[0] + v[0] * speed, at[1] + v[1] * speed, at[2] + (v[2] + dz) * speed];
+        } else if in_vehicle {
             // The vehicle does not turn by itself: W/S along it, A/D to its sides.
             let along = f32::from(u8::from(w)) - f32::from(u8::from(sd));
             let side = f32::from(u8::from(d)) - f32::from(u8::from(a));
@@ -2300,8 +2453,9 @@ fn noclip(s: &mut State, ped: usize, now: u64) {
             dx = fx;
             dy = fy;
         }
-        let dz = f32::from(u8::from(key_down(i32::from(VK_SPACE)))) - f32::from(u8::from(key_down(i32::from(VK_LCONTROL))));
-        at = [at[0] + dx * speed, at[1] + dy * speed, at[2] + dz * speed];
+        if cam.is_none() {
+            at = [at[0] + dx * speed, at[1] + dy * speed, at[2] + dz * speed];
+        }
     }
     if s.noclip.is_none() {
         note("noclip on: WASD moves, SPACE up, CTRL down, SHIFT faster".to_owned());
@@ -2313,6 +2467,37 @@ fn noclip(s: &mut State, ped: usize, now: u64) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn close(a: [f32; 3], b: [f32; 3]) -> bool {
+        a.iter().zip(b).all(|(x, y)| (x - y).abs() < 1e-4)
+    }
+
+    #[test]
+    fn noclip_flies_where_the_camera_looks() {
+        // Looking north and 90 degrees up: W goes straight up, S straight down.
+        assert!(close(fly_step(cam_dir([0.0, 0.0, 0.0]), true, false, false, false), [0.0, 1.0, 0.0]));
+        assert!(close(fly_step(cam_dir([90.0, 0.0, 0.0]), true, false, false, false), [0.0, 0.0, 1.0]));
+        assert!(close(fly_step(cam_dir([90.0, 0.0, 0.0]), false, false, true, false), [0.0, 0.0, -1.0]));
+        // D goes to the camera's right, level, whatever the pitch; nothing held, nothing moves.
+        assert!(close(fly_step(cam_dir([45.0, 0.0, 0.0]), false, false, false, true), [1.0, 0.0, 0.0]));
+        assert!(close(fly_step(cam_dir([0.0, 0.0, 0.0]), false, false, false, false), [0.0, 0.0, 0.0]));
+    }
+
+    #[test]
+    fn wind_steps_go_from_the_games_own_to_a_storm_and_stop_at_the_ends() {
+        assert_eq!(wind_step(None, 1), Some(0.0));
+        assert_eq!(wind_step(Some(0.0), 1), Some(5.0));
+        assert_eq!(wind_step(Some(40.0), 1), Some(40.0));
+        assert_eq!(wind_step(Some(0.0), -1), None);
+        assert_eq!(wind_step(None, -1), None);
+    }
+
+    #[test]
+    fn every_toggle_has_a_name_and_the_list_has_them_all_once() {
+        let names: std::collections::HashSet<_> = Toggle::ALL.iter().map(|t| t.label()).collect();
+        assert_eq!(names.len(), Toggle::ALL.len());
+        assert!(Toggle::ALL.iter().enumerate().all(|(i, &t)| t as usize == i));
+    }
 
     #[test]
     fn places_are_read_back() {

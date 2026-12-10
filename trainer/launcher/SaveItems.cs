@@ -1,4 +1,4 @@
-// Xbox Game Trainer, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
+// Julia's Trainer Mod Loader, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
 //
 // The save editor's wardrobe options: clothes and accessories (by category or all of them), piercings and phone mods
 // added to Lucia's or Jason's inventory; the bundled saved outfits copied into their outfit slots (and outfit slots

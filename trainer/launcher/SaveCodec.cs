@@ -1,4 +1,4 @@
-// Xbox Game Trainer, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
+// Julia's Trainer Mod Loader, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
 //
 // The game's story save container (ASAV), read and written: what the save editor stands on. The layout, the checksum,
 // the integrity trailer and the Save Game Header are as Save Garage documents them (github.com/NotHGM/save-garage,

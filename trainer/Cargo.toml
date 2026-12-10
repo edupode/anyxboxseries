@@ -1,13 +1,14 @@
-# Xbox Game Trainer, by edupode: https://github.com/edupode/Xbox-game-trainer
-# The cheats DLL (crates/victory-cheats) and the mod API it speaks (crates/victory-mod-api).
+# Julia's Trainer Mod Loader (formerly Xbox Game Trainer), by edupode: https://github.com/edupode/Xbox-game-trainer
+# The cheats DLL (crates/victory-cheats), the mod API it speaks (crates/victory-mod-api), the game plumbing the
+# trainer and the mods share (crates/vi-game), the mod kit (crates/vi-mod-kit) and the catalog's mods (mods/*).
 # Build everything with build.cmd (the DLL with cargo, then the launcher with Windows' own C# compiler).
 
 [workspace]
 resolver = "3"
-members = ["crates/victory-cheats", "crates/victory-mod-api"]
+members = ["crates/victory-cheats", "crates/victory-mod-api", "crates/vi-game", "crates/vi-mod-kit", "mods/*"]
 
 [workspace.package]
-version = "1.6.0"
+version = "1.10.0"
 authors = ["edupode (https://github.com/edupode)"]
 edition = "2024"
 rust-version = "1.88"
@@ -17,6 +18,8 @@ publish = false
 
 [workspace.dependencies]
 victory-mod-api = { path = "crates/victory-mod-api" }
+vi-game = { path = "crates/vi-game" }
+vi-mod-kit = { path = "crates/vi-mod-kit" }
 tracing = "0.1.44"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
 windows-sys = "0.61.2"

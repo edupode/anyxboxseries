@@ -1,0 +1,14 @@
+{
+  "id": "zombies",
+  "name": { "en": "Zombies", "pt": "Zumbis", "fr": "Zombies", "es": "Zombis", "de": "Zombies", "it": "Zombi" },
+  "description": {
+    "en": "Survive: the city's people are zombies that hear you sprint, shoot or drive. Broken cars stand on the roads and the sky stays dark.",
+    "pt": "Sobrevive: as pessoas da cidade são zumbis que te ouvem correr, disparar ou conduzir. Carros partidos ficam parados nas estradas e o céu fica escuro."
+  },
+  "author": "edupode",
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/edupode/Xbox-game-trainer/tree/main/mods/zombies",
+  "game_exe": ["1.0.2.1"],
+  "min_launcher": "1.7.0",
+  "conflicts": []
+}

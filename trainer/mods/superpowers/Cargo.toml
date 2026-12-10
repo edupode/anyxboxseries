@@ -1,0 +1,17 @@
+[package]
+name = "mod-superpowers"
+description = "Julia's Trainer Mod Loader by edupode: superpowers (flight, eye laser, a shockwave, invincible)."
+version = "1.0.0"
+authors.workspace = true
+repository.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "superpowers"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+vi-mod-kit.workspace = true

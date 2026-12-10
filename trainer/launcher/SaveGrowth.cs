@@ -1,4 +1,4 @@
-// Xbox Game Trainer, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
+// Julia's Trainer Mod Loader, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
 //
 // The save editor's capacity bars: Lucia's and Jason's health, stamina, melee-stamina and focus capacity (the length of
 // the bars, not the levels SaveMore sets). Each is kept in four places: two copies in PlayerCharacter's attributeSet

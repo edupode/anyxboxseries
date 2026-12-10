@@ -1,4 +1,4 @@
-// Xbox Game Trainer, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
+// Julia's Trainer Mod Loader, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
 //
 // The tables the vehicles and garages part of the save editor needs: the game's vehicle models, the record each model
 // the editor can add is built from, the properties and their garages, the vehicle compendium's pages and the 100%

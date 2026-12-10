@@ -1,0 +1,35 @@
+{
+  "id": "body-swap",
+  "name": {
+    "en": "Body Swap",
+    "pt": "Trocar de Corpo",
+    "fr": "Échange de corps",
+    "es": "Cambio de cuerpo",
+    "de": "Körpertausch",
+    "it": "Scambio di corpo"
+  },
+  "description": {
+    "en": "Take the look of the person nearest to you, and go back to your own character with another key. By @edupode.",
+    "pt": "Fica com o aspeto da pessoa mais perto de ti e volta ao teu personagem com outra tecla. Por @edupode.",
+    "fr": "Prends l'apparence de la personne la plus proche, puis reviens à ton personnage. Par @edupode.",
+    "es": "Toma el aspecto de la persona más cercana y vuelve a tu personaje con otra tecla. Por @edupode.",
+    "de": "Nimm das Aussehen der nächsten Person an und kehre mit einer anderen Taste zurück. Von @edupode.",
+    "it": "Prendi l'aspetto della persona più vicina e torna al tuo personaggio con un altro tasto. Di @edupode."
+  },
+  "keys": {
+    "en": "F6: become the person nearest to you (30 m) · F7: back to your character.",
+    "pt": "F6: virar a pessoa mais perto de ti (30 m) · F7: voltar ao teu personagem.",
+    "fr": "F6 : devenir la personne la plus proche · F7 : revenir.",
+    "es": "F6: convertirte en la persona más cercana · F7: volver.",
+    "de": "F6: zur nächsten Person werden · F7: zurück.",
+    "it": "F6: diventa la persona più vicina · F7: torna indietro."
+  },
+  "author": "edupode",
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/edupode/Xbox-game-trainer/tree/main/mods/body-swap",
+  "game_exe": [
+    "1.0.2.1"
+  ],
+  "min_launcher": "1.7.0",
+  "conflicts": []
+}

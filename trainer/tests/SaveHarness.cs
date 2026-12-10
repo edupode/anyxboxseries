@@ -22,6 +22,8 @@ namespace XboxGameTrainer
         }
 
         static bool Throws(Action a) { try { a(); return false; } catch (SaveException) { return true; } }
+        /// Refused with a SaveException whose message says `why`.
+        static bool ThrowsSave(Action a, string why) { try { a(); return false; } catch (SaveException e) { return e.Message.Contains(why); } }
 
         /// The bytes two saves differ in, once their common start and common end are set aside (D7: an edit must
         /// leave every byte outside what it planned to change as it was).
@@ -159,6 +161,14 @@ namespace XboxGameTrainer
             Console.WriteLine("creator");
             Check(SaveCreator.Folder("SARC0000") == "SARC0000~f3a9b4e1a0576c96", "folder name of SARC0000 as the engine's");
             Check(SaveCreator.Folder("SARC0015") == "SARC0015~f3ad35e1a05a7da0", "folder name of SARC0015 as the engine's");
+            Check(SaveCreator.CleanTitle("  a\tb\r\n  c  ") == "a b c", "a name: controls and runs of spaces made one space, trimmed");
+            Check(SaveCreator.CleanTitle(new string('x', 200)).Length == 127, "a name: cut to the 127 the header holds");
+            Check(SaveCreator.CleanTitle(new string('x', 126) + "😀") == new string('x', 126), "a name: an emoji is not cut in half");
+            Check(SaveCreator.CleanTitle(" \t ") == "" && SaveCreator.CleanTitle(null) == "", "a name of only spaces is empty");
+            Check(SaveCreator.DefaultTitle("Chapter 2", "SARC0000") == "Chapter 2 (trainer)", "the new save's name: the source's, marked");
+            Check(SaveCreator.DefaultTitle("Chapter 2 (trainer)", "SARC0001") == "Chapter 2 (trainer)", "the mark is not added twice");
+            Check(SaveCreator.DefaultTitle(null, "SARC0003") == "SARC0003 (trainer)", "no title: the slot's name, marked");
+            Check(ThrowsSave(() => SaveCreator.Header(new byte[0x100], 1, "t", DateTime.UtcNow), "too short"), "a source header too short is refused by name");
             if (jsavs.Count > 0)
             {
                 var tmp = Path.Combine(Path.GetTempPath(), "xgt-creator-" + Guid.NewGuid().ToString("n"));
@@ -176,6 +186,10 @@ namespace XboxGameTrainer
                 Check(man.Length == 4 + 8 + 4 + 8 + 4 + 14 + 4 + 16 && Encoding.ASCII.GetString(man, 4, 8) == "SARC0001", "its manifest");
                 Check(Throws(() => SaveCreator.Create(tmp, raws[0], jsavs[0], keys, 1, "again")), "a used slot refused");
                 Check(!SaveCreator.Free(tmp).Contains(1), "slot 1 no longer free");
+                Check(Throws(() => SaveCreator.Create(tmp, raws[0], jsavs[0], keys, 2, " \t ")), "a name of only spaces refused");
+                Check(Directory.GetDirectories(tmp, ".*").Length == 0, "no staging folder left behind");
+                var tidy = SaveCreator.Create(tmp, raws[0], jsavs[0], keys, 3, "  Tidy\tname  ");
+                Check(SaveCodec.Title(File.ReadAllBytes(Path.Combine(tidy, "0"))) == "Tidy name", "the name written cleaned");
                 Directory.Delete(tmp, true);
             }
 

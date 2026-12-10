@@ -1,4 +1,4 @@
-// Xbox Game Trainer, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
+// Julia's Trainer Mod Loader, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
 //
 // What the save editor reads and changes inside a save (the JSAV SaveCodec gives): each character's pocket cash and
 // home stash, and the money stats kept in step with them. Where these are is as Save Garage found them on game-written

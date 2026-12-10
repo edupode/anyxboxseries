@@ -1,0 +1,15 @@
+[package]
+name = "vi-mod-kit"
+description = "Julia's Trainer Mod Loader by edupode: what every mod of the catalog shares (start on any build, its ini, its log, the game thread)."
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+vi-game.workspace = true
+victory-mod-api.workspace = true
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Security", "Win32_System_LibraryLoader", "Win32_System_Threading", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging"] }

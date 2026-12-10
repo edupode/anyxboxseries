@@ -1,4 +1,4 @@
-// Xbox Game Trainer, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
+// Julia's Trainer Mod Loader, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
 //
 // The tables behind the world-progress options (SaveWorldProgress.cs): the collectible cards, Kenton's treasures and
 // the flamingo spots, the map categories, the gang operations, the robbery locations and the compendium's animals

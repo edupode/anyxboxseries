@@ -1,0 +1,35 @@
+{
+  "id": "gravity-gun",
+  "name": {
+    "en": "Gravity Gun",
+    "pt": "Arma da Gravidade",
+    "fr": "Pistolet à gravité",
+    "es": "Pistola de gravedad",
+    "de": "Gravitationskanone",
+    "it": "Pistola gravitazionale"
+  },
+  "description": {
+    "en": "Grab the person or car you look at, carry it in the air and throw it far. By @edupode.",
+    "pt": "Agarra a pessoa ou o carro para onde olhas, leva-o pelo ar e atira-o longe. Por @edupode.",
+    "fr": "Attrape la personne ou la voiture que tu regardes et lance-la. Par @edupode.",
+    "es": "Agarra a la persona o el coche que miras y lánzalo lejos. Por @edupode.",
+    "de": "Greife die Person oder das Auto, das du ansiehst, und wirf es weit. Von @edupode.",
+    "it": "Afferra la persona o l'auto che guardi e lanciala lontano. Di @edupode."
+  },
+  "keys": {
+    "en": "T: grab / drop what you look at · Y: throw it where you look.",
+    "pt": "T: agarrar / largar o que estás a olhar · Y: atirar para onde olhas.",
+    "fr": "T : attraper / lâcher · Y : lancer.",
+    "es": "T: agarrar / soltar · Y: lanzar.",
+    "de": "T: greifen / loslassen · Y: werfen.",
+    "it": "T: afferra / lascia · Y: lancia."
+  },
+  "author": "edupode",
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/edupode/Xbox-game-trainer/tree/main/mods/gravity-gun",
+  "game_exe": [
+    "1.0.2.1"
+  ],
+  "min_launcher": "1.7.0",
+  "conflicts": []
+}

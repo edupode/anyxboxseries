@@ -1,4 +1,4 @@
-// Xbox Game Trainer, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
+// Julia's Trainer Mod Loader, by edupode: https://github.com/edupode/Xbox-game-trainer (GPL-3.0 with attribution, LICENSE 7(b)).
 //
 // What a value of the save is, for the save editor's "Everything" window: the part of the save it is in, what it is
 // where the editor's own tabs know it (the hashes they read, named in SaveMore, SaveMoney, SaveGrowth, SaveItems,

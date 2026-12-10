@@ -132,7 +132,7 @@ The PCs whose players turned **Hardware sharing** on in Julia's Launcher (averag
 | Resizable BAR given to the game (D3D12) | 57.3% |
 | Laptops | 15.7% |
 | System disk is an SSD | 75.1% |
-| 16 GB of RAM or less | 44.3% |
+| 16 GB of RAM or less | 44.1% |
 | 8 GB of video memory or less | 58.6% |
 
 | Card | PCs | Video memory (GB) | FPS median, ReBAR on | PCs | FPS median, ReBAR off | PCs | FPS median, all | FPS slowest 5 % | Resizable BAR for the game (%) |

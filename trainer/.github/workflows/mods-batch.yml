@@ -1,0 +1,27 @@
+# Julia's Trainer Mod Loader (formerly Xbox Game Trainer), by edupode: one Discord post for a batch of mods.
+# Release each mod of the batch with an annotated tag `git tag -a mod-<id>-v<x.y.z> -m batch` (mods.yml then posts
+# nothing for it), wait for those runs to finish, then push a tag mods-batch-<n>: this posts docs/MODS-BATCH.md,
+# whose first line must name that batch ("**... batch <n>**"), so an old text is never posted again.
+name: mods batch announcement
+on:
+  push:
+    tags: ['mods-batch-*']
+permissions:
+  contents: read
+jobs:
+  announce:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Announce on Discord
+        shell: pwsh
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if ($env:TAG -notmatch '^mods-batch-(\d+)$') { throw "the tag $env:TAG is not mods-batch-<n>" }
+          $n = $Matches[1]
+          $text = Get-Content docs/MODS-BATCH.md -Raw -Encoding utf8
+          $first = ($text -split "`n")[0]
+          if ($first -notmatch "batch $n\b") { throw "docs/MODS-BATCH.md is not about batch ${n}: its first line is $first" }
+          ./.github/announce.ps1 -Text $text

@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🎮 Xbox Game Trainer
+# 🎮 Julia's Trainer Mod Loader
+
+*Antes chamado Xbox Game Trainer (formerly Xbox Game Trainer). Agora também carrega mods: um catálogo de mods que se instalam em qualquer build.*
 
 **Cheats para qualquer build VIctory. No jogo, carrega F8.**
 
@@ -40,12 +42,13 @@ Funciona com todas as builds VIctory, sem mudar nenhum ficheiro da build:
 | Secção | Cheats |
 |---|---|
 | **Dinheiro** | **Até $50.000.000 no bolso** (escreve a quantia, ou +$1.000.000), fica nos saves · com menos tira dinheiro |
-| **Jogador** | Invencível · munição infinita · stamina infinita · nunca procurado · correr até 2x · curar já · nível de procurado 0-6 · noclip (voar através das paredes) · nunca cair · invisível · respirar debaixo de água · super salto · curar depressa · bêbado · sem gravidade · ninguém liga a ti · secar · cancelar as denúncias à polícia |
+| **Jogador** | Invencível · munição infinita · stamina infinita · nunca procurado · correr até 2x · curar já · nível de procurado 0-6 · noclip (voar através das paredes, para onde a câmara olha) · nunca cair · **nunca cair da mota** · **não reagir a pancadas** · **fantasma** · invisível · respirar debaixo de água · super salto · curar depressa · bêbado · sem gravidade · ninguém liga a ti · secar · cancelar as denúncias à polícia |
 | **Armas** | Todas as armas · qualquer arma pelo nome (93) |
 | **Veículos** | Qualquer veículo pelo nome (327) · os 8 carros dos cheats do jogo · reparar · endireitar · impulso · sem danos · pneus à prova de bala · carro repara-se sozinho · carro mais rápido · carro inquebrável (sem mossas) · carro sempre limpo · este carro passa a ser teu · destrancar os carros à volta |
 | **Teleporte** | Para o ponto marcado no mapa · 10 m em frente · gravar sítios e voltar a eles · caixa do correio e cofre de casa e um esconderijo de produto para cada jogador |
-| **Mundo** | Hora do dia · parar o tempo · qualquer tempo (meteorologia) · câmara lenta · **densidade de pessoas e trânsito** (menos = mais FPS) · apagar os fogos à volta |
-| **Caos** | Armar toda a gente · motim · todos contra ti · atirar carros ou pessoas ao ar · limpar a zona · guarda-costas · rebentar os carros à volta · explosão à frente · rebentar as cabeças à volta · as pessoas fogem de ti |
+| **Mundo** | Hora do dia · parar o tempo · qualquer tempo (meteorologia) · **vento 0-40 m/s** · câmara lenta · **densidade de pessoas e trânsito** (menos = mais FPS) · apagar os fogos à volta |
+| **Caos** | Armar toda a gente · motim · todos contra ti · atirar carros ou pessoas ao ar · limpar a zona · guarda-costas · rebentar os carros à volta · explosão à frente · rebentar as cabeças à volta · **mãos no ar, toda a gente** · **toda a gente encolhida de medo** · as pessoas fogem de ti |
+| **18+ (só adultos)** | ⚠️ **Nudez. Só para jogadores adultos (18+).** Tirar a tua roupa · toda a gente à volta nua. Só personagens que o jogo diz serem adultos ficam sem roupa, nunca crianças; os outros ficam vestidos |
 | **Memória** | Procurar um valor na memória do jogo, guardá-lo, mudá-lo, congelá-lo · valores com nome do `cheats.txt` |
 
 Teclas: **Cima/Baixo** escolhe, **Enter** faz, **Esquerda/Direita** muda um valor, **letras** saltam nas listas, **Page Up/Down** de dez em dez, **Esc** ou **F8** fecha.
@@ -55,6 +58,28 @@ Teclas: **Cima/Baixo** escolhe, **Enter** faz, **Esquerda/Direita** muda um valo
 - O dinheiro vai logo para o bolso e podes gastá-lo; o HUD mostra o novo valor na próxima apanha ou no próximo load.
 - O jogo corta o bolso a **$20.000** quando carrega um save. O trainer tira esse limite quando o jogo arranca, por isso **tem o trainer ligado quando carregares um save com mais**: sem ele, o bolso volta a $20.000.
 - **$50.000.000 por caixa no máximo** (bolso, esconderijo, conta). O jogo soma o dinheiro em números de 32 bits: com limites mais altos (a 1.2.0 e a 1.3.0 usavam 999.999.999) o banco mostrava um limite da conta negativo. Um save com mais fica com $50.000.000 quando carrega com a 1.3.1.
+
+## Mods (1.8.0)
+
+O botão **Mods** abre o catálogo: mods feitos para o loader, descarregados e verificados (lista assinada, SHA-256 de
+cada ficheiro) e instalados em qualquer build com um clique; **Remover** tira-os outra vez. Os mods correm ao lado dos
+cheats do F8, no mesmo hook. Cada mod mostra como se usa (as teclas) na janela Mods.
+
+| Mod | O que faz |
+|---|---|
+| **Zumbis** | As pessoas arrastam-se, cheias de sangue, e vêm atrás de ti quando te ouvem: andar é silencioso, correr e disparar não. Carros partidos parados nas estradas, nevoeiro que não sai, as luzes ao longe apagadas. |
+| **Todas as portas abrem** | As portas trancadas abrem. `force = on` abre também as que uma missão mantém fechadas. |
+| **Banho rápido** | Os banhos demoram uma fração do tempo. |
+| **Superpoderes** | **G** voar, **X** (premido) laser dos olhos, **Z** onda de choque que atira pessoas e carros; invencível. |
+| **Arma da gravidade** | **T** agarra a pessoa ou o carro para onde olhas, **Y** atira-o. |
+| **Gravidade baixa** | **L**: o mundo todo cai devagar, como na Lua. |
+| **Partir vidros dos carros** | **B** parte todos os vidros dos carros a 25 m. |
+| **Trocar de corpo** | **F6** transforma-te na pessoa mais perto de ti, **F7** volta ao teu personagem. |
+
+> 🧪 **Em testes.** Os mods foram feitos e verificados contra o código do jogo, ainda não jogados. Diz-nos no
+> [Discord](https://discord.gg/gtaport) o que funciona.
+
+Faz o teu: o guia e a API pública estão em [`docs/MODDING.md`](docs/MODDING.md#português); começa por [`mods/example`](mods/example).
 
 ## Editor de saves
 
@@ -83,6 +108,8 @@ uma):
   guarda, a que parte do save e a que aba pertence e, para um valor que ainda ninguém decifrou, como o descobrir com
   segurança (comparar dois saves). Cerca de 100 chaves do save e 20 das suas partes explicadas, mais todos os nomes
   que o editor conhece; as chaves sem nome ganham uma etiqueta curta na árvore.
+- **Save novo** (1.7.0): o nome do save novo é limpo e cortado ao que o jogo guarda, e o save é lido de volta do
+  disco antes de aparecer na lista.
 - **Seis línguas** (1.6.0): English, Português, Français, Español, Deutsch e Italiano, escolhidas no menu do canto
   superior direito do trainer e do editor de saves (ou `--lang fr`); todos os textos das duas janelas traduzidos.
 - **Exportar JSON / Importar JSON**: o save inteiro num ficheiro de texto, para mudar o resto à mão e voltar a pô-lo.
@@ -125,7 +152,7 @@ Isto é trabalho do **edupode**. Podes usar, mudar e partilhar segundo a [licen�
 página do mod, descrição do vídeo):
 
 ```
-Xbox Game Trainer by edupode — https://github.com/edupode/Xbox-game-trainer
+Julia's Trainer Mod Loader (formerly Xbox Game Trainer) by edupode — https://github.com/edupode/Xbox-game-trainer
 ```
 
 Os créditos fazem parte do programa: a página F8, a janela por cima, o launcher e a log mostram-nos. Versões que os
