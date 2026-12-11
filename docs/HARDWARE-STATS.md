@@ -2,9 +2,9 @@
 
 The hardware of the PCs whose players turned **Hardware sharing** on in Julia's Launcher: averages only
 (groups of fewer than 3 PCs are folded into "other"). Updated every 6 hours by
-[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2026-12-10T14:24:06.901Z.
+[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2026-12-11T09:12:14.763Z.
 
-**836 PCs** (836 seen in the last 30 days).
+**837 PCs** (837 seen in the last 30 days).
 
 | Average | |
 |---|---|
@@ -15,17 +15,17 @@ The hardware of the PCs whose players turned **Hardware sharing** on in Julia's 
 | Share of PCs | |
 |---|---|
 | Resizable BAR on in the BIOS | 51.9% |
-| Resizable BAR given to the game (D3D12) | 57.3% |
+| Resizable BAR given to the game (D3D12) | 57.1% |
 | Laptops | 15.7% |
 | System disk is an SSD | 75.1% |
-| 16 GB of RAM or less | 44.1% |
-| 8 GB of video memory or less | 58.6% |
+| 16 GB of RAM or less | 44.2% |
+| 8 GB of video memory or less | 58.7% |
 
 ## Graphics card makers
 
 | Maker | PCs |
 |---|---|
-| NVIDIA | 640 |
+| NVIDIA | 641 |
 | AMD | 164 |
 | 1002 | 17 |
 | unknown | 9 |
@@ -52,11 +52,11 @@ FPS medians with and without Resizable BAR for the game apart: the PCs without i
 | RTX 4060 Ti | 18 | 10 | 12.5 | 8 |  |  | 12.3 | 7 | 72 |
 | RTX 4070 | 17 | 12 | 17 | 8 |  |  | 17.1 | 8.2 | 65 |
 | RTX 3050 | 17 | 7 | 7.7 | 5 | 4.5 | 4 | 5.5 | 3.4 | 41 |
-| AMD Radeon RX 9060 XT | 16 | 14 | 15.3 | 6 |  |  | 13.3 | 8.5 | 63 |
+| AMD Radeon RX 9060 XT | 16 | 14 | 13.4 | 5 |  |  | 13.3 | 8.5 | 56 |
+| RTX 2060 | 15 | 6 |  |  | 8 | 5 | 6.2 | 1.9 | 0 |
 | RTX 5070 Ti | 15 | 16 | 13.8 | 9 |  |  | 13.8 | 8.7 | 87 |
 | RTX 3070 Ti | 14 | 8 | 14.1 | 8 |  |  | 12.7 | 4.5 | 71 |
 | AMD Radeon RX 7600 | 14 | 8 | 6.5 | 6 |  |  | 9.2 | 3.5 | 57 |
-| RTX 2060 | 14 | 6 |  |  | 8 | 5 | 6.2 | 1.9 | 0 |
 | RTX 4050 Laptop GPU | 14 | 6 | 11 | 7 |  |  | 10.5 | 4.4 | 79 |
 | RTX 5060 Laptop GPU | 14 | 8 | 10.9 | 6 |  |  | 10.9 | 5.2 | 79 |
 | RTX 5080 | 12 | 16 | 22 | 3 |  |  | 14 | 7.6 | 75 |
@@ -140,7 +140,7 @@ The figures below count every PC, with Resizable BAR or without.
 |---|---|---|---|---|
 | Share of these PCs | 61% | 30% | 17% | 10% |
 
-**With Resizable BAR for the game: 12 FPS median (299 PCs) with it; 9.6 FPS median (109 PCs) without it.** Setup in Julia's Launcher turns it on in NVIDIA's driver; the BIOS side is the player's (the launcher's guide shows how).
+**With Resizable BAR for the game: 12 FPS median (298 PCs) with it; 9.6 FPS median (109 PCs) without it.** Setup in Julia's Launcher turns it on in NVIDIA's driver; the BIOS side is the player's (the launcher's guide shows how).
 
 | Preset | PCs measured | FPS median | FPS slowest 5 % |
 |---|---|---|---|
@@ -165,10 +165,10 @@ The figures below count every PC, with Resizable BAR or without.
 | Radeon RX 7000 | 30 | 12.2 | 17 | 14.7 | 7 | 12.7 |
 | Radeon RX 6000 | 30 | 14.7 | 19 | 15.7 | 5 | 13.8 |
 | GTX 16 | 26 |  |  | 6.4 | 23 | 6.3 |
-| Radeon RX 9000 | 24 | 17.5 | 20 |  |  | 16.4 |
+| Radeon RX 9000 | 24 | 17.1 | 19 |  |  | 16.4 |
 | RTX 20 | 16 |  |  | 10.1 | 12 | 9.1 |
 | GTX 10 | 9 |  |  | 13.5 | 8 | 6.7 |
-| 1002 | 6 | 3.3 | 5 |  |  | 16.7 |
+| 1002 | 6 | 6.4 | 5 |  |  | 18.2 |
 
 ### By frame generation
 
@@ -265,13 +265,13 @@ game's FPS times the multiplier (the last column). Generated frames look smoothe
 | AMD Ryzen 7 4800H with Radeon Graphics | 3 | 16 |
 | Intel(R) Core(TM) 5 210H | 3 | 12 |
 | AMD Ryzen 7 5800H with Radeon Graphics | 3 | 16 |
-| other | 198 |  |
+| other | 199 |  |
 
 ## RAM
 
 | GB | PCs |
 |---|---|
-| 16 | 293 |
+| 16 | 294 |
 | 32 | 273 |
 | 31 | 98 |
 | 15 | 49 |
@@ -293,5 +293,5 @@ game's FPS times the multiplier (the last column). Generated frames look smoothe
 | Version | PCs |
 |---|---|
 | Windows 11 | 722 |
-| Windows 10 | 112 |
+| Windows 10 | 113 |
 | other | 2 |

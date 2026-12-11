@@ -118,7 +118,7 @@ What comes next, for the engine, the cheats and the save editor: [ROADMAP.md](RO
 The PCs whose players turned **Hardware sharing** on in Julia's Launcher (averages only), brought here with the code:
 
 <!-- hardware:start -->
-**836 PCs** (836 seen in the last 30 days).
+**837 PCs** (837 seen in the last 30 days).
 
 | Average | |
 |---|---|
@@ -129,11 +129,11 @@ The PCs whose players turned **Hardware sharing** on in Julia's Launcher (averag
 | Share of PCs | |
 |---|---|
 | Resizable BAR on in the BIOS | 51.9% |
-| Resizable BAR given to the game (D3D12) | 57.3% |
+| Resizable BAR given to the game (D3D12) | 57.1% |
 | Laptops | 15.7% |
 | System disk is an SSD | 75.1% |
-| 16 GB of RAM or less | 44.1% |
-| 8 GB of video memory or less | 58.6% |
+| 16 GB of RAM or less | 44.2% |
+| 8 GB of video memory or less | 58.7% |
 
 | Card | PCs | Video memory (GB) | FPS median, ReBAR on | PCs | FPS median, ReBAR off | PCs | FPS median, all | FPS slowest 5 % | Resizable BAR for the game (%) |
 |---|---|---|---|---|---|---|---|---|---|
@@ -148,7 +148,7 @@ The PCs whose players turned **Hardware sharing** on in Julia's Launcher (averag
 | RTX 3080 | 23 | 10 | 10 | 10 | 13.7 | 6 | 11.4 | 5.8 | 52 |
 | AMD Radeon RX 6600 | 23 | 8 | 22.7 | 6 | 10.6 | 4 | 13.2 | 3.7 | 43 |
 
-The full page, with every card and maker: [docs/HARDWARE-STATS.md](docs/HARDWARE-STATS.md) (updated 2026-12-10).
+The full page, with every card and maker: [docs/HARDWARE-STATS.md](docs/HARDWARE-STATS.md) (updated 2026-12-11).
 <!-- hardware:end -->
 
 ## 📁 What is in this repository
