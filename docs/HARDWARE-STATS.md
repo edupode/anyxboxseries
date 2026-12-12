@@ -2,30 +2,30 @@
 
 The hardware of the PCs whose players turned **Hardware sharing** on in Julia's Launcher: averages only
 (groups of fewer than 3 PCs are folded into "other"). Updated every 6 hours by
-[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2026-12-12T05:50:29.636Z.
+[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2026-12-12T22:02:27.336Z.
 
-**837 PCs** (837 seen in the last 30 days).
+**838 PCs** (838 seen in the last 30 days).
 
 | Average | |
 |---|---|
-| RAM | 26.4 GB |
+| RAM | 26.5 GB |
 | Video memory | 10.1 GB |
 | Processor threads | 15.3 |
 
 | Share of PCs | |
 |---|---|
 | Resizable BAR on in the BIOS | 51.9% |
-| Resizable BAR given to the game (D3D12) | 57.1% |
-| Laptops | 15.7% |
-| System disk is an SSD | 75.1% |
+| Resizable BAR given to the game (D3D12) | 57.2% |
+| Laptops | 15.6% |
+| System disk is an SSD | 75.2% |
 | 16 GB of RAM or less | 44.2% |
-| 8 GB of video memory or less | 58.7% |
+| 8 GB of video memory or less | 58.6% |
 
 ## Graphics card makers
 
 | Maker | PCs |
 |---|---|
-| NVIDIA | 641 |
+| NVIDIA | 642 |
 | AMD | 164 |
 | 1002 | 17 |
 | unknown | 9 |
@@ -59,9 +59,9 @@ FPS medians with and without Resizable BAR for the game apart: the PCs without i
 | AMD Radeon RX 7600 | 14 | 8 | 6.5 | 6 |  |  | 9.2 | 3.5 | 57 |
 | RTX 4050 Laptop GPU | 14 | 6 | 11 | 7 |  |  | 10.5 | 4.4 | 79 |
 | RTX 5060 Laptop GPU | 14 | 8 | 10.9 | 6 |  |  | 10.9 | 5.2 | 79 |
+| RTX 4070 SUPER | 12 | 12 | 13.4 | 8 |  |  | 13.4 | 7.8 | 92 |
 | RTX 5080 | 12 | 16 | 22 | 3 |  |  | 14 | 7.6 | 75 |
 | RTX 3050 Laptop GPU | 12 | 4 | 2.8 | 4 |  |  | 2.8 | 2.1 | 83 |
-| RTX 4070 SUPER | 11 | 12 | 13.4 | 8 |  |  | 13.4 | 7.8 | 91 |
 | RTX 4070 Laptop GPU | 10 | 8 | 10.7 | 7 |  |  | 10.7 | 4.2 | 80 |
 | GTX 1660 SUPER | 10 | 6 |  |  | 7.1 | 6 | 7.1 | 3.5 | 0 |
 | RTX 5070 Ti Laptop GPU | 9 | 12 | 13.3 | 6 |  |  | 13.3 | 5.7 | 78 |
@@ -228,6 +228,7 @@ game's FPS times the multiplier (the last column). Generated frames look smoothe
 | AMD Ryzen 7 7700X 8-Core Processor | 5 | 15 |
 | AMD Ryzen 7 9700X 8-Core Processor | 5 | 16 |
 | Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz | 5 | 12 |
+| AMD Ryzen 7 7700 8-Core Processor | 5 | 16 |
 | Intel(R) Core(TM) i7-14700KF | 4 | 28 |
 | AMD Ryzen 7 7435HS | 4 | 16 |
 | 12th Gen Intel(R) Core(TM) i5-12450H | 4 | 12 |
@@ -242,7 +243,6 @@ game's FPS times the multiplier (the last column). Generated frames look smoothe
 | AMD Ryzen 5 4600G with Radeon Graphics | 4 | 12 |
 | AMD Ryzen 5 2600 Six-Core Processor | 4 | 12 |
 | 11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz | 4 | 12 |
-| AMD Ryzen 7 7700 8-Core Processor | 4 | 16 |
 | AMD Ryzen Z1 Extreme | 4 | 16 |
 | Intel(R) Core(TM) i5-9400F CPU @ 2.90GHz | 4 | 6 |
 | 11th Gen Intel(R) Core(TM) i5-11400 @ 2.60GHz | 3 | 12 |
@@ -279,7 +279,7 @@ game's FPS times the multiplier (the last column). Generated frames look smoothe
 | 24 | 23 |
 | 8 | 9 |
 | 12 | 8 |
-| 63 | 7 |
+| 63 | 8 |
 | 28 | 6 |
 | 62 | 5 |
 | 14 | 5 |
@@ -292,6 +292,6 @@ game's FPS times the multiplier (the last column). Generated frames look smoothe
 
 | Version | PCs |
 |---|---|
-| Windows 11 | 722 |
+| Windows 11 | 723 |
 | Windows 10 | 113 |
 | other | 2 |

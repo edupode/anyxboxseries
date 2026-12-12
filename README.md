@@ -118,22 +118,22 @@ What comes next, for the engine, the cheats and the save editor: [ROADMAP.md](RO
 The PCs whose players turned **Hardware sharing** on in Julia's Launcher (averages only), brought here with the code:
 
 <!-- hardware:start -->
-**837 PCs** (837 seen in the last 30 days).
+**838 PCs** (838 seen in the last 30 days).
 
 | Average | |
 |---|---|
-| RAM | 26.4 GB |
+| RAM | 26.5 GB |
 | Video memory | 10.1 GB |
 | Processor threads | 15.3 |
 
 | Share of PCs | |
 |---|---|
 | Resizable BAR on in the BIOS | 51.9% |
-| Resizable BAR given to the game (D3D12) | 57.1% |
-| Laptops | 15.7% |
-| System disk is an SSD | 75.1% |
+| Resizable BAR given to the game (D3D12) | 57.2% |
+| Laptops | 15.6% |
+| System disk is an SSD | 75.2% |
 | 16 GB of RAM or less | 44.2% |
-| 8 GB of video memory or less | 58.7% |
+| 8 GB of video memory or less | 58.6% |
 
 | Card | PCs | Video memory (GB) | FPS median, ReBAR on | PCs | FPS median, ReBAR off | PCs | FPS median, all | FPS slowest 5 % | Resizable BAR for the game (%) |
 |---|---|---|---|---|---|---|---|---|---|
