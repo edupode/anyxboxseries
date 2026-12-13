@@ -2,9 +2,9 @@
 
 The hardware of the PCs whose players turned **Hardware sharing** on in Julia's Launcher: averages only
 (groups of fewer than 3 PCs are folded into "other"). Updated every 6 hours by
-[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2026-12-12T22:02:27.336Z.
+[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2026-12-13T13:20:37.579Z.
 
-**838 PCs** (838 seen in the last 30 days).
+**839 PCs** (839 seen in the last 30 days).
 
 | Average | |
 |---|---|
@@ -14,8 +14,8 @@ The hardware of the PCs whose players turned **Hardware sharing** on in Julia's 
 
 | Share of PCs | |
 |---|---|
-| Resizable BAR on in the BIOS | 51.9% |
-| Resizable BAR given to the game (D3D12) | 57.2% |
+| Resizable BAR on in the BIOS | 52% |
+| Resizable BAR given to the game (D3D12) | 57.1% |
 | Laptops | 15.6% |
 | System disk is an SSD | 75.2% |
 | 16 GB of RAM or less | 44.2% |
@@ -25,7 +25,7 @@ The hardware of the PCs whose players turned **Hardware sharing** on in Julia's 
 
 | Maker | PCs |
 |---|---|
-| NVIDIA | 642 |
+| NVIDIA | 643 |
 | AMD | 164 |
 | 1002 | 17 |
 | unknown | 9 |
@@ -44,7 +44,7 @@ FPS medians with and without Resizable BAR for the game apart: the PCs without i
 | RTX 5070 | 31 | 12 | 13.7 | 17 | 13.2 | 3 | 13.2 | 5.8 | 74 |
 | AMD Radeon RX 9070 XT | 29 | 16 | 16.8 | 12 |  |  | 15.7 | 9 | 83 |
 | RTX 5060 Ti | 28 | 13 | 12.1 | 12 |  |  | 10.4 | 4.3 | 61 |
-| RTX 3070 | 25 | 8 | 11.5 | 11 | 13.7 | 5 | 11.7 | 3.2 | 52 |
+| RTX 3070 | 26 | 8 | 11.5 | 11 | 13.7 | 5 | 11.7 | 3.2 | 50 |
 | RTX 3060 Ti | 23 | 8 | 11.8 | 9 | 8.1 | 3 | 11.8 | 5.8 | 61 |
 | RTX 3080 | 23 | 10 | 10 | 10 | 13.7 | 6 | 11.4 | 5.8 | 52 |
 | AMD Radeon RX 6600 | 23 | 8 | 22.7 | 6 | 10.6 | 4 | 13.2 | 3.7 | 43 |
@@ -188,7 +188,7 @@ game's FPS times the multiplier (the last column). Generated frames look smoothe
 
 | Processor | PCs | Threads |
 |---|---|---|
-| AMD Ryzen 7 5700X 8-Core Processor | 36 | 16 |
+| AMD Ryzen 7 5700X 8-Core Processor | 37 | 16 |
 | AMD Ryzen 5 5500 | 35 | 12 |
 | 12th Gen Intel(R) Core(TM) i5-12400F | 32 | 12 |
 | AMD Ryzen 5 3600 6-Core Processor | 30 | 12 |
@@ -271,7 +271,7 @@ game's FPS times the multiplier (the last column). Generated frames look smoothe
 
 | GB | PCs |
 |---|---|
-| 16 | 294 |
+| 16 | 295 |
 | 32 | 273 |
 | 31 | 98 |
 | 15 | 49 |
@@ -293,5 +293,5 @@ game's FPS times the multiplier (the last column). Generated frames look smoothe
 | Version | PCs |
 |---|---|
 | Windows 11 | 723 |
-| Windows 10 | 113 |
+| Windows 10 | 114 |
 | other | 2 |
