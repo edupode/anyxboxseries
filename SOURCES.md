@@ -4,7 +4,7 @@ Kept up to date by [.github/workflows/sync.yml](.github/workflows/sync.yml) ever
 
 | Folder | Repository | Branch | Commit |
 |---|---|---|---|
-| `engine/` | [edupode/cold-project-vi](https://github.com/edupode/cold-project-vi/tree/edupode) | edupode | [`25b0bc9f58`](https://github.com/edupode/cold-project-vi/commit/25b0bc9f58c1f0e69156e4925bd8c5ab83a6b7e4) |
+| `engine/` | [edupode/cold-project-vi](https://github.com/edupode/cold-project-vi/tree/edupode) | edupode | [`322a0fd32b`](https://github.com/edupode/cold-project-vi/commit/322a0fd32bef194395813caba478860a7e2f52aa) |
 | `trainer/` | [edupode/Xbox-game-trainer](https://github.com/edupode/Xbox-game-trainer) | main | [`7b29187887`](https://github.com/edupode/Xbox-game-trainer/commit/7b29187887ddfa8ce70a6795b42e780791ca44bd) |
 | `docs/HARDWARE-STATS.md` | the players' hardware averages from Julia's Launcher | | |
 | `Old/` | the AnyXboxSeries layer up to v0.5.0, legacy code kept for its history | | |
