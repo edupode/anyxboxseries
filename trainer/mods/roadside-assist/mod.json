@@ -1,0 +1,23 @@
+{
+  "id": "roadside-assist",
+  "name": {
+    "en": "Roadside Assist",
+    "pt": "Assistência na estrada"
+  },
+  "description": {
+    "en": "Repair and wash the nearest ambient vehicle within 15 m. Mission vehicles are excluded.",
+    "pt": "Repara e lava o veículo ambiente mais próximo num raio de 15 m. Exclui veículos de missão."
+  },
+  "keys": {
+    "en": "Press Alt+K once.",
+    "pt": "Prime Alt+K uma vez."
+  },
+  "author": "edupode",
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/edupode/Xbox-game-trainer/tree/main/mods/roadside-assist",
+  "game_exe": [
+    "1.0.2.1"
+  ],
+  "min_launcher": "1.7.0",
+  "conflicts": []
+}

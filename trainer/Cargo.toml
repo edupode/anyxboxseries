@@ -8,7 +8,7 @@ resolver = "3"
 members = ["crates/victory-cheats", "crates/victory-mod-api", "crates/vi-game", "crates/vi-mod-kit", "mods/*"]
 
 [workspace.package]
-version = "1.10.0"
+version = "1.11.0"
 authors = ["edupode (https://github.com/edupode)"]
 edition = "2024"
 rust-version = "1.88"

@@ -1,0 +1,23 @@
+{
+  "id": "quiet-streets",
+  "name": {
+    "en": "Quiet Streets",
+    "pt": "Ruas tranquilas"
+  },
+  "description": {
+    "en": "Adjust new traffic and pedestrians separately without removing existing entities. Leave F8 density at 100% and disable other traffic mods.",
+    "pt": "Controla novos carros e peões sem remover os existentes. Usa densidade a 100% no F8 e desliga outros mods de trânsito."
+  },
+  "keys": {
+    "en": "Alt+J cycles light traffic, empty roads, no pedestrians, both off, normal.",
+    "pt": "Alt+J alterna pouco trânsito, sem carros, sem peões, sem ambos e normal."
+  },
+  "author": "edupode",
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/edupode/Xbox-game-trainer/tree/main/mods/quiet-streets",
+  "game_exe": [
+    "1.0.2.1"
+  ],
+  "min_launcher": "1.7.0",
+  "conflicts": []
+}

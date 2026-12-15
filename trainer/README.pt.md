@@ -18,6 +18,10 @@
 
 ---
 
+## [Prévia 1.11.0 e controlos](docs/preview-1.11.0.md)
+
+Só para o modo história. Os mods novos e as alterações para evitar crashes ainda precisam de testes no jogo. No F8, usa Home e End para mudar de secção. No editor, abre Progresso para pesquisar missões ou escolher desafios e cheats individuais.
+
 ## Instalar com um clique
 
 1. Descarrega o **`XboxGameTrainer.exe`** das [versões](https://github.com/edupode/Xbox-game-trainer/releases) e abre-o.
@@ -42,12 +46,12 @@ Funciona com todas as builds VIctory, sem mudar nenhum ficheiro da build:
 | Secção | Cheats |
 |---|---|
 | **Dinheiro** | **Até $50.000.000 no bolso** (escreve a quantia, ou +$1.000.000), fica nos saves · com menos tira dinheiro |
-| **Jogador** | Invencível · munição infinita · stamina infinita · nunca procurado · correr até 2x · curar já · nível de procurado 0-6 · noclip (voar através das paredes, para onde a câmara olha) · nunca cair · **nunca cair da mota** · **não reagir a pancadas** · **fantasma** · invisível · respirar debaixo de água · super salto · curar depressa · bêbado · sem gravidade · ninguém liga a ti · secar · cancelar as denúncias à polícia |
+| **Jogador** | Invencível · munição infinita · stamina infinita · nunca procurado · correr até 2x · curar já · nível de procurado 0-6 · noclip (WASD na horizontal, Espaço/Ctrl na vertical, Shift rápido, Alt preciso) · nunca cair · **nunca cair da mota** · **não reagir a pancadas** · **fantasma** · invisível · respirar debaixo de água · super salto · curar depressa · bêbado · sem gravidade · ninguém liga a ti · secar · cancelar as denúncias à polícia |
 | **Armas** | Todas as armas · qualquer arma pelo nome (93) |
 | **Veículos** | Qualquer veículo pelo nome (327) · os 8 carros dos cheats do jogo · reparar · endireitar · impulso · sem danos · pneus à prova de bala · carro repara-se sozinho · carro mais rápido · carro inquebrável (sem mossas) · carro sempre limpo · este carro passa a ser teu · destrancar os carros à volta |
 | **Teleporte** | Para o ponto marcado no mapa · 10 m em frente · gravar sítios e voltar a eles · caixa do correio e cofre de casa e um esconderijo de produto para cada jogador |
 | **Mundo** | Hora do dia · parar o tempo · qualquer tempo (meteorologia) · **vento 0-40 m/s** · câmara lenta · **densidade de pessoas e trânsito** (menos = mais FPS) · apagar os fogos à volta |
-| **Caos** | Armar toda a gente · motim · todos contra ti · atirar carros ou pessoas ao ar · limpar a zona · guarda-costas · rebentar os carros à volta · explosão à frente · rebentar as cabeças à volta · **mãos no ar, toda a gente** · **toda a gente encolhida de medo** · as pessoas fogem de ti |
+| **Caos** | Armar toda a gente · motim · todos contra ti · atirar carros ou pessoas ao ar · limpar a zona · guarda-costas · rebentar os carros à volta · explosão à frente · rebentar as cabeças à volta · **mãos no ar, toda a gente** · **toda a gente encolhida de medo** · as pessoas fogem de ti · peões neutros fogem |
 | **18+ (só adultos)** | ⚠️ **Nudez. Só para jogadores adultos (18+).** Tirar a tua roupa · toda a gente à volta nua. Só personagens que o jogo diz serem adultos ficam sem roupa, nunca crianças; os outros ficam vestidos |
 | **Memória** | Procurar um valor na memória do jogo, guardá-lo, mudá-lo, congelá-lo · valores com nome do `cheats.txt` |
 
@@ -67,7 +71,7 @@ cheats do F8, no mesmo hook. Cada mod mostra como se usa (as teclas) na janela M
 
 | Mod | O que faz |
 |---|---|
-| **Zumbis** | As pessoas arrastam-se, cheias de sangue, e vêm atrás de ti quando te ouvem: andar é silencioso, correr e disparar não. Carros partidos parados nas estradas, nevoeiro que não sai, as luzes ao longe apagadas. |
+| **Zumbis** | As pessoas arrastam-se e vêm atrás de ti quando te ouvem: andar é silencioso, correr e disparar não. O tráfego é reduzido e as luzes ao longe apagam-se. O clima pode ser configurado se o build o suportar. |
 | **Todas as portas abrem** | As portas trancadas abrem. `force = on` abre também as que uma missão mantém fechadas. |
 | **Banho rápido** | Os banhos demoram uma fração do tempo. |
 | **Superpoderes** | **G** voar, **X** (premido) laser dos olhos, **Z** onda de choque que atira pessoas e carros; invencível. |
@@ -75,6 +79,19 @@ cheats do F8, no mesmo hook. Cada mod mostra como se usa (as teclas) na janela M
 | **Gravidade baixa** | **L**: o mundo todo cai devagar, como na Lua. |
 | **Partir vidros dos carros** | **B** parte todos os vidros dos carros a 25 m. |
 | **Trocar de corpo** | **F6** transforma-te na pessoa mais perto de ti, **F7** volta ao teu personagem. |
+
+### Projetos externos
+
+Há outros projetos públicos para modo história, cada um com o seu próprio loader e menu. Consulta a documentação e a licença de cada projeto. Eles não podem ser instalados pelo botão **Mods** deste trainer.
+
+- [Kerosene](https://github.com/ACDevkit/Kerosene), menu independente com mods para builds compatíveis.
+- [VIper](https://github.com/viper-community/viper), loader e catálogo próprios.
+- [ScriptHook VI](https://github.com/modpapi/scripthook-vi), treinador para modo história offline com uma API separada.
+- [Persistent Bodyguard](https://github.com/affifuddin-hazam/persistent-bodyguard), guarda-costas persistentes para ViceHook; exige esse loader e a build 1.0.2.1. O autor regista um crash ao carregar um save pelo menu de pausa.
+- [Flying Cars](https://github.com/iMex6K/FlyingCarsGTAVI), carros voadores para VISE, com instalação própria.
+- [QuicksilverVI](https://github.com/ApolloVulpez/QuicksilverVI), poderes de supervelocidade para VISE. É fechado e a licença limita o uso a fins pessoais.
+
+As versões e a compatibilidade podem mudar. Confirma os requisitos nos repositórios antes de instalar.
 
 > 🧪 **Em testes.** Os mods foram feitos e verificados contra o código do jogo, ainda não jogados. Diz-nos no
 > [Discord](https://discord.gg/gtaport) o que funciona.

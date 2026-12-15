@@ -13,7 +13,7 @@ use std::sync::{Mutex, OnceLock};
 use std::time::Duration;
 
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
-    GetAsyncKeyState, VK_BACK, VK_DELETE, VK_DOWN, VK_ESCAPE, VK_F1, VK_F8, VK_LEFT, VK_NEXT, VK_OEM_MINUS,
+    GetAsyncKeyState, VK_BACK, VK_DELETE, VK_DOWN, VK_END, VK_ESCAPE, VK_HOME, VK_F1, VK_F8, VK_LEFT, VK_NEXT, VK_OEM_MINUS,
     VK_OEM_PERIOD, VK_PRIOR, VK_RETURN, VK_RIGHT, VK_UP,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{GetForegroundWindow, GetWindowThreadProcessId};
@@ -25,11 +25,13 @@ use crate::trainer::more::{self, Ask, Toggle};
 
 /// The places listed one by one once a search has this many or fewer.
 const LISTED: usize = 8;
+/// Fixed label column. The remaining page width is for status and values.
+const LABEL_COLUMNS: usize = 38;
 
 /// Keys pressed, gathered every 10 ms (as the F1 menu's): F8, the arrows, Enter, Esc, Backspace,
 /// Delete, Page Up/Down, the digits of the top row, the letters, '.' and '-'. (The keypad's digits mark problems.)
 fn watched_keys() -> Vec<u16> {
-    let mut watched: Vec<u16> = vec![VK_F8, VK_F1, VK_UP, VK_DOWN, VK_LEFT, VK_RIGHT, VK_RETURN, VK_ESCAPE, VK_BACK, VK_DELETE, VK_OEM_PERIOD, VK_OEM_MINUS, VK_PRIOR, VK_NEXT];
+    let mut watched: Vec<u16> = vec![VK_F8, VK_F1, VK_UP, VK_DOWN, VK_LEFT, VK_RIGHT, VK_RETURN, VK_ESCAPE, VK_BACK, VK_DELETE, VK_OEM_PERIOD, VK_OEM_MINUS, VK_PRIOR, VK_NEXT, VK_HOME, VK_END];
     watched.extend(0x30..=0x39);
     watched.extend(0x41..=0x5A);
     watched
@@ -112,6 +114,10 @@ enum T {
     Repair,
     Flip,
     Boost,
+    Brake,
+    Sunrise,
+    Midnight,
+    StopAdult,
     Waypoint,
     Ahead,
     SavePlace,
@@ -246,11 +252,11 @@ fn named<H: Copy>(list: &[(H, String)], word: &str) -> Option<H> {
 const SECTIONS: [(&str, &[T]); 8] = [
     ("PLAYER", &[T::Switch(0), T::Switch(1), T::Switch(2), T::Switch(3), T::Toggle(0), T::Toggle(3), T::Toggle(4), T::Toggle(5), T::Toggle(8), T::Toggle(16), T::Toggle(19), T::Toggle(17), T::Toggle(18), T::Toggle(12), T::Toggle(13), T::Toggle(14), T::Money(false), T::Money(true), T::Run, T::Heal, T::DryOff, T::Wanted, T::CallOffPolice, T::AllowWeapons, T::GameHealth]),
     ("WEAPONS", &[T::GiveAll, T::Weapon]),
-    ("VEHICLES", &[T::Vehicle, T::Car, T::Repair, T::Flip, T::Boost, T::Toggle(2), T::Toggle(10), T::Toggle(6), T::Toggle(7), T::Toggle(9), T::Toggle(11), T::CarMine, T::UnlockCars]),
+    ("VEHICLES", &[T::Vehicle, T::Car, T::Repair, T::Flip, T::Boost, T::Brake, T::Toggle(23), T::Toggle(2), T::Toggle(10), T::Toggle(6), T::Toggle(7), T::Toggle(9), T::Toggle(11), T::CarMine, T::UnlockCars]),
     ("TELEPORT", &[T::Waypoint, T::Ahead, T::SavePlace, T::Place]),
-    ("WORLD", &[T::Density, T::Hour, T::Toggle(1), T::Weather, T::NextWeather, T::Wind, T::Slow, T::PutOutFires]),
-    ("CHAOS", &[T::ArmAll, T::Riot, T::AttackMe, T::Toggle(15), T::Bodyguards, T::LaunchCars, T::LaunchPeople, T::ExplodeCars, T::Explosion, T::PopHeads, T::HandsUp, T::Cower, T::Clear]),
-    ("18+ ADULTS ONLY: NUDITY", &[T::Toggle(20), T::Toggle(21)]),
+    ("WORLD", &[T::Density, T::Hour, T::Sunrise, T::Midnight, T::Toggle(1), T::Weather, T::NextWeather, T::Wind, T::Slow, T::PutOutFires]),
+    ("CHAOS", &[T::ArmAll, T::Riot, T::AttackMe, T::Toggle(15), T::Toggle(22), T::Bodyguards, T::LaunchCars, T::LaunchPeople, T::ExplodeCars, T::Explosion, T::PopHeads, T::HandsUp, T::Cower, T::Clear]),
+    ("18+ ADULTS ONLY: NUDITY", &[T::Toggle(20), T::Toggle(21), T::StopAdult]),
     ("GAME CHEATS (THE FINAL GAME'S 62)", &[T::GameCheat]),
 ];
 
@@ -266,6 +272,40 @@ fn round(i: usize, by: isize, len: usize) -> usize {
 /// The first name after `i` starting with `letter` (round), else `i`.
 fn jump(names: &[String], i: usize, letter: char) -> usize {
     (1..=names.len()).map(|k| (i + k) % names.len()).find(|&j| names[j].starts_with(letter)).unwrap_or(i)
+}
+
+fn section_of(row: Row) -> &'static str {
+    match row {
+        Row::Trainer(t) => SECTIONS.iter().find(|(_, lines)| lines.contains(&t)).map_or("TRAINER", |s| s.0),
+        Row::Table(_) => "CHEATS.TXT",
+        Row::Mod(_) => "MODS",
+        Row::Kept(_) => "SAVED VALUES",
+        _ => "MEMORY SEARCH",
+    }
+}
+
+fn section_jump(rows: &[Row], at: Row, by: isize) -> Row {
+    let mut groups = rows.to_vec();
+    groups.dedup_by_key(|r| section_of(*r));
+    let i = groups.iter().position(|&r| section_of(r) == section_of(at)).unwrap_or(0);
+    groups.get(round(i, by, groups.len())).copied().unwrap_or(at)
+}
+
+fn section_line(text: &str) -> Line {
+    let mut line = Line::new(Tone::Rule);
+    line.push("  [", Tone::Muted);
+    line.push(text, Tone::Section);
+    line.push(" ]", Tone::Muted);
+    line
+}
+
+fn value_tone(value: &str) -> Tone {
+    match value {
+        "ON" | "< ON >" => Tone::Live,
+        "OFF" | "< OFF >" => Tone::Muted,
+        "NOT IN THIS VERSION" | "NOT LOADED" => Tone::Locked,
+        _ => Tone::Value,
+    }
 }
 
 const NARROWS: [(&str, Narrow); 4] = [
@@ -377,6 +417,12 @@ impl Page {
 
     fn key(&mut self, vk: u16) {
         match vk {
+            VK_HOME | VK_END => {
+                let rows = self.rows_picked();
+                self.at = section_jump(&rows, self.at, if vk == VK_HOME { -1 } else { 1 });
+                self.typed.clear();
+                self.note.clear();
+            }
             VK_UP => self.step(-1),
             VK_DOWN => self.step(1),
             VK_PRIOR | VK_NEXT => {
@@ -527,6 +573,14 @@ impl Page {
             }
             Row::Trainer(T::Flip) => self.ask(Ask::Flip),
             Row::Trainer(T::Boost) => self.ask(Ask::Boost),
+            Row::Trainer(T::Brake) => self.ask(Ask::Brake),
+            Row::Trainer(T::Sunrise) => self.ask(Ask::Hour(6)),
+            Row::Trainer(T::Midnight) => self.ask(Ask::Hour(0)),
+            Row::Trainer(T::StopAdult) => {
+                more::set(Toggle::NakedMe, false);
+                more::set(Toggle::NakedWorld, false);
+                self.note = " BOTH SWITCHES OFF. EXISTING OUTFITS MAY NEED A RELOAD.".to_owned();
+            }
             Row::Trainer(T::Waypoint) => self.ask(Ask::ToWaypoint),
             Row::Trainer(T::Ahead) => self.ask(Ask::Ahead),
             Row::Trainer(T::SavePlace) => self.ask(Ask::SavePlace),
@@ -796,6 +850,10 @@ impl Page {
             T::Repair => ("REPAIR MY CAR", "ENTER".to_owned()),
             T::Flip => ("FLIP MY CAR UPRIGHT", enter(Ask::Flip)),
             T::Boost => ("BOOST MY CAR", enter(Ask::Boost)),
+            T::Brake => ("STOP MY CAR", enter(Ask::Brake)),
+            T::Sunrise => ("EARLY MORNING", enter(Ask::Hour(6))),
+            T::Midnight => ("MIDNIGHT", enter(Ask::Hour(0))),
+            T::StopAdult => ("STOP BOTH EFFECTS", "ENTER".to_owned()),
             T::Waypoint => ("TO THE MAP WAYPOINT", enter(Ask::ToWaypoint)),
             T::Ahead => ("10 M AHEAD (THROUGH WALLS)", enter(Ask::Ahead)),
             T::SavePlace => ("SAVE THIS PLACE", enter(Ask::SavePlace)),
@@ -906,21 +964,28 @@ impl Page {
         let picked = row == self.at;
         let mut line = Line::new(if picked { Tone::Bar } else { Tone::Back });
         line.push(if picked { "> " } else { "  " }, Tone::Cursor);
-        line.push(&format!("{text:<30}"), if picked { Tone::Picked } else { Tone::Label });
-        line.push(value, Tone::Value);
+        let label_columns = LABEL_COLUMNS.min(crate::ui::COLUMNS.saturating_sub(2 + value.chars().count()));
+        let label: String = text.chars().take(label_columns).collect();
+        line.push(&format!("{label:<label_columns$}"), if picked { Tone::Picked } else { Tone::Label });
+        line.push(value, value_tone(value));
         line
     }
 
     /// The box's lines (as many as the F1 menu's).
     pub(super) fn rows(&self) -> Vec<Line> {
+        let status = trainer::status();
+        let mut context = Line::plain(" STORY  /  ", Tone::Muted, Tone::Back);
+        context.push(section_of(self.at), Tone::Section);
+        let gap = crate::ui::COLUMNS.saturating_sub(context.text.len() + status.len() + 1);
+        context.push(&" ".repeat(gap), Tone::Muted);
+        context.push(status, if status == "READY" { Tone::Live } else { Tone::Changed });
         let mut out = vec![
-            title_line(crate::TITLE, "F8 OR ESC CLOSES"),
-            Line::plain(" TYPE THE VALUE THE GAME SHOWS, ENTER SEARCHES MEMORY FOR IT", Tone::Muted, Tone::Back),
-            Line::new(Tone::Back),
+            title_line(crate::TITLE, "F8 / ESC  CLOSE"),
+            context,
+            Line::plain(" HOME / END  CHANGE SECTION     UP / DOWN  SELECT", Tone::Muted, Tone::Back),
         ];
-        out.push(Line::plain(&format!(" TRAINER: {}", trainer::status()), Tone::Muted, Tone::Back));
         for (section, lines) in SECTIONS {
-            out.push(Line::plain(&format!(" - {section} -"), Tone::Note, Tone::Back));
+            out.push(section_line(section));
             for &l in lines {
                 out.push(self.trainer_line(l));
             }
@@ -929,7 +994,8 @@ impl Page {
         let table: Vec<(String, Option<usize>, cheats::Kind, Option<f64>, bool)> =
             cheats::table().iter().map(|c| (c.name.clone(), c.path.resolve(), c.kind, c.value, c.frozen.is_some())).collect();
         if !table.is_empty() {
-            out.push(Line::plain(" CHEATS.TXT   ENTER SETS/SWITCHES  LEFT/RIGHT FREEZES", Tone::Muted, Tone::Back));
+            out.push(section_line("CHEATS.TXT"));
+            out.push(Line::plain(" ENTER SETS/SWITCHES   LEFT/RIGHT FREEZES", Tone::Muted, Tone::Back));
             for (i, (name, at, kind, value, frozen)) in table.iter().enumerate() {
                 let name: String = name.chars().filter(|c| c.is_ascii()).take(28).collect();
                 let shown = match (value, at) {
@@ -947,6 +1013,8 @@ impl Page {
         let s = cheats::search();
         let running = s.running.load(Ordering::Relaxed);
         let found = s.found.lock().unwrap_or_else(|e| e.into_inner());
+        out.push(section_line("MEMORY SEARCH"));
+        out.push(Line::plain(" TYPE THE VALUE THE GAME SHOWS, THEN ENTER", Tone::Muted, Tone::Back));
         out.push(self.line(Row::Kind, "KIND OF VALUE", &format!("< {} >", self.kind.name())));
         out.push(self.line(Row::Value, "VALUE (TYPE IT)", &format!("{}_", self.typed)));
         out.push(self.line(Row::New, "NEW SEARCH", ""));
@@ -975,7 +1043,8 @@ impl Page {
         drop(found);
         let kept = cheats::kept().clone();
         if !kept.is_empty() {
-            out.push(Line::plain(" KEPT VALUES   ENTER SETS  LEFT/RIGHT FREEZES  DEL FORGETS  W WATCHES", Tone::Muted, Tone::Back));
+            out.push(section_line("KEPT VALUES"));
+            out.push(Line::plain(" ENTER SETS  LEFT/RIGHT FREEZES  DEL FORGETS  W WATCHES", Tone::Muted, Tone::Back));
             if crate::cheatwatch::watching() {
                 let (total, hits) = crate::cheatwatch::hits();
                 let (base, _) = cheats::image();
@@ -990,7 +1059,7 @@ impl Page {
         }
         let mods: Vec<(String, Option<bool>)> = cheats::mod_lines().iter().map(|l| (l.name.clone(), l.on)).collect();
         if !mods.is_empty() {
-            out.push(Line::plain(" MODS", Tone::Muted, Tone::Back));
+            out.push(section_line("MODS"));
             for (i, (name, on)) in mods.iter().enumerate() {
                 let v = match on {
                     Some(true) => "< ON >",
@@ -1015,8 +1084,14 @@ impl Page {
         while out.len() < total - 2 {
             out.push(Line::new(Tone::Back));
         }
-        out.push(Line::plain(if self.note.is_empty() { crate::CREDITS_LINE } else { &self.note }, Tone::Note, Tone::Back));
-        out.push(Line::plain(" ENTER DOES  LEFT/RIGHT CHANGES  A-Z, PGUP/PGDN IN LISTS", Tone::Muted, Tone::Back));
+        let hint = match self.at {
+            Row::Trainer(T::Toggle(0)) => " WASD MOVE   SPACE / CTRL HEIGHT   SHIFT FAST   ALT SLOW",
+            Row::Trainer(T::Toggle(23)) => " 58 KM/H + SPACE   CAMERA STEERS   W GAS   S DESCEND",
+            Row::Trainer(T::StopAdult) => " DISABLES BOTH SWITCHES. RELOAD TO RESET OUTFITS.",
+            _ => " F1  MOD LOADER     HOME / END  PREVIOUS / NEXT SECTION",
+        };
+        out.push(Line::plain(if self.note.is_empty() { hint } else { &self.note }, Tone::Note, Tone::Back));
+        out.push(Line::plain(" ENTER ACTION  LEFT/RIGHT CHANGE  A-Z/PGUP/PGDN LISTS", Tone::Muted, Tone::Back));
         out
     }
 }
@@ -1024,6 +1099,21 @@ impl Page {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn test_page(at: Row) -> Page {
+        Page { at, typed: String::new(), kind: Kind::Whole, note: String::new(), seen: (false, 0, 0), car: 0, vehicle: 0, weapon: 0, place: 0, weather: 0, game: 0 }
+    }
+
+    #[test]
+    fn section_keys_skip_empty_sections_and_wrap() {
+        let start = Row::Trainer(T::Vehicle);
+        let last = Row::Mod(0);
+        let rows = [start, Row::Trainer(T::Brake), Row::Kind, Row::Value, last, Row::Mod(1)];
+        assert_eq!(section_jump(&rows, rows[1], 1), Row::Kind);
+        assert_eq!(section_jump(&rows, start, -1), last);
+        assert_eq!(section_jump(&rows, rows[5], 1), start);
+        assert_eq!(section_jump(&[], start, -1), start);
+    }
 
     #[test]
     fn the_game_cheats_point_at_lines_that_exist() {
@@ -1038,5 +1128,47 @@ mod tests {
             }
         }
         assert_eq!(GAME_CHEATS.iter().filter(|x| matches!(x.1, Gc::No(_))).count(), 25, "25 still to do, as docs/GAME-CHEATS.md counts");
+    }
+
+    #[test]
+    fn menu_values_share_a_column_even_when_labels_differ_in_length() {
+        let page = test_page(Row::Trainer(T::Switch(0)));
+        let short = page.line(Row::Trainer(T::Switch(0)), "INVINCIBLE", "< ON >");
+        let long = page.line(Row::Trainer(T::Switch(1)), "NEVER FALL OFF BIKES (NO WINDSCREEN)", "< ON >");
+        let column = |line: &Line| line.text.find("< ON >").expect("value is visible");
+
+        assert_eq!(column(&short), column(&long));
+        assert!(short.text.len() <= crate::ui::COLUMNS);
+        assert!(long.text.len() <= crate::ui::COLUMNS);
+    }
+
+    #[test]
+    fn long_menu_values_remain_visible_by_using_the_available_label_space() {
+        let page = test_page(Row::Trainer(T::GameCheat));
+        let value = "< WESTERN ZOMBIE BOBBER > 44/62 ENTER";
+        let line = page.line(Row::Trainer(T::GameCheat), "GAME CHEAT", value);
+
+        assert!(line.text.ends_with(value));
+        assert!(line.text.len() <= crate::ui::COLUMNS);
+    }
+
+    #[test]
+    fn menu_states_use_distinct_live_off_and_unavailable_colors() {
+        let page = test_page(Row::Trainer(T::Switch(0)));
+        let on = page.line(Row::Trainer(T::Switch(0)), "INVINCIBLE", "< ON >");
+        let off = page.line(Row::Trainer(T::Switch(1)), "INFINITE AMMO", "< OFF >");
+        let unavailable = page.line(Row::Trainer(T::Toggle(0)), "NOCLIP", "NOT IN THIS VERSION");
+
+        assert!(on.fg[on.text.find("< ON >").unwrap()..].iter().all(|&tone| tone == Tone::Live));
+        assert!(off.fg[off.text.find("< OFF >").unwrap()..].iter().all(|&tone| tone == Tone::Muted));
+        assert!(unavailable.fg[unavailable.text.find("NOT IN THIS VERSION").unwrap()..].iter().all(|&tone| tone == Tone::Locked));
+    }
+
+    #[test]
+    fn section_rows_have_a_full_width_background_and_clear_label() {
+        let line = section_line("MEMORY SEARCH");
+        assert_eq!(line.bg, Tone::Rule);
+        assert!(line.text.contains("[MEMORY SEARCH ]"));
+        assert!(line.text.len() <= crate::ui::COLUMNS);
     }
 }

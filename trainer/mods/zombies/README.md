@@ -9,16 +9,16 @@ Keep quiet and you can walk past them; sprint, shoot or drive fast and the whole
 
 - **Who turns.** Every ambient person (not a mission's, not the player) within 120 m, once: a drunk shamble
   (`_SET_PED_DRUNKNESS`, `SET_PED_MOVE_RATE_OVERRIDE` at 0.7), blood (`APPLY_PED_DAMAGE_PACK`, the packs in the ini),
-  no fleeing, fighting unarmed (`SET_PED_COMBAT_ATTRIBUTES` 46 and 5, as the trainer's "people attack").
+  no fleeing, fighting unarmed (`SET_PED_COMBAT_ATTRIBUTES` 7 and 23 for GTA VI 1.0.2.1).
 - **What they notice.** They hear more than they see. Each check the player makes a noise radius: still or
   walking 4 m, running 12 m, sprinting 20 m, shooting 60 m, the horn 40 m, driving 10 m plus 1.5 m per m/s (at most 50 m). A zombie
   inside that radius, or inside 6 m whatever you do, is alerted and attacks (`TASK_COMBAT_PED`). An alerted zombie
   gives up beyond 80 m and wanders again (`TASK_WANDER_STANDARD`).
-- **Broken roads.** Moving ambient cars near you break down where they are: engine dead, undriveable, doors
-  hanging, a tyre burst, dirty (`SET_VEHICLE_ENGINE_HEALTH` 0 and the rest), so highways fill with stopped wrecks.
+- **Broken roads.** Optional wrecks affect at most three ambient cars per scan, at least six metres away. Engine damage, doors
+  hanging, a burst tyre and dirt (`SET_VEHICLE_ENGINE_HEALTH` 0 and the rest) are opt-in. The separate undriveable call was removed after repeated crashes.
   New traffic is thinned (vehicle density 0.25) so the roads stay still.
-- **Darker.** The weather is held at FOGGY (the trainer's own weather hold, which survives the game's weather bug),
-  far city lights go dark (`_DISABLE_FAR_ARTIFICIAL_LIGHTS`), and an optional timecycle modifier can be named.
+- **Darker.** Far city lights go dark (`_DISABLE_FAR_ARTIFICIAL_LIGHTS`). Weather stays with the game unless
+  `weather` is set to a name this build supports. An optional timecycle modifier can also be named.
 - **Cost.** People are checked four times a second, at most 48 at a time, nearest first; each person and car is set
   up once.
 
@@ -26,14 +26,14 @@ Keep quiet and you can walk past them; sprint, shoot or drive fast and the whole
 
 ```ini
 # every line is optional; these are the defaults
-weather = FOGGY          ; or OVERCAST, RAIN, THUNDER, SMOG, CLEAR... ("none" leaves the weather alone)
+weather = none           ; or a weather name this build supports ("none" leaves the weather alone)
 blackout = on            ; far city lights off
 timecycle =              ; a timecycle modifier name, if you know one for this game
 timecycle_strength = 0.8
 shamble = 0.7            ; how fast zombies walk (1 is normal)
 hearing = 1.0            ; multiplies every noise radius
 sight = 6                ; metres: closer than this they notice you anyway
-broken_cars = on
+broken_cars = off
 traffic = 0.25           ; how much new traffic (1 is normal)
 blood = BigHitByVehicle, SCR_Torture, Explosion_Med
 horn_input = INPUT_VEH_HORN ; the input action read as the horn ("none": the horn makes no noise)

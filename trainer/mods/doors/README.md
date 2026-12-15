@@ -2,7 +2,9 @@
 
 *By edupode. Needs a game test by edupode: nothing here has run in the game yet.*
 
-Every door the game keeps locked opens. Walk up and push: shops, back rooms, gates a mission would keep shut.
+Push a locked door to open it. If the game keeps locking it again, hold **Alt + O** while pushing.
+This retries every frame and clears movement blocks across the loaded door pool. Use it outside missions.
+Releasing the keys stops the extra scans. It does not relock doors or create interiors behind static props.
 
 ## Design
 

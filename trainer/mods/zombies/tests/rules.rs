@@ -1,13 +1,21 @@
 //! Julia's Trainer Mod Loader, by edupode: the zombies mod's rules (no game needed).
 
 use vi_mod_kit::Ini;
-use zombies::rules::{Config, Player, alerted, car_damage, gives_up, noise_radius};
+use zombies::rules::{ALWAYS_FIGHT, FIGHT_ARMED_WHEN_UNARMED, Config, Player, alerted, car_damage, gives_up, noise_radius};
+
+#[test]
+fn combat_attributes_match_gta_vi_not_gta_v() {
+    assert_eq!(ALWAYS_FIGHT, 7);
+    assert_eq!(FIGHT_ARMED_WHEN_UNARMED, 23);
+}
 
 #[test]
 fn the_defaults_are_the_readmes() {
     let c = Config::from_ini(&Ini::parse(""));
-    assert_eq!(c.weather.as_deref(), Some("FOGGY"));
-    assert!(c.blackout && c.broken_cars);
+    assert_eq!(c.weather, None, "no weather is forced until a supported name is configured");
+    assert!(c.blackout && !c.broken_cars);
+    assert!(Config::from_ini(&Ini::parse("broken_cars=on")).broken_cars);
+    assert!(!zombies::natives::ALL.iter().any(|n| n.name == "SET_VEHICLE_UNDRIVEABLE"));
     assert_eq!(c.shamble, 0.7);
     assert_eq!(c.sight, 6.0);
     assert_eq!(c.traffic, 0.25);

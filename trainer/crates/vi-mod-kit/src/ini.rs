@@ -12,7 +12,7 @@ impl Ini {
             .map(str::trim)
             .filter(|l| !l.is_empty() && !l.starts_with('#') && !l.starts_with(';'))
             .filter_map(|l| l.split_once('='))
-            .map(|(k, v)| (k.trim().to_ascii_lowercase(), v.trim().to_string()))
+            .map(|(k, v)| (k.trim().to_ascii_lowercase(), v.split_once(';').map_or(v, |(value, _)| value).trim().to_string()))
             .collect();
         Ini { pairs }
     }

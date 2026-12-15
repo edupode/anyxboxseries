@@ -600,8 +600,20 @@ namespace XboxGameTrainer
             var p = progress; var w = world;
             if (p == null && w == null) { Unread("progress"); Unread("world"); return; }
             double overall = p != null ? p.Overall : w.Overall;
-            Note(App.L("100% completion now: ", "100% de conclusão agora: ") + (overall < 0 ? "?" : overall.ToString("0.#", CultureInfo.CurrentCulture) + " %")
-                 + App.L(". The story missions are not set here.", ". As missões da história não se mudam aqui."), Ps.Muted);
+            var pick = new PsButton(App.L("Missions and choices...", "Miss\u00f5es e sele\u00e7\u00e3o..."), false) { Enabled = p != null };
+            pick.Location = new Point(page.Width - 24 - pick.Width, rowY - 5);
+            pick.Click += (sender, args) => ProgressChoices(p);
+            page.Controls.Add(pick);
+            var pct = overall < 0 ? "?" : overall.ToString("0.#", CultureInfo.CurrentCulture) + " %";
+            var summary = new PsLabel(App.L("Progress  ", "Progresso  ") + pct, Ps.Semi(10f), Ps.Text) { Location = new Point(24, rowY + 4) };
+            page.Controls.Add(summary);
+            Action count = () =>
+            {
+                if (p == null) return;
+                int n = Choices(p).Count(x => On(x.Key) || toggles[x.Key.StartsWith("challenge.") ? "p.challenges" : "p.cheats"].On);
+                summary.Text = App.L("Progress  ", "Progresso  ") + pct + "     " + n + App.L(" choices", " selecionados");
+            };
+            rowY += 44;
             halfAt = 0;
             bool hp = p != null, hw = w != null;
             Half(App.L("Challenges", "Desafios"), hp ? Of(p.ChallengesDone, 80) : "-", "p.challenges", hp && p.Challenges.Any(c => c.Done < c.Of));
@@ -611,6 +623,10 @@ namespace XboxGameTrainer
             Half(App.L("Activities (checked ones)", "Atividades (as verificadas)"), App.L("video games, shooting ranges", "jogos de vídeo, carreiras de tiro"), "p.activities", hp && Activities(p).Any());
             Half(App.L("The 62 cheats", "Os 62 cheats"), hp ? Of(p.CheatsUnlocked, 62) + App.L(" unlocked", " desbloqueados") : "-", "p.cheats", hp && p.CheatsUnlocked >= 0 && p.CheatsUnlocked < 62);
             Half(App.L("Cheats before the story ends", "Cheats antes do fim da história"), App.L("the story's own marker", "o marcador da própria história"), "p.early", hp && p.CheatsStoryFlag == 0);
+            toggles["p.challenges"].Changed += (sender, args) => count();
+            toggles["p.cheats"].Changed += (sender, args) => count();
+            pick.Click += (sender, args) => count();
+            count();
             Half(App.L("Collectibles", "Colecionáveis"), hw ? string.Join(" · ", Collectibles(w).Select(c => c.Found + "/" + c.Total)) : "-", "g.collect", hw && Collectibles(w).Any(c => c.Found < c.Total));
             Half(App.L("Map places", "Locais do mapa"), hw ? Of(w.Places.Count(x => x.State == "complete"), w.Places.Count) : "-", "g.places", hw && w.Places.Any(x => x.State != "complete"));
             Half(App.L("Robberies", "Assaltos"), hw ? Of(w.RobberyFullyHit, w.RobberyLocations) : "-", "g.robberies", hw && w.RobberyLocations > 0 && w.RobberyFullyHit < w.RobberyLocations);
@@ -618,6 +634,111 @@ namespace XboxGameTrainer
             Half(App.L("Gym memberships", "Ginásios"), hw ? Of(w.Gyms.Count(g => g.Owned), w.Gyms.Count) : "-", "g.gyms", hw && w.Gyms.Any(g => !g.Owned && g.Confirmed));
             Half(App.L("Animals (compendium)", "Animais (compêndio)"), hw ? Of(w.AnimalsDiscovered, w.AnimalsTotal) : "-", "g.animals", hw && w.AnimalsTotal > 0 && w.AnimalsDiscovered < w.AnimalsTotal);
             Half(App.L("Weapons (compendium)", "Armas (compêndio)"), hw ? Of(w.WeaponsDiscovered, w.WeaponsTotal) : "-", "g.weapons", hw && w.WeaponsTotal > 0 && w.WeaponsDiscovered < w.WeaponsTotal);
+        }
+
+        // A mission medal alone does not advance scripts, contacts or checkpoints.
+        // Mission IDs never enter ProgressEdit. Only writable, unfinished entries
+        // read from the open slot are passed to the existing checked writers.
+        static IEnumerable<KeyValuePair<string, string>> Choices(ProgressState p)
+        {
+            foreach (var category in p.Challenges)
+                foreach (var c in category.Challenges.Where(c => !c.Done))
+                    yield return new KeyValuePair<string, string>("challenge." + c.Id, category.Label + "  " + c.N + "   " + (c.Title ?? c.Id));
+            foreach (var c in p.Cheats.Where(c => !c.Unlocked))
+                yield return new KeyValuePair<string, string>("cheat." + c.Id, c.Name ?? c.Id);
+        }
+
+        static void AddChoices(ProgressState p, ProgressEdit edit, Func<string, bool> selected)
+        {
+            foreach (var option in Choices(p).Where(x => selected(x.Key)))
+            {
+                if (option.Key.StartsWith("challenge.")) edit.Challenges.Add(option.Key.Substring(10));
+                else if (!edit.CheatsAll && option.Key.StartsWith("cheat.")) edit.Cheats.Add(option.Key.Substring(6));
+            }
+        }
+
+        void ProgressChoices(ProgressState p)
+        {
+            if (p == null) return;
+            using (var f = new PsForm { FormBorderStyle = FormBorderStyle.FixedDialog, MaximizeBox = false, MinimizeBox = false,
+                    StartPosition = FormStartPosition.CenterParent, ClientSize = new Size(740, 542), Text = App.L("Progress", "Progresso") })
+            {
+                var group = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Font = Ps.Ui(11f), Location = new Point(22, 20), Width = 330 };
+                group.Items.AddRange(new object[] { App.L("Missions (read only)", "Miss\u00f5es (s\u00f3 leitura)"),
+                    App.L("Unfinished challenges", "Desafios por concluir"), App.L("Locked cheats", "Cheats bloqueados") });
+                var filter = new TextBox { Font = Ps.Ui(11f), Location = new Point(454, 20), Width = 264 };
+                f.Controls.Add(new PsLabel(App.L("Find", "Procurar"), Ps.Ui(10f), Ps.Text) { Location = new Point(372, 23) });
+                var list = new ListView { View = View.Details, FullRowSelect = true, HideSelection = false, HeaderStyle = ColumnHeaderStyle.Nonclickable,
+                    Location = new Point(22, 64), Size = new Size(696, 338), Font = Ps.Ui(10f), BackColor = Ps.Card, ForeColor = Ps.Text };
+                list.Columns.Add(App.L("Name", "Nome"), 404);
+                list.Columns.Add(App.L("Status", "Estado"), 168);
+                list.Columns.Add("ID", 96);
+                var hint = new PsLabel("", Ps.Ui(9.5f), Ps.Muted) { AutoSize = false, Location = new Point(22, 412), Size = new Size(696, 58) };
+                var ok = new PsButton(App.L("Keep choices", "Manter sele\u00e7\u00e3o"), true) { Location = new Point(20, 478) };
+                var cancel = new PsButton(App.L("Cancel", "Cancelar"), false) { Location = new Point(ok.Right + 10, 478) };
+                var options = Choices(p).ToList();
+                var selected = new HashSet<string>(options.Where(x => On(x.Key) ||
+                    toggles[x.Key.StartsWith("challenge.") ? "p.challenges" : "p.cheats"].On).Select(x => x.Key));
+                bool loading = false;
+                Action describe = () => hint.Text = group.SelectedIndex == 0
+                    ? App.L("Mission records are read only. A medal cannot safely advance the story.", "Os registos de miss\u00e3o s\u00e3o s\u00f3 de leitura. Uma medalha n\u00e3o permite avan\u00e7ar a hist\u00f3ria em seguran\u00e7a.")
+                    : selected.Count + App.L(" selected across both lists. Keep your choices, then write the save to apply them.", " selecionados nas duas listas. Mant\u00e9m a sele\u00e7\u00e3o e depois grava o save para aplicar.");
+                Action refresh = () =>
+                {
+                    loading = true;
+                    list.BeginUpdate();
+                    list.Items.Clear();
+                    list.CheckBoxes = group.SelectedIndex != 0;
+                    string query = filter.Text.Trim();
+                    Action<string, string, string, string> add = (name, state, id, key) =>
+                    {
+                        if ((name + " " + state + " " + id).IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0) return;
+                        var item = new ListViewItem(new[] { name, state, id }) { Tag = key };
+                        list.Items.Add(item);
+                        if (key != null) item.Checked = selected.Contains(key);
+                    };
+                    if (group.SelectedIndex == 0)
+                    {
+                        foreach (var m in p.Missions.Concat(p.SideMissions).GroupBy(m => m.Id).Select(g => g.First()))
+                        {
+                            var state = m.State == "passed" ? App.L("Passed", "Conclu\u00edda") :
+                                m.State == "not passed" || m.State == "not done" ? App.L("Pending", "Pendente") : m.State;
+                            add(m.Title ?? m.Mission ?? m.Id, state, m.Id, null);
+                        }
+                    }
+                    else
+                    {
+                        bool tasks = group.SelectedIndex == 1;
+                        foreach (var x in options.Where(x => x.Key.StartsWith(tasks ? "challenge." : "cheat.")))
+                            add(x.Value, tasks ? App.L("Complete", "Concluir") : App.L("Unlock", "Desbloquear"), x.Key.Split('.')[1], x.Key);
+                    }
+                    list.EndUpdate();
+                    loading = false;
+                    describe();
+                };
+                list.ItemChecked += (s, e) =>
+                {
+                    var key = e.Item.Tag as string;
+                    if (loading || key == null) return;
+                    if (e.Item.Checked) selected.Add(key); else selected.Remove(key);
+                    describe();
+                };
+                group.SelectedIndexChanged += (s, e) => { filter.Clear(); refresh(); };
+                filter.TextChanged += (s, e) => refresh();
+                ok.Click += (s, e) => { f.DialogResult = DialogResult.OK; f.Close(); };
+                cancel.Click += (s, e) => f.Close();
+                f.Controls.AddRange(new Control[] { group, filter, list, hint, ok, cancel });
+                group.SelectedIndex = 0;
+                if (f.ShowDialog(this) != DialogResult.OK) return;
+                // Convert a bulk selection to individual entries if a row was deselected.
+                foreach (var k in new[] { "p.challenges", "p.cheats" })
+                {
+                    string prefix = k == "p.challenges" ? "challenge." : "cheat.";
+                    bool all = toggles[k].On && options.Where(x => x.Key.StartsWith(prefix)).All(x => selected.Contains(x.Key));
+                    toggles[k].On = all;
+                    foreach (var option in options.Where(x => x.Key.StartsWith(prefix))) asked[option.Key] = !all && selected.Contains(option.Key);
+                }
+            }
         }
 
         /// The activity lines a full set is offered for, as checked on game-written saves.
@@ -918,6 +1039,7 @@ namespace XboxGameTrainer
                 e.Meditation = On("p.meditation");
                 if (On("p.activities")) foreach (var i in Activities(p)) e.Activity[i] = 2;
                 e.CheatsAll = On("p.cheats");
+                AddChoices(p, e, On);
                 e.CheatsStoryFlag = On("p.early");
                 if (e.Any) j = SaveProgress.Apply(j, e, log);
             }

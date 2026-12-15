@@ -60,7 +60,7 @@ dependencies = [
 
 [[package]]
 name = "mod-doors"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "vi-mod-kit",
 ]
@@ -94,15 +94,29 @@ dependencies = [
 ]
 
 [[package]]
-name = "mod-superpowers"
+name = "mod-quiet-streets"
 version = "1.0.0"
 dependencies = [
  "vi-mod-kit",
 ]
 
 [[package]]
-name = "mod-zombies"
+name = "mod-roadside-assist"
 version = "1.0.0"
+dependencies = [
+ "vi-mod-kit",
+]
+
+[[package]]
+name = "mod-superpowers"
+version = "1.0.1"
+dependencies = [
+ "vi-mod-kit",
+]
+
+[[package]]
+name = "mod-zombies"
+version = "1.0.1"
 dependencies = [
  "vi-mod-kit",
 ]
@@ -273,14 +287,14 @@ checksum = "ba73ea9cf16a25df0c8caa16c51acb937d5712a8429db78a3ee29d5dcacd3a65"
 
 [[package]]
 name = "vi-game"
-version = "1.10.0"
+version = "1.11.0"
 dependencies = [
  "windows-sys",
 ]
 
 [[package]]
 name = "vi-mod-kit"
-version = "1.10.0"
+version = "1.11.0"
 dependencies = [
  "vi-game",
  "victory-mod-api",
@@ -289,7 +303,7 @@ dependencies = [
 
 [[package]]
 name = "victory-cheats"
-version = "1.10.0"
+version = "1.11.0"
 dependencies = [
  "tracing",
  "tracing-subscriber",
@@ -300,7 +314,7 @@ dependencies = [
 
 [[package]]
 name = "victory-mod-api"
-version = "1.10.0"
+version = "1.11.0"
 
 [[package]]
 name = "windows-link"

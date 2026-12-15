@@ -140,7 +140,7 @@ The PCs whose players turned **Hardware sharing** on in Julia's Launcher (averag
 | RTX 3060 | 62 | 12 | 10.7 | 21 | 5.8 | 8 | 10.7 | 3.5 | 53 |
 | RTX 4060 | 41 | 8 | 10.6 | 16 |  |  | 10.6 | 4.8 | 59 |
 | RTX 5060 | 41 | 8 | 11.2 | 19 | 8.8 | 5 | 11.2 | 4.8 | 71 |
-| RTX 5070 | 31 | 12 | 13.7 | 17 | 13.2 | 3 | 13.2 | 5.8 | 74 |
+| RTX 5070 | 31 | 12 | 13.7 | 17 | 13.2 | 3 | 13.2 | 5.7 | 74 |
 | AMD Radeon RX 9070 XT | 29 | 16 | 16.8 | 12 |  |  | 15.7 | 9 | 83 |
 | RTX 5060 Ti | 28 | 13 | 12.1 | 12 | 8.6 | 3 | 10.6 | 3.6 | 61 |
 | RTX 3070 | 26 | 8 | 11.5 | 11 | 13.7 | 5 | 11.7 | 3.2 | 50 |
@@ -148,7 +148,7 @@ The PCs whose players turned **Hardware sharing** on in Julia's Launcher (averag
 | RTX 3080 | 23 | 10 | 10 | 10 | 13.7 | 6 | 11.4 | 5.8 | 52 |
 | AMD Radeon RX 6600 | 23 | 8 | 22.7 | 6 | 10.6 | 4 | 13.2 | 3.7 | 43 |
 
-The full page, with every card and maker: [docs/HARDWARE-STATS.md](docs/HARDWARE-STATS.md) (updated 2026-12-14).
+The full page, with every card and maker: [docs/HARDWARE-STATS.md](docs/HARDWARE-STATS.md) (updated 2026-12-15).
 <!-- hardware:end -->
 
 ## 📁 What is in this repository

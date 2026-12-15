@@ -48,11 +48,27 @@ fn plausible(p: usize) -> bool {
 
 /// The player's ped.
 pub fn player(base: usize) -> Option<usize> {
-    rd_u64(base + LOCAL_PLAYER_PED as usize).map(|p| p as usize).filter(|&p| plausible(p))
+    let ped = rd_u64(base + LOCAL_PLAYER_PED as usize)? as usize;
+    if !plausible(ped) { return None; }
+    let pool = rd_u64(base + PED_POOL as usize)? as usize;
+    if !plausible(pool) { return None; }
+    let storage = rd_u64(pool + POOL_STORAGE)? as usize;
+    let stride = rd_u32(pool + POOL_STRIDE)? as usize;
+    let cap = rd_u32(pool + POOL_CAPACITY)? as usize;
+    let offset = ped.checked_sub(storage)?;
+    if !plausible(storage) || stride == 0 || !offset.is_multiple_of(stride) || offset / stride >= cap {
+        return None;
+    }
+    let flags = rd_u64(pool + POOL_FLAGS)? as usize;
+    if !plausible(flags) { return None; }
+    let flag = rd_u32(flags.checked_add(4 * (offset / stride))?)?;
+    let mask = rd_u32(pool + POOL_LIVE_MASK)?;
+    (mask != 0 && flag & mask == mask).then_some(ped)
 }
 
 /// The slots whose flags have every bit of `mask` (a pool's live ones).
 pub fn live_slots(flags: &[u32], mask: u32) -> Vec<usize> {
+    if mask == 0 { return Vec::new(); }
     (0..flags.len()).filter(|&i| mask & !flags[i] == 0).collect()
 }
 
@@ -104,7 +120,8 @@ pub fn decode_position(b: &[u8]) -> [f32; 3] {
 
 /// Where an entity is in the world.
 pub fn position(ent: usize) -> Option<[f32; 3]> {
-    Some(decode_position(&rd_bytes(ent + POSITION, 16)?))
+    let p = decode_position(&rd_bytes(ent + POSITION, 16)?);
+    p.iter().all(|v| v.is_finite()).then_some(p)
 }
 
 pub fn dist2(a: [f32; 3], b: [f32; 3]) -> f32 {

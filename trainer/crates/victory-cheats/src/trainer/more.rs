@@ -17,6 +17,8 @@ use super::{Site, base, cheats, entity_id, lock, note, rd_f32, rd_u32, rd_u64, w
 mod adults;
 #[path = "naked.rs"]
 mod naked;
+#[path = "flight.rs"]
+mod flight;
 
 // --- The game's functions (VIper's map; the bytes each starts with in 1.0.2.1) -------------------------
 
@@ -161,6 +163,8 @@ const SET_EVERYONE_IGNORE_PLAYER: Native = native("SET_EVERYONE_IGNORE_PLAYER", 
 const SET_PLAYER_HEALTH_RECHARGE_MULTIPLIER: Native = native("SET_PLAYER_HEALTH_RECHARGE_MULTIPLIER", 0x0450_7FD0, 0x1430_8F21_7766_3DBB);
 /// (player's ped), each frame.
 const SET_ALL_RANDOM_PEDS_FLEE_THIS_FRAME: Native = native("SET_ALL_RANDOM_PEDS_FLEE_THIS_FRAME", 0x03E9_0040, 0xD0E2_14F5_2A3E_6759);
+/// (player's ped), each frame; GTA VI native data: https://gta6.gg/natives/0x8192C08DE98AD255
+const SET_ALL_NEUTRAL_RANDOM_PEDS_FLEE_THIS_FRAME: Native = native("SET_ALL_NEUTRAL_RANDOM_PEDS_FLEE_THIS_FRAME", 0x03E8_FE80, 0x8192_C08D_E98A_D255);
 /// (centre as a vector, radius).
 const STOP_FIRE_IN_RANGE: Native = native("STOP_FIRE_IN_RANGE", 0x03C1_74E0, 0x42BD_E8F7_24C7_0DB8);
 const CANCEL_ALL_POLICE_REPORTS: Native = native("CANCEL_ALL_POLICE_REPORTS", 0x04BF_26C0, 0x898F_4E90_4B06_F050);
@@ -169,7 +173,9 @@ const SET_PED_WETNESS_AMOUNT: Native = native("_SET_PED_WETNESS_AMOUNT", 0x04BD_
 /// (script name's joaat) -> whether the game has such a script.
 const DOES_SCRIPT_WITH_NAME_HASH_EXIST: Native = native("DOES_SCRIPT_WITH_NAME_HASH_EXIST", 0x0446_8C70, 0x609D_7D7B_5CB1_768B);
 const DENSITY: [Native; 5] = [AMBIENT_PED_DENSITY, SCENARIO_PED_DENSITY, VEHICLE_DENSITY, RANDOM_VEHICLE_DENSITY, PARKED_VEHICLE_DENSITY];
-const NATIVES: [Native; 51] = [
+const GET_ENTITY_SPEED: Native = native("GET_ENTITY_SPEED", 0x03C0_A900, 0x5ACC_207E_0494_5AEF);
+const NATIVES: [Native; 53] = [
+    GET_ENTITY_SPEED,
     SET_ENTITY_INVINCIBLE, SET_VEHICLE_CAN_BE_VISIBLY_DAMAGED, SET_VEHICLE_STRONG, SET_VEHICLE_WHEELS_CAN_BREAK, SET_VEHICLE_DIRT_LEVEL,
     SET_VEHICLE_MUD_LEVEL, SET_VEHICLE_IS_STOLEN, SET_VEHICLE_HAS_BEEN_OWNED_BY_PLAYER, SET_VEHICLE_INFLUENCES_WANTED_LEVEL, SET_VEHICLE_DOORS_LOCKED,
     SET_PED_DRUNKNESS, SET_PED_GRAVITY, SET_EVERYONE_IGNORE_PLAYER, SET_PLAYER_HEALTH_RECHARGE_MULTIPLIER, SET_ALL_RANDOM_PEDS_FLEE_THIS_FRAME,
@@ -179,7 +185,7 @@ const NATIVES: [Native; 51] = [
     SET_PED_CAN_RAGDOLL, SET_ENTITY_VISIBLE, SET_VEHICLE_TYRES_CAN_BURST, SET_VEHICLE_FIXED, ADD_EXPLOSION, EXPLODE_VEHICLE, EXPLODE_PED_HEAD,
     SET_PED_MAX_TIME_UNDERWATER, MODIFY_VEHICLE_TOP_SPEED, SET_PED_AS_GROUP_MEMBER, GET_PED_GROUP_INDEX, IS_PED_JUMPING, SET_ENTITY_VELOCITY,
     SET_PED_CAN_BE_KNOCKED_OFF_VEHICLE, SET_PED_CONFIG_FLAG, SET_ENTITY_ALPHA, RESET_ENTITY_ALPHA, SET_WIND_SPEED, TASK_HANDS_UP, TASK_COWER,
-    GET_GAMEPLAY_CAM_ROT,
+    GET_GAMEPLAY_CAM_ROT, SET_ALL_NEUTRAL_RANDOM_PEDS_FLEE_THIS_FRAME,
 ];
 /// The type constant `_GIVE_WEAPON_COLLECTION_TO_PED` takes last (the scripts' own form).
 const COLLECTION_TYPE: u64 = 0x0665_32DD;
@@ -350,9 +356,12 @@ const WEATHER_NAMES: [(u32, &str); 15] = [
     (0xC91A_3202, "HALLOWEEN"),
 ];
 
-/// Rounds a weapon given has, and how far noclip goes a second (walking, with Shift).
+/// Rounds a weapon given has, and noclip speed in metres per second (normal and with Shift).
 const AMMO: i32 = 9999;
-const NOCLIP_SPEED: [f32; 2] = [12.0, 60.0];
+const NOCLIP_SPEED: [f32; 2] = [8.0, 32.0];
+const NOCLIP_PRECISION_SPEED: f32 = 2.0;
+/// Toggles backed by natives whose effect expires at the end of the current frame.
+const FRAME_TOGGLES: [Toggle; 2] = [Toggle::PeopleFlee, Toggle::NeutralPedsFlee];
 pub const SLOW_SCALES: [f32; 4] = [1.0, 0.5, 0.3, 0.15];
 const CLEAR_RADIUS: f32 = 80.0;
 const BOOST_SPEED: f32 = 45.0;
@@ -376,6 +385,7 @@ pub enum Ask {
     GoPlace(usize),
     Flip,
     Boost,
+    Brake,
     /// The clock to this hour.
     Hour(u32),
     /// This weather, held (`None`: the weather changes by itself again).
@@ -445,7 +455,7 @@ impl Ask {
             Ask::ToWaypoint | Ask::GoTo(..) => &[WAYPOINT_MGR_READ, GROUND_Z, HEIGHTMAP_HEIGHT, SET_POSITION_SLOT, VEHICLE_FROM_ID, PED_COMPONENT_71, super::PED_COMPONENT_51, VEHICLE_PLACE_ON_GROUND],
             Ask::Ahead | Ask::GoPlace(_) | Ask::SavePlace => &[SET_POSITION_SLOT, VEHICLE_FROM_ID, PED_COMPONENT_71, super::PED_COMPONENT_51],
             Ask::Flip => &[CVEHICLE_SET_HEADING, VEHICLE_PLACE_ON_GROUND, VEHICLE_FROM_ID, PED_COMPONENT_71, super::PED_COMPONENT_51],
-            Ask::Boost => &[PHYSICS_COMPONENT, PHYSICS_SET_VELOCITY, VEHICLE_FROM_ID, PED_COMPONENT_71, super::PED_COMPONENT_51],
+            Ask::Boost | Ask::Brake => &[PHYSICS_COMPONENT, PHYSICS_SET_VELOCITY, VEHICLE_FROM_ID, PED_COMPONENT_71, super::PED_COMPONENT_51],
             Ask::Hour(_) => &[CLOCK_SET_TIME],
             Ask::Weather(_) => &[WEATHER_INDEX, WEATHER_TYPES_READ, WEATHER_RESET_FORCED, WEATHER_SET_NOW_PERSIST, WEATHER_CLEAR_PERSIST],
             Ask::ArmEveryone => &[GIVE_WEAPON_COLLECTION_TO_PED.site, super::ENTITY_TO_SCRIPT_HANDLE],
@@ -505,10 +515,12 @@ pub enum Toggle {
     Unflinching,
     NakedMe,
     NakedWorld,
+    NeutralPedsFlee,
+    FlyingCar,
 }
 
 impl Toggle {
-    pub const ALL: [Toggle; 22] = [
+    pub const ALL: [Toggle; 24] = [
         Toggle::Noclip,
         Toggle::FreezeClock,
         Toggle::CarNoDamage,
@@ -531,11 +543,13 @@ impl Toggle {
         Toggle::Unflinching,
         Toggle::NakedMe,
         Toggle::NakedWorld,
+        Toggle::NeutralPedsFlee,
+        Toggle::FlyingCar,
     ];
 
     pub fn label(self) -> &'static str {
         match self {
-            Toggle::Noclip => "NOCLIP (FLY: WASD SPACE CTRL)",
+            Toggle::Noclip => "NOCLIP (WASD, SPACE/CTRL, SHIFT/ALT)",
             Toggle::FreezeClock => "FREEZE TIME",
             Toggle::CarNoDamage => "VEHICLE TAKES NO DAMAGE",
             Toggle::NoRagdoll => "NEVER FALL OVER",
@@ -557,6 +571,8 @@ impl Toggle {
             Toggle::Unflinching => "SHRUG OFF HITS (NO FLINCHING)",
             Toggle::NakedMe => "18+ NAKED (ADULTS ONLY)",
             Toggle::NakedWorld => "18+ EVERYONE NAKED (ADULTS ONLY)",
+            Toggle::NeutralPedsFlee => "NEUTRAL PEDS FLEE",
+            Toggle::FlyingCar => "FLYING CARS (HOLD SPACE AT 58 KM/H)",
         }
     }
 
@@ -586,11 +602,13 @@ impl Toggle {
             Toggle::Ghost => &[SET_ENTITY_ALPHA.site, RESET_ENTITY_ALPHA.site, super::ENTITY_TO_SCRIPT_HANDLE],
             Toggle::Unflinching => &[SET_PED_CONFIG_FLAG.site, super::ENTITY_TO_SCRIPT_HANDLE],
             Toggle::NakedMe | Toggle::NakedWorld => naked::NEEDS,
+            Toggle::FlyingCar => &[super::ENTITY_TO_SCRIPT_HANDLE, GET_GAMEPLAY_CAM_ROT.site, GET_ENTITY_SPEED.site, SET_ENTITY_VELOCITY.site, VEHICLE_FROM_ID, PED_COMPONENT_71, super::PED_COMPONENT_51],
+            Toggle::NeutralPedsFlee => &[SET_ALL_NEUTRAL_RANDOM_PEDS_FLEE_THIS_FRAME.site, super::ENTITY_TO_SCRIPT_HANDLE],
         }
     }
 }
 
-static TOGGLES: [AtomicBool; 22] = [const { AtomicBool::new(false) }; 22];
+static TOGGLES: [AtomicBool; Toggle::ALL.len()] = [const { AtomicBool::new(false) }; Toggle::ALL.len()];
 /// The ped config flags Open Menyoo sets to keep the player on a bike or in a car through a crash, each with the
 /// value it takes when on (the opposite when off): 3, 90, 125, 1107 on; 21 and 37 off.
 const BIKE_GRIP_FLAGS: &[(u64, bool)] = &[(3, true), (21, false), (37, false), (90, true), (125, true), (1107, true)];
@@ -637,20 +655,46 @@ fn apply_wind(now: u64) {
     call(SET_WIND_SPEED, &mut [fcell(w)]);
 }
 
-/// The unit vector the camera looks along, from its rotation in degrees (pitch, roll, yaw).
+/// The camera's horizontal heading from its rotation in degrees (pitch, roll, yaw).
 fn cam_dir(rot: [f32; 3]) -> [f32; 3] {
-    let (p, y) = (rot[0].to_radians(), rot[2].to_radians());
-    [-y.sin() * p.cos(), y.cos() * p.cos(), p.sin()]
+    let y = rot[2].to_radians();
+    [-y.sin(), y.cos(), 0.0]
 }
 
-/// Noclip's direction for the keys held (W, A, S, D) with the camera looking along `dir`: W and S along the line
-/// of sight (up and down with it), A and D level to its sides. Not normalised when two are held.
+fn noclip_speed(shift: bool, precision: bool) -> f32 {
+    if precision { NOCLIP_PRECISION_SPEED } else { NOCLIP_SPEED[usize::from(shift)] }
+}
+
+/// Noclip's level direction for W, A, S and D from the camera heading. Vertical controls are independent.
+/// Diagonals keep the same speed as straight movement.
 fn fly_step(dir: [f32; 3], w: bool, a: bool, s: bool, d: bool) -> [f32; 3] {
     let along = f32::from(u8::from(w)) - f32::from(u8::from(s));
     let side = f32::from(u8::from(d)) - f32::from(u8::from(a));
     let len = (dir[0] * dir[0] + dir[1] * dir[1]).sqrt();
     let right = if len > 1e-4 { [dir[1] / len, -dir[0] / len] } else { [1.0, 0.0] };
-    [dir[0] * along + right[0] * side, dir[1] * along + right[1] * side, dir[2] * along]
+    unit_vector([dir[0] * along + right[0] * side, dir[1] * along + right[1] * side, dir[2] * along])
+}
+
+/// The player or vehicle's move direction, using the camera when it is available and the entity's facing otherwise.
+fn noclip_step(
+    camera: Option<[f32; 3]>,
+    facing: [f32; 3],
+    w: bool,
+    a: bool,
+    s: bool,
+    d: bool,
+    up: bool,
+    down: bool,
+) -> [f32; 3] {
+    let dir = camera.unwrap_or([facing[0], facing[1], 0.0]);
+    let mut step = fly_step(dir, w, a, s, d);
+    step[2] += f32::from(u8::from(up)) - f32::from(u8::from(down));
+    unit_vector(step)
+}
+
+fn unit_vector(v: [f32; 3]) -> [f32; 3] {
+    let len = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).sqrt();
+    if len > 1.0 { [v[0] / len, v[1] / len, v[2] / len] } else { v }
 }
 
 /// Where the gameplay camera looks, when the native matches this build.
@@ -935,11 +979,11 @@ fn position(ent: usize) -> Option<[f32; 3]> {
     let b = rd_bytes(ent + POSITION, 16)?;
     let f = |i: usize| f32::from_le_bytes([b[i], b[i + 1], b[i + 2], b[i + 3]]);
     let cell = |i: usize| f32::from(i16::from_le_bytes([b[i], b[i + 1]]));
-    Some([f(0) + 32.0 * cell(12), f(4) + 32.0 * cell(14), f(8)])
+    Some([f(0) + 32.0 * cell(12), f(4) + 32.0 * cell(14), f(8)]).filter(|v| v.iter().all(|x| x.is_finite()))
 }
 
 fn forward(ent: usize) -> Option<[f32; 3]> {
-    Some([rd_f32(ent + FORWARD)?, rd_f32(ent + FORWARD + 4)?, rd_f32(ent + FORWARD + 8)?])
+    Some([rd_f32(ent + FORWARD)?, rd_f32(ent + FORWARD + 4)?, rd_f32(ent + FORWARD + 8)?]).filter(|v| v.iter().all(|x| x.is_finite()))
 }
 
 fn heading(ent: usize) -> f32 {
@@ -1737,7 +1781,7 @@ fn our_window() -> bool {
 struct State {
     /// A teleport waiting for the ground: what moves (the player or the vehicle), whether a vehicle,
     /// where, the height it waits at, since when.
-    teleport: Option<(usize, bool, f32, f32, f32, u64)>,
+    teleport: Option<(usize, u32, bool, f32, f32, f32, u64)>,
     /// A vehicle asked of the game's cheat, to seat the player in: model, since when.
     seat: Option<(u64, u64)>,
     /// A vehicle model being streamed in before the cheat spawns it: model, its id, since when.
@@ -1747,8 +1791,9 @@ struct State {
     /// GIVE ALL WEAPONS: the weapons still to give, and (given, when the last was).
     giving: Vec<u32>,
     given: (usize, u64),
-    /// Noclip's position and its last step.
-    noclip: Option<([f32; 3], u64)>,
+    /// Only resume a flight for the very same entity and pool generation.
+    noclip: Option<Anchor>,
+    glide_tick: u64,
     weather: Option<u32>,
     clock_applied: bool,
     slow_applied: bool,
@@ -1769,6 +1814,7 @@ static STATE: Mutex<State> = Mutex::new(State {
     giving: Vec::new(),
     given: (0, 0),
     noclip: None,
+    glide_tick: 0,
     weather: None,
     clock_applied: false,
     slow_applied: false,
@@ -1871,7 +1917,7 @@ pub(super) fn run(a: Ask, ped: usize, now: u64) {
             let high = terrain_height(x, y).map_or(600.0, |h| h + 10.0);
             set_position(ent, [x, y, high]);
             s.noclip = None;
-            s.teleport = Some((ent, in_vehicle, x, y, high, now));
+            s.teleport = Some((ent, entity_id(ent), in_vehicle, x, y, high, now));
             note("to the waypoint: waiting for the ground to load".to_owned());
         }
         Ask::Ahead => {
@@ -1879,8 +1925,8 @@ pub(super) fn run(a: Ask, ped: usize, now: u64) {
             let (Some(p), Some(f)) = (position(ent), forward(ent)) else { return };
             let to = [p[0] + f[0] * 10.0, p[1] + f[1] * 10.0, p[2] + 0.5];
             set_position(ent, to);
-            if let Some((at, _)) = &mut s.noclip {
-                *at = to;
+            if let Some(anchor) = &mut s.noclip {
+                anchor.at = to;
             }
             note("10 m ahead".to_owned());
         }
@@ -1899,8 +1945,8 @@ pub(super) fn run(a: Ask, ped: usize, now: u64) {
             if in_vehicle {
                 game!(VEHICLE_PLACE_ON_GROUND, fn(usize))(ent);
             }
-            if let Some((at, _)) = &mut s.noclip {
-                *at = p;
+            if let Some(anchor) = &mut s.noclip {
+                anchor.at = p;
             }
             note(format!("at {name}"));
         }
@@ -1920,16 +1966,17 @@ pub(super) fn run(a: Ask, ped: usize, now: u64) {
             game!(VEHICLE_PLACE_ON_GROUND, fn(usize))(veh);
             note("back on its wheels".to_owned());
         }
-        Ask::Boost => {
+        Ask::Boost | Ask::Brake => {
             let Some(veh) = ped_vehicle(ped) else {
                 note("get in a vehicle first".to_owned());
                 return;
             };
             let phys = game!(PHYSICS_COMPONENT, fn(u32) -> usize)(entity_id(veh));
             let Some(f) = forward(veh).filter(|_| phys != 0) else { return };
-            let v = F4([f[0] * BOOST_SPEED, f[1] * BOOST_SPEED, f[2] * BOOST_SPEED, 0.0]);
+            let speed = if a == Ask::Brake { 0.0 } else { BOOST_SPEED };
+            let v = F4([f[0] * speed, f[1] * speed, f[2] * speed, 0.0]);
             game!(PHYSICS_SET_VELOCITY, fn(usize, *const F4))(phys, &v);
-            note(format!("boost: {:.0} km/h", BOOST_SPEED * 3.6));
+            note(format!("vehicle speed: {:.0} km/h", speed * 3.6));
         }
         Ask::Hour(h) => {
             game!(CLOCK_SET_TIME, fn(i32, i32, i32))((h % 24) as i32, 0, 0);
@@ -2168,8 +2215,11 @@ pub(super) fn service(ped: usize, now: u64) {
         HOUR.store(h, Ordering::Relaxed);
     }
     // A teleport: held up there until the ground has loaded, then put on it.
-    if let Some((ent, in_vehicle, x, y, high, since)) = s.teleport {
-        if let Some(z) = ground_z([x, y, high + 50.0]) {
+    if let Some((ent, id, in_vehicle, x, y, high, since)) = s.teleport {
+        if ped_vehicle(ped).unwrap_or(ped) != ent || entity_id(ent) != id {
+            s.teleport = None;
+            note("teleport stopped: vehicle or player changed".to_owned());
+        } else if let Some(z) = ground_z([x, y, high + 50.0]) {
             set_position(ent, [x, y, z + 1.0]);
             if in_vehicle {
                 game!(VEHICLE_PLACE_ON_GROUND, fn(usize))(ent);
@@ -2265,8 +2315,13 @@ pub(super) fn service(ped: usize, now: u64) {
             note(format!("cleared {} vehicles and {} people", s.cleared.0, s.cleared.1));
         }
     }
+    frame_switches(ped);
     noclip(&mut s, ped, now);
-    super_jump(ped);
+    if s.noclip.is_none() && s.teleport.is_none() {
+        glide(ped, now.saturating_sub(s.glide_tick));
+        super_jump(ped);
+    }
+    s.glide_tick = now;
     if now.saturating_sub(s.checked) < 500 {
         return;
     }
@@ -2348,7 +2403,7 @@ fn new_switches(ped: usize) {
     let car = ped_vehicle(ped).and_then(handle);
     for t in [
         Toggle::NoRagdoll, Toggle::Invisible, Toggle::InfiniteBreath, Toggle::TyresProof, Toggle::AutoRepair, Toggle::FastCar,
-        Toggle::StrongCar, Toggle::CleanCar, Toggle::Drunk, Toggle::NoGravity, Toggle::Ignored, Toggle::PeopleFlee, Toggle::FastHeal,
+        Toggle::StrongCar, Toggle::CleanCar, Toggle::Drunk, Toggle::NoGravity, Toggle::Ignored, Toggle::FastHeal,
         Toggle::BikeGrip, Toggle::Ghost, Toggle::Unflinching,
     ] {
         if !available(t) {
@@ -2383,7 +2438,6 @@ fn new_switches(ped: usize) {
             Toggle::Drunk => call(SET_PED_DRUNKNESS, &mut [h[0], h[1], u64::from(on), fcell(if on { 1.0 } else { 0.0 })]),
             Toggle::NoGravity => call(SET_PED_GRAVITY, &mut [h[0], h[1], u64::from(!on)]),
             Toggle::Ignored => call(SET_EVERYONE_IGNORE_PLAYER, &mut [h[0], h[1], u64::from(on)]),
-            Toggle::PeopleFlee if on => call(SET_ALL_RANDOM_PEDS_FLEE_THIS_FRAME, &mut [h[0], h[1]]),
             Toggle::FastHeal => call(SET_PLAYER_HEALTH_RECHARGE_MULTIPLIER, &mut [0, fcell(if on { 20.0 } else { 1.0 })]),
             Toggle::BikeGrip => {
                 call(SET_PED_CAN_BE_KNOCKED_OFF_VEHICLE, &mut [h[0], h[1], u64::from(on)]);
@@ -2407,12 +2461,75 @@ fn new_switches(ped: usize) {
     APPLIED.store(now_applied, Ordering::Relaxed);
 }
 
+/// Reapply every-frame toggles before the service's slower persistent-toggle pass.
+fn frame_switches(ped: usize) {
+    for t in FRAME_TOGGLES {
+        if !is_on(t) || !available(t) {
+            continue;
+        }
+        let native = match t {
+            Toggle::PeopleFlee => SET_ALL_RANDOM_PEDS_FLEE_THIS_FRAME,
+            Toggle::NeutralPedsFlee => SET_ALL_NEUTRAL_RANDOM_PEDS_FLEE_THIS_FRAME,
+            _ => continue,
+        };
+        if let Some(h) = handle(ped) {
+            call(native, &mut [h[0], h[1]]);
+        }
+    }
+}
+
+fn glide(ped: usize, elapsed: u64) {
+    use windows_sys::Win32::UI::Input::KeyboardAndMouse::VK_SPACE;
+    if !is_on(Toggle::FlyingCar) || !available(Toggle::FlyingCar)
+        || crate::cheats::CHEATS_OPEN.load(Ordering::Relaxed) || !our_window() || !key_down(i32::from(VK_SPACE)) {
+        return;
+    }
+    let Some(h) = ped_vehicle(ped).and_then(handle) else { return };
+    let Some(dir) = camera_dir() else { return };
+    let speed = f32::from_bits(call_ret(GET_ENTITY_SPEED, &mut [h[0], h[1]], 1)[0] as u32);
+    if let Some(v) = flight::glide(speed, dir, key_down(0x57), key_down(0x53), elapsed) {
+        let v = vcells(v);
+        call(SET_ENTITY_VELOCITY, &mut [h[0], h[1], v[0], v[1]]);
+    }
+}
+
+#[derive(Clone, Copy)]
+struct Anchor {
+    at: [f32; 3],
+    last: u64,
+    target: (usize, u32),
+}
+
+impl Anchor {
+    fn current(&self, target: (usize, u32), now: u64) -> bool {
+        self.target == target && now.saturating_sub(self.last) < 1000
+    }
+}
+
+#[test]
+fn noclip_never_carries_over_a_stale_position() {
+    let a = Anchor { at: [0.0; 3], last: 100, target: (1, 7) };
+    assert!(a.current((1, 7), 120));
+    assert!(!a.current((2, 7), 120));
+    assert!(!a.current((1, 8), 120));
+    assert!(!a.current((1, 7), 2100));
+}
+
 /// Noclip: the player (or the vehicle) held in the air and moved by the keys, through walls.
 fn noclip(s: &mut State, ped: usize, now: u64) {
-    let on = is_on(Toggle::Noclip) && available(Toggle::Noclip);
+    let on = is_on(Toggle::Noclip);
+    if !on && s.noclip.is_none() {
+        return;
+    }
+    if !available(Toggle::Noclip) {
+        s.noclip = None;
+        return;
+    }
     let ent = ped_vehicle(ped).unwrap_or(ped);
+    let target = (ent, entity_id(ent));
+    s.noclip = s.noclip.filter(|a| a.current(target, now));
     if !on {
-        if let Some((at, _)) = s.noclip.take() {
+        if let Some(Anchor { at, .. }) = s.noclip.take() {
             // Down onto the ground below, not a fall from the height it was flying at.
             if let Some(z) = ground_z([at[0], at[1], at[2] + 2.0]) {
                 set_position(ent, [at[0], at[1], z + 1.0]);
@@ -2424,44 +2541,24 @@ fn noclip(s: &mut State, ped: usize, now: u64) {
     if s.teleport.is_some() {
         return;
     }
-    let Some((mut at, last)) = s.noclip.or_else(|| position(ent).map(|p| (p, now))) else { return };
+    let Some(Anchor { mut at, last, .. }) = s.noclip.or_else(|| position(ent).map(|at| Anchor { at, last: now, target })) else { return };
     let dt = (now.saturating_sub(last).min(100) as f32) / 1000.0;
     let menu = crate::cheats::CHEATS_OPEN.load(Ordering::Relaxed);
     if !menu && our_window() {
-        use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_LCONTROL, VK_SHIFT, VK_SPACE};
-        let speed = NOCLIP_SPEED[usize::from(key_down(i32::from(VK_SHIFT)))] * dt;
-        let f = forward(ent).unwrap_or([0.0, 1.0, 0.0]);
-        let len = (f[0] * f[0] + f[1] * f[1]).sqrt().max(1e-3);
-        let (fx, fy) = (f[0] / len, f[1] / len);
+        use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_CONTROL, VK_MENU, VK_SHIFT, VK_SPACE};
+        let speed = noclip_speed(key_down(i32::from(VK_SHIFT)), key_down(i32::from(VK_MENU))) * dt;
+        let facing = forward(ent).unwrap_or([0.0, 1.0, 0.0]);
         let (w, a, sd, d) = (key_down(0x57), key_down(0x41), key_down(0x53), key_down(0x44));
-        let in_vehicle = ent != ped;
-        let (mut dx, mut dy) = (0.0, 0.0);
-        let dz = f32::from(u8::from(key_down(i32::from(VK_SPACE)))) - f32::from(u8::from(key_down(i32::from(VK_LCONTROL))));
-        // Where the camera looks (Open Menyoo's camera-locked flight): W climbs or dives with it.
-        let cam = camera_dir();
-        if let Some(dir) = cam {
-            let v = fly_step(dir, w, a, sd, d);
-            at = [at[0] + v[0] * speed, at[1] + v[1] * speed, at[2] + (v[2] + dz) * speed];
-        } else if in_vehicle {
-            // The vehicle does not turn by itself: W/S along it, A/D to its sides.
-            let along = f32::from(u8::from(w)) - f32::from(u8::from(sd));
-            let side = f32::from(u8::from(d)) - f32::from(u8::from(a));
-            dx = fx * along + fy * side;
-            dy = fy * along - fx * side;
-        } else if w || a || sd || d {
-            // On foot the game turns the player to the keys (by the camera): along where the player faces.
-            dx = fx;
-            dy = fy;
-        }
-        if cam.is_none() {
-            at = [at[0] + dx * speed, at[1] + dy * speed, at[2] + dz * speed];
-        }
+        let dz = f32::from(u8::from(key_down(i32::from(VK_SPACE)))) - f32::from(u8::from(key_down(i32::from(VK_CONTROL))));
+        // Where the camera looks when available. The same key mapping applies in the facing-direction fallback.
+        let v = noclip_step(camera_dir(), facing, w, a, sd, d, dz > 0.0, dz < 0.0);
+        at = [at[0] + v[0] * speed, at[1] + v[1] * speed, at[2] + v[2] * speed];
     }
     if s.noclip.is_none() {
-        note("noclip on: WASD moves, SPACE up, CTRL down, SHIFT faster".to_owned());
+        note("noclip on: WASD level, SPACE/CTRL vertical; SHIFT fast, ALT precision".to_owned());
     }
     set_position(ent, at);
-    s.noclip = Some((at, now));
+    s.noclip = Some(Anchor { at, last: now, target });
 }
 
 #[cfg(test)]
@@ -2474,13 +2571,61 @@ mod tests {
 
     #[test]
     fn noclip_flies_where_the_camera_looks() {
-        // Looking north and 90 degrees up: W goes straight up, S straight down.
+        // Pitch does not tilt WASD. Space and Ctrl handle vertical flight separately.
         assert!(close(fly_step(cam_dir([0.0, 0.0, 0.0]), true, false, false, false), [0.0, 1.0, 0.0]));
-        assert!(close(fly_step(cam_dir([90.0, 0.0, 0.0]), true, false, false, false), [0.0, 0.0, 1.0]));
-        assert!(close(fly_step(cam_dir([90.0, 0.0, 0.0]), false, false, true, false), [0.0, 0.0, -1.0]));
+        assert!(close(fly_step(cam_dir([90.0, 0.0, 0.0]), true, false, false, false), [0.0, 1.0, 0.0]));
+        assert!(close(fly_step(cam_dir([-90.0, 0.0, 0.0]), false, false, true, false), [0.0, -1.0, 0.0]));
         // D goes to the camera's right, level, whatever the pitch; nothing held, nothing moves.
         assert!(close(fly_step(cam_dir([45.0, 0.0, 0.0]), false, false, false, true), [1.0, 0.0, 0.0]));
         assert!(close(fly_step(cam_dir([0.0, 0.0, 0.0]), false, false, false, false), [0.0, 0.0, 0.0]));
+    }
+
+    #[test]
+    fn noclip_speed_has_sprint_and_precision_modes() {
+        assert_eq!(noclip_speed(false, false), 8.0);
+        assert_eq!(noclip_speed(true, false), 32.0);
+        assert_eq!(noclip_speed(false, true), 2.0);
+        assert_eq!(noclip_speed(true, true), 2.0, "precision mode wins when both modifiers are held");
+    }
+
+    #[test]
+    fn frame_toggles_include_the_per_frame_people_flee_cheat() {
+        assert!(FRAME_TOGGLES.contains(&Toggle::PeopleFlee));
+        assert!(FRAME_TOGGLES.contains(&Toggle::NeutralPedsFlee));
+        assert!(!FRAME_TOGGLES.contains(&Toggle::NoRagdoll));
+    }
+
+    #[test]
+    fn native_handlers_are_unique_and_the_neutral_flee_native_is_checked() {
+        let names: std::collections::HashSet<_> = NATIVES.iter().map(|n| n.site.name).collect();
+        let rvas: std::collections::HashSet<_> = NATIVES.iter().map(|n| n.site.rva).collect();
+        let hashes: std::collections::HashSet<_> = NATIVES.iter().map(|n| n.hash).collect();
+        assert_eq!(names.len(), NATIVES.len());
+        assert_eq!(rvas.len(), NATIVES.len());
+        assert_eq!(hashes.len(), NATIVES.len());
+        assert!(NATIVES.iter().all(|n| n.site.rva > 0x0100_0000 && n.hash != 0));
+        assert!(Toggle::NeutralPedsFlee
+            .needs()
+            .iter()
+            .any(|site| site.name == SET_ALL_NEUTRAL_RANDOM_PEDS_FLEE_THIS_FRAME.site.name));
+    }
+
+    #[test]
+    fn noclip_fallback_uses_each_direction_and_keeps_diagonal_speed_steady() {
+        let facing_north = [0.0, 1.0, 0.0];
+        assert!(close(noclip_step(None, facing_north, true, false, false, false, false, false), [0.0, 1.0, 0.0]));
+        assert!(close(noclip_step(None, facing_north, false, true, false, false, false, false), [-1.0, 0.0, 0.0]));
+        assert!(close(noclip_step(None, facing_north, false, false, true, false, false, false), [0.0, -1.0, 0.0]));
+        assert!(close(noclip_step(None, facing_north, false, false, false, true, false, false), [1.0, 0.0, 0.0]));
+        let diagonal = std::f32::consts::FRAC_1_SQRT_2;
+        assert!(close(noclip_step(None, facing_north, true, false, false, true, false, false), [diagonal, diagonal, 0.0]));
+    }
+
+    #[test]
+    fn noclip_vertical_controls_combine_with_camera_movement_at_the_same_speed() {
+        let diagonal = std::f32::consts::FRAC_1_SQRT_2;
+        assert!(close(noclip_step(Some(cam_dir([0.0, 0.0, 0.0])), [1.0, 0.0, 0.0], false, false, false, false, true, false), [0.0, 0.0, 1.0]));
+        assert!(close(noclip_step(Some(cam_dir([0.0, 0.0, 0.0])), [1.0, 0.0, 0.0], true, false, false, false, true, false), [0.0, diagonal, diagonal]));
     }
 
     #[test]

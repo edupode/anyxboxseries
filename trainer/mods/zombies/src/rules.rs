@@ -3,6 +3,10 @@
 
 use vi_mod_kit::Ini;
 
+/// GTA VI 1.0.2.1 combat-behaviour flags. GTA V's numeric ids do not carry over.
+pub const ALWAYS_FIGHT: u64 = 7;
+pub const FIGHT_ARMED_WHEN_UNARMED: u64 = 23;
+
 #[derive(Clone, Debug)]
 pub struct Config {
     /// The weather held (None: left alone).
@@ -34,14 +38,14 @@ impl Config {
             (!v.is_empty() && !v.eq_ignore_ascii_case("none")).then_some(v)
         };
         Config {
-            weather: opt("weather", "FOGGY"),
+            weather: opt("weather", "none"),
             blackout: ini.get_bool("blackout", true),
             timecycle: opt("timecycle", ""),
             timecycle_strength: ini.get_f32("timecycle_strength", 0.8).clamp(0.0, 1.0),
             shamble: ini.get_f32("shamble", 0.7).clamp(0.3, 1.0),
             hearing: ini.get_f32("hearing", 1.0).clamp(0.1, 5.0),
             sight: ini.get_f32("sight", 6.0).clamp(0.0, 50.0),
-            broken_cars: ini.get_bool("broken_cars", true),
+            broken_cars: ini.get_bool("broken_cars", false),
             broken_share: ini.get_f32("broken_share", 0.8).clamp(0.0, 1.0),
             traffic: ini.get_f32("traffic", 0.25).clamp(0.0, 1.0),
             blood: ini

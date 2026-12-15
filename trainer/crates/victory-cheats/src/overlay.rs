@@ -68,18 +68,18 @@ pub fn show(lines: &[Line]) {
 
 fn rgb(t: Tone) -> COLORREF {
     let [r, g, b]: [u32; 3] = match t {
-        Tone::Back => [16, 17, 26],
+        Tone::Back => [11, 16, 29],
         Tone::Black => [0, 0, 0],
         Tone::White | Tone::Title | Tone::Picked => [255, 255, 255],
-        Tone::Border => [150, 80, 190],
-        Tone::TitleBar => [60, 30, 78],
-        Tone::Muted => [138, 142, 164],
+        Tone::Border => [91, 87, 148],
+        Tone::TitleBar => [54, 35, 101],
+        Tone::Muted => [159, 173, 198],
         Tone::Section | Tone::Cursor => [214, 150, 240],
-        Tone::Rule => [58, 60, 82],
+        Tone::Rule => [29, 37, 61],
         Tone::Label => [226, 229, 240],
         Tone::Value => [125, 205, 255],
-        Tone::Bar => [44, 48, 72],
-        Tone::Live => [110, 220, 150],
+        Tone::Bar => [52, 65, 110],
+        Tone::Live => [92, 238, 191],
         Tone::Changed => [255, 196, 90],
         Tone::Locked => [112, 116, 138],
         Tone::Note => [255, 214, 120],
@@ -196,10 +196,13 @@ fn paint(w: HWND) {
         fill(RECT { left: 0, top: 0, right: bw, bottom: bh }, Tone::Border);
         fill(RECT { left: 2, top: 2, right: bw - 2, bottom: bh - 2 }, Tone::Back);
         SetBkMode(mem, TRANSPARENT as i32);
-        let x0 = 2 + cw;
+        let x0 = ((bw - cw * crate::ui::COLUMNS as i32) / 2).max(4);
         let mut y = 2;
         let draw = |line: &Line, y: i32| {
             fill(RECT { left: 2, top: y, right: bw - 2, bottom: y + ch }, line.bg);
+            if line.bg == Tone::Bar {
+                fill(RECT { left: 2, top: y, right: 2 + (cw / 3).max(2), bottom: y + ch }, Tone::Live);
+            }
             let text: Vec<u16> = line.text.encode_utf16().collect();
             let mut i = 0;
             while i < text.len() {
@@ -208,7 +211,7 @@ fn paint(w: HWND) {
                 while j < text.len() && line.fg.get(j).copied().unwrap_or(Tone::Label) == tone {
                     j += 1;
                 }
-                SelectObject(mem, if matches!(tone, Tone::Title | Tone::Picked) { bold } else { font });
+                SelectObject(mem, if matches!(tone, Tone::Title | Tone::Picked | Tone::Section) { bold } else { font });
                 SetTextColor(mem, rgb(tone));
                 TextOutW(mem, x0 + i as i32 * cw, y, text[i..].as_ptr(), (j - i) as i32);
                 i = j;

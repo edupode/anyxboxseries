@@ -16,6 +16,7 @@ fn a_position_adds_its_32_metre_cells() {
 #[test]
 fn live_slots_are_those_with_every_bit_of_the_mask() {
     let flags = [0b111, 0b001, 0, 0b110, 0b111];
+    assert!(world::live_slots(&flags, 0).is_empty());
     assert_eq!(world::live_slots(&flags, 0b110), vec![0, 3, 4]);
 }
 

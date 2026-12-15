@@ -2,8 +2,8 @@
   "id": "zombies",
   "name": { "en": "Zombies", "pt": "Zumbis", "fr": "Zombies", "es": "Zombis", "de": "Zombies", "it": "Zombi" },
   "description": {
-    "en": "Survive: the city's people are zombies that hear you sprint, shoot or drive. Broken cars stand on the roads and the sky stays dark.",
-    "pt": "Sobrevive: as pessoas da cidade são zumbis que te ouvem correr, disparar ou conduzir. Carros partidos ficam parados nas estradas e o céu fica escuro."
+    "en": "Survive: the city's people are zombies that hear you sprint, shoot or drive. Traffic thins out. Wrecks are optional.",
+    "pt": "Sobrevive: as pessoas da cidade são zumbis que te ouvem correr, disparar ou conduzir. Há menos trânsito. Os carros avariados são opcionais."
   },
   "author": "edupode",
   "license": "GPL-3.0-or-later",

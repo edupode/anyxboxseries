@@ -18,6 +18,10 @@
 
 ---
 
+## [1.11.0 preview and controls](docs/preview-1.11.0.md)
+
+Story mode only. The new mods and crash mitigations are awaiting in-game verification.
+
 ## Install in one click
 
 1. Download **`XboxGameTrainer.exe`** from the [releases](https://github.com/edupode/Xbox-game-trainer/releases) and run it.
@@ -42,12 +46,12 @@ It works with every VIctory build, without changing any of the build's files:
 | Section | Cheats |
 |---|---|
 | **Money** | **Up to $50,000,000 in your pocket** (type it, or +$1,000,000), kept in your saves · a minus takes money away |
-| **Player** | Invincible · infinite ammo · infinite stamina · never wanted · run speed up to 2x · heal now · wanted level 0-6 · noclip (fly through walls, where the camera looks) · never fall over · **never fall off bikes** · **shrug off hits** · **ghost** · invisible · breathe under water · super jump · heal fast · drunk · no gravity · everyone ignores you · dry off · call off the police reports |
+| **Player** | Invincible · infinite ammo · infinite stamina · never wanted · run speed up to 2x · heal now · wanted level 0-6 · noclip (WASD level, Space/Ctrl vertical, Shift fast, Alt precise) · never fall over · **never fall off bikes** · **shrug off hits** · **ghost** · invisible · breathe under water · super jump · heal fast · drunk · no gravity · everyone ignores you · dry off · call off the police reports |
 | **Weapons** | Give all weapons · any weapon by name (93) |
 | **Vehicles** | Spawn any vehicle by name (327) · the game's 8 cheat cars · repair · flip upright · boost · no damage · bulletproof tyres · car repairs itself · faster car · unbreakable car (no dents) · car always clean · make this car yours · unlock the cars around |
 | **Teleport** | To the map waypoint · 10 m ahead · save places and go back to them · home mailbox, home safe and a product stash for every player |
 | **World** | Time of day · freeze time · any weather · **wind 0-40 m/s** · slow motion · **people and traffic density** (fewer = more FPS) · put out the fires around |
-| **Chaos** | Arm everyone · riot · everyone attacks you · throw the cars or the people up · clear the area · bodyguards · blow up the cars around · explosion ahead · pop the heads around · **hands up, everyone** · **everyone cowers** · people run from you |
+| **Chaos** | Arm everyone · riot · everyone attacks you · throw the cars or the people up · clear the area · bodyguards · blow up the cars around · explosion ahead · pop the heads around · **hands up, everyone** · **everyone cowers** · people run from you · neutral pedestrians flee |
 | **18+ (adults only)** | ⚠️ **Nudity. For adult players only (18+).** Take your clothes off · everyone around naked. Only characters the game names as adults are ever undressed, never children; anyone else stays dressed |
 | **Memory** | Search the game's memory for a value, keep it, set it, freeze it · named values from `cheats.txt` |
 
@@ -67,7 +71,7 @@ the same hook. Each mod shows how to use it (its keys) in the Mods window.
 
 | Mod | What it does |
 |---|---|
-| **Zombies** | The people shamble, bloodied, and come for you when they hear you: walking is quiet, running and shooting are not. Broken cars stand on the roads, the fog stays, the far lights go out. |
+| **Zombies** | People shamble and come for you when they hear you: walking is quiet, running and shooting are not. Traffic is thinned and distant lights go dark. Weather can be configured when the build supports it. |
 | **Every door opens** | Locked doors open. `force = on` also opens the ones a mission keeps shut. |
 | **Quick shower** | Showers take a fraction of the time. |
 | **Superpowers** | **G** fly, **X** (held) eye laser, **Z** shockwave that throws people and cars; invincible. |
@@ -75,6 +79,19 @@ the same hook. Each mod shows how to use it (its keys) in the Mods window.
 | **Low gravity** | **L**: the whole world falls slowly, like on the Moon. |
 | **Shatter car glass** | **B** breaks every window of every car within 25 m. |
 | **Body swap** | **F6** turns you into the person nearest to you, **F7** back to your character. |
+
+### External projects
+
+Other public story-mode projects have their own loaders and menus. Check each project's documentation and license. These cannot be installed through this trainer's **Mods** button.
+
+- [Kerosene](https://github.com/ACDevkit/Kerosene), a separate menu with mods for compatible builds.
+- [VIper](https://github.com/viper-community/viper), with its own loader and catalog.
+- [ScriptHook VI](https://github.com/modpapi/scripthook-vi), an offline story-mode trainer with a separate API.
+- [Persistent Bodyguard](https://github.com/affifuddin-hazam/persistent-bodyguard), persistent bodyguards for ViceHook. It needs that loader and game build 1.0.2.1. The author reports one crash while loading a save from the pause menu.
+- [Flying Cars](https://github.com/iMex6K/FlyingCarsGTAVI), flying cars for VISE, with its own installation.
+- [QuicksilverVI](https://github.com/ApolloVulpez/QuicksilverVI), super-speed powers for VISE. It is closed source and licensed for personal use.
+
+Versions and compatibility can change. Check each repository's requirements before installing.
 
 > 🧪 **Being tested.** The mods were built and checked against the game's code, not yet played. Tell us on
 > [Discord](https://discord.gg/gtaport) what works.

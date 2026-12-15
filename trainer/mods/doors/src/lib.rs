@@ -11,6 +11,7 @@ use rules::{Config, is_door_record, unlock_in_place};
 use vi_mod_kit::vi_game::mem::{rd_bytes, rd_u32};
 use vi_mod_kit::vi_game::site::{self, Site};
 use vi_mod_kit::vi_game::world;
+use vi_mod_kit::keys::held;
 use vi_mod_kit::{Ctx, ModInfo, declare_mod};
 
 declare_mod!(ModInfo { id: "doors", version: env!("CARGO_PKG_VERSION"), start, tick });
@@ -73,7 +74,9 @@ fn start(ctx: &Ctx) {
 fn tick(ctx: &Ctx, now: u64) {
     let mut guard = STATE.lock().unwrap_or_else(|e| e.into_inner());
     let Some(s) = guard.as_mut() else { return };
-    if now < s.next {
+    // A held retry also catches a lock reapplied between normal scans. Never persist this override.
+    let retry = held(0x12) && held(0x4F); // Alt + O
+    if !retry && now < s.next {
         return;
     }
     s.next = now + s.cfg.every_ms;
@@ -102,7 +105,7 @@ fn tick(ctx: &Ctx, now: u64) {
         // SAFETY: the page was just read; the pool's storage stays put while the game runs (the pool is the door
         // pool: its only users in the exe are the door handle lookup, record free and the door system).
         let cell = unsafe { &*(at as *const AtomicU32) };
-        if unlock_in_place(cell, s.cfg.force) {
+        if unlock_in_place(cell, s.cfg.force || retry) {
             s.unlocked += 1;
         }
     }

@@ -54,3 +54,11 @@ fn the_engine_entry_says_no_to_a_missing_table() {
     // SAFETY: null is allowed; it is answered with 1.
     assert_eq!(unsafe { victory_mod_init(std::ptr::null()) }, 1);
 }
+
+#[test]
+fn settings_accept_the_inline_comments_in_the_mod_guides() {
+    let ini = Ini::parse("force = on  ; optional\nevery_ms = 80 ; delay\nweather = none ; keep");
+    assert!(ini.get_bool("force", false));
+    assert_eq!(ini.get_f32("every_ms", 250.0), 80.0);
+    assert_eq!(ini.get_str("weather", ""), "none");
+}

@@ -9,6 +9,7 @@ It is built on:
 
 | Whose | What | License |
 |---|---|---|
+| [FlyingCarsGTAVI by iMex6K](https://github.com/iMex6K/FlyingCarsGTAVI/tree/186f23daf58a8f0009e0a97c7cb3a37bd083bab3) | Speed-dependent lift and throttle reference for the F8 glider. The Rust controls and physics integration are original to this project. | [MIT](FlyingCars-LICENSE.txt) |
 | VIper, of the Whiplash contribution (github.com/Ancient-Souzou/Whiplash-Contribution) | The map of the game's functions the trainer calls (addresses only; each one is checked against its expected bytes before it is ever called) | LGPL |
 | rage.tools (github.com/ragetools/rage.tools) | The table of script native handlers for this build (addresses and hashes: facts needed for interoperability) | see their repository |
 | ScriptHook VI's NativeDB (github.com/adraenor/scripthook-vi) | Native names and parameter types | CC BY 4.0 |

@@ -5,6 +5,10 @@
     "en": "Doors the game keeps locked open when you push them: shops, back rooms, gates.",
     "pt": "As portas que o jogo mantém trancadas abrem quando as empurras: lojas, salas dos fundos, portões."
   },
+  "keys": {
+    "en": "Alt + O held retries all loaded door locks and blocks every frame. Avoid during missions.",
+    "pt": "Mantém Alt + O para libertar as portas carregadas a cada frame. Evita usar em missões."
+  },
   "author": "edupode",
   "license": "GPL-3.0-or-later",
   "source": "https://github.com/edupode/Xbox-game-trainer/tree/main/mods/doors",
