@@ -2,7 +2,7 @@
 
 The hardware of the PCs whose players turned **Hardware sharing** on in Julia's Launcher: averages only
 (groups of fewer than 3 PCs are folded into "other"). Updated every 6 hours by
-[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2026-12-15T10:01:56.069Z.
+[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2026-12-16T05:54:38.232Z.
 
 **839 PCs** (839 seen in the last 30 days).
 
@@ -44,7 +44,7 @@ FPS medians with and without Resizable BAR for the game apart: the PCs without i
 | RTX 5070 | 31 | 12 | 13.7 | 17 | 13.2 | 3 | 13.2 | 5.7 | 74 |
 | AMD Radeon RX 9070 XT | 29 | 16 | 16.8 | 12 |  |  | 15.7 | 9 | 83 |
 | RTX 5060 Ti | 28 | 13 | 12.1 | 12 | 8.6 | 3 | 10.6 | 3.6 | 61 |
-| RTX 3070 | 26 | 8 | 11.5 | 11 | 13.7 | 5 | 11.7 | 3.2 | 50 |
+| RTX 3070 | 26 | 8 | 11.5 | 11 | 13.7 | 5 | 11.7 | 3.7 | 50 |
 | RTX 3060 Ti | 23 | 8 | 11.8 | 9 | 8.1 | 3 | 11.8 | 5.8 | 61 |
 | RTX 3080 | 23 | 10 | 10 | 10 | 13.7 | 6 | 11.4 | 5.8 | 52 |
 | AMD Radeon RX 6600 | 23 | 8 | 22.7 | 6 | 10.6 | 4 | 13.2 | 3.7 | 43 |
@@ -118,13 +118,13 @@ the first 90 seconds left out; a median of the PCs' medians, for groups of 3 PCs
 | | FPS |
 |---|---|
 | **Base** (the game's own frames), median | **11.9** |
-| Base, the fastest quarter | 15.1 |
+| Base, the fastest quarter | 15.3 |
 | Base, the slowest 5 % of each game | 5.4 |
 | **With frame generation**, median | **23 FPS on the screen (11.5 FPS base, 128 PCs that played with it)** |
 
 | Base FPS | 10 or more | 15 or more | 20 or more | 30 or more |
 |---|---|---|---|---|
-| Share of these PCs | 64% | 25% | 10% | 5% |
+| Share of these PCs | 64% | 26% | 10% | 5% |
 
 The figures below count every PC, with Resizable BAR or without.
 
@@ -132,7 +132,7 @@ The figures below count every PC, with Resizable BAR or without.
 
 | The game's own FPS | 10 or more | 15 or more | 20 or more | 30 or more |
 |---|---|---|---|---|
-| Share of these PCs | 59% | 23% | 10% | 6% |
+| Share of these PCs | 59% | 24% | 10% | 6% |
 
 **457 PCs measured since 0.3.21 (older, slower engines included)**: 11.7 FPS median, 16.1 for the fastest quarter, 4.6 in the slowest 5 %; about **15.7 FPS on the screen** with the frame generation each PC played with.
 
@@ -144,10 +144,10 @@ The figures below count every PC, with Resizable BAR or without.
 
 | Preset | PCs measured | FPS median | FPS slowest 5 % |
 |---|---|---|---|
-| Recommended | 127 | 13 | 5.7 |
+| Recommended | 128 | 13.1 | 5.8 |
 | Ultra Low | 111 | 10.5 | 3.4 |
 | Fastest | 66 | 11.6 | 6.1 |
-| Modest PC | 53 | 11.2 | 3.6 |
+| Modest PC | 52 | 11.1 | 3.6 |
 | Custom | 51 | 11.9 | 4.6 |
 | Sharp | 20 | 15.5 | 7.5 |
 | Classic cgbj | 12 | 9.8 | 6.4 |
@@ -177,7 +177,7 @@ game's FPS times the multiplier (the last column). Generated frames look smoothe
 
 | Frame generation | PCs measured | Game's FPS median | FPS slowest 5 % | On the screen (about) |
 |---|---|---|---|---|
-| DLSS FG | 82 | 10 | 5.5 | 10 |
+| DLSS FG | 82 | 10 | 5.6 | 10 |
 | SMOOTH MOTION | 54 | 13.1 | 5.8 | 13.1 |
 | OFF | 51 | 10.7 | 4.9 | 10.7 |
 | VI 4X | 13 | 12.7 | 7 | 50.8 |
