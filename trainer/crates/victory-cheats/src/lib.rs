@@ -25,6 +25,7 @@ pub mod cheatwatch;
 pub mod overlay;
 pub mod page;
 pub mod standalone;
+mod story_npc;
 pub mod trainer;
 pub mod ui;
 

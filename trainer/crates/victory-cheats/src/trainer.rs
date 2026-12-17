@@ -368,6 +368,11 @@ pub fn command(words: &[&str]) -> String {
         ["gameheal"] => act(Action::GameHealth),
         ["weather"] => act(Action::NextWeather),
         ["repair"] => act(Action::RepairCar),
+        ["npc", "nearby"] => act(Action::More(more::Ask::SpawnNpc(0))),
+        ["npc", "mandy"] => act(Action::More(more::Ask::SpawnNpc(1))),
+        ["npc", "lucia"] => act(Action::More(more::Ask::SpawnNpc(2))),
+        ["npc", "clear"] => return crate::story_npc::status(2).to_owned(),
+        ["npc", "status"] => return crate::story_npc::status(0).to_owned(),
         ["star", "up"] => act(Action::WantedStep(true)),
         ["star", "down"] => act(Action::WantedStep(false)),
         ["car", n] => match n.parse::<u8>() {

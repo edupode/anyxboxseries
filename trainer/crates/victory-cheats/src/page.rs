@@ -132,6 +132,8 @@ enum T {
     AttackMe,
     LaunchCars,
     LaunchPeople,
+    SpawnNpc,
+    ClearSpawnedNpcs,
     Clear,
     Bodyguards,
     ExplodeCars,
@@ -249,12 +251,13 @@ fn named<H: Copy>(list: &[(H, String)], word: &str) -> Option<H> {
 }
 
 /// The trainer's sections, in the menu's order.
-const SECTIONS: [(&str, &[T]); 8] = [
+const SECTIONS: [(&str, &[T]); 9] = [
     ("PLAYER", &[T::Switch(0), T::Switch(1), T::Switch(2), T::Switch(3), T::Toggle(0), T::Toggle(3), T::Toggle(4), T::Toggle(5), T::Toggle(8), T::Toggle(16), T::Toggle(19), T::Toggle(17), T::Toggle(18), T::Toggle(12), T::Toggle(13), T::Toggle(14), T::Money(false), T::Money(true), T::Run, T::Heal, T::DryOff, T::Wanted, T::CallOffPolice, T::AllowWeapons, T::GameHealth]),
     ("WEAPONS", &[T::GiveAll, T::Weapon]),
     ("VEHICLES", &[T::Vehicle, T::Car, T::Repair, T::Flip, T::Boost, T::Brake, T::Toggle(23), T::Toggle(2), T::Toggle(10), T::Toggle(6), T::Toggle(7), T::Toggle(9), T::Toggle(11), T::CarMine, T::UnlockCars]),
     ("TELEPORT", &[T::Waypoint, T::Ahead, T::SavePlace, T::Place]),
     ("WORLD", &[T::Density, T::Hour, T::Sunrise, T::Midnight, T::Toggle(1), T::Weather, T::NextWeather, T::Wind, T::Slow, T::PutOutFires]),
+    ("NPCS", &[T::SpawnNpc, T::ClearSpawnedNpcs]),
     ("CHAOS", &[T::ArmAll, T::Riot, T::AttackMe, T::Toggle(15), T::Toggle(22), T::Bodyguards, T::LaunchCars, T::LaunchPeople, T::ExplodeCars, T::Explosion, T::PopHeads, T::HandsUp, T::Cower, T::Clear]),
     ("18+ ADULTS ONLY: NUDITY", &[T::Toggle(20), T::Toggle(21), T::StopAdult]),
     ("GAME CHEATS (THE FINAL GAME'S 62)", &[T::GameCheat]),
@@ -329,6 +332,7 @@ pub(super) struct Page {
     weapon: usize,
     place: usize,
     weather: usize,
+    npc: usize,
     /// The game cheat picked ([`GAME_CHEATS`]).
     game: usize,
 }
@@ -337,7 +341,7 @@ impl Page {
     pub(super) fn new() -> Page {
         let _ = keys();
         let at = Row::Trainer(T::Switch(0));
-        Page { at, typed: String::new(), kind: Kind::Whole, note: String::new(), seen: (false, 0, 0), car: 0, vehicle: 0, weapon: 0, place: 0, weather: 0, game: 0 }
+        Page { at, typed: String::new(), kind: Kind::Whole, note: String::new(), seen: (false, 0, 0), car: 0, vehicle: 0, weapon: 0, place: 0, weather: 0, npc: 0, game: 0 }
     }
 
     pub(super) fn open() -> bool {
@@ -616,6 +620,8 @@ impl Page {
             Row::Trainer(T::AttackMe) => self.ask(Ask::EveryoneAttacksYou),
             Row::Trainer(T::LaunchCars) => self.ask(Ask::LaunchCars),
             Row::Trainer(T::LaunchPeople) => self.ask(Ask::LaunchPeople),
+            Row::Trainer(T::SpawnNpc) => self.ask(Ask::SpawnNpc(self.npc as u8)),
+            Row::Trainer(T::ClearSpawnedNpcs) => self.note = crate::story_npc::status(2).to_owned(),
             Row::Trainer(T::Clear) => self.ask(Ask::ClearArea),
             Row::Trainer(T::Bodyguards) => self.ask(Ask::Bodyguards),
             Row::Trainer(T::ExplodeCars) => self.ask(Ask::ExplodeCars),
@@ -788,6 +794,7 @@ impl Page {
         match self.at {
             Row::Trainer(T::Vehicle) => self.vehicle = round(self.vehicle, by, more::vehicles().len()),
             Row::Trainer(T::Weapon) => self.weapon = round(self.weapon, by, more::weapons().len()),
+            Row::Trainer(T::SpawnNpc) => self.npc = round(self.npc, by, crate::story_npc::MODELS.len()),
             Row::Trainer(T::Place) => self.place = round(self.place, by, more::places().len()),
             Row::Trainer(T::Weather) => self.weather = round(self.weather, by, more::weathers().len() + 1),
             Row::Trainer(T::GameCheat) => self.game = round(self.game, by, GAME_CHEATS.len()),
@@ -886,6 +893,8 @@ impl Page {
             T::AttackMe => ("EVERYONE ATTACKS YOU", enter(Ask::EveryoneAttacksYou)),
             T::LaunchCars => ("THROW THE CARS AROUND UP", enter(Ask::LaunchCars)),
             T::LaunchPeople => ("THROW THE PEOPLE AROUND UP", enter(Ask::LaunchPeople)),
+            T::SpawnNpc => ("SPAWN NPC NEARBY", format!("< {} >  {}", crate::story_npc::MODELS[self.npc], crate::story_npc::status(0))),
+            T::ClearSpawnedNpcs => ("REMOVE SPAWNED NPCS", "ENTER".to_owned()),
             T::Clear => ("CLEAR THE AREA", enter(Ask::ClearArea)),
             T::Bodyguards => ("BODYGUARDS (3 PEOPLE NEAR)", enter(Ask::Bodyguards)),
             T::ExplodeCars => ("BLOW UP THE CARS AROUND", enter(Ask::ExplodeCars)),

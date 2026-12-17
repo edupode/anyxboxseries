@@ -4,7 +4,7 @@ Kept up to date by [.github/workflows/sync.yml](.github/workflows/sync.yml) ever
 
 | Folder | Repository | Branch | Commit |
 |---|---|---|---|
-| `engine/` | [edupode/cold-project-vi](https://github.com/edupode/cold-project-vi/tree/edupode) | edupode | [`52b664eb87`](https://github.com/edupode/cold-project-vi/commit/52b664eb87d8466aa52f910d518dad64893adb54) |
-| `trainer/` | [edupode/Xbox-game-trainer](https://github.com/edupode/Xbox-game-trainer) | main | [`2f39df92b1`](https://github.com/edupode/Xbox-game-trainer/commit/2f39df92b16f8bc2858b26f252ca841c94b64eff) |
+| `engine/` | [edupode/cold-project-vi](https://github.com/edupode/cold-project-vi/tree/edupode) | edupode | [`6178687e10`](https://github.com/edupode/cold-project-vi/commit/6178687e108a2531f0453ee36fc3548da9d48429) |
+| `trainer/` | [edupode/Xbox-game-trainer](https://github.com/edupode/Xbox-game-trainer) | main | [`69ddb9d648`](https://github.com/edupode/Xbox-game-trainer/commit/69ddb9d6482f1cff7ad5b4a3f63bdf679a849749) |
 | `docs/HARDWARE-STATS.md` | the players' hardware averages from Julia's Launcher | | |
 | `Old/` | the AnyXboxSeries layer up to v0.5.0, legacy code kept for its history | | |

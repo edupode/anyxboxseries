@@ -373,6 +373,7 @@ const BOOST_SPEED: f32 = 45.0;
 pub enum Ask {
     /// A vehicle of this model beside the player (the game's vehicle cheat loads it), and the player in it.
     SpawnVehicle(u64),
+    SpawnNpc(u8),
     GiveWeapon(u32),
     /// Every weapon the player can still take.
     GiveAllWeapons,
@@ -447,6 +448,7 @@ impl Ask {
     pub(super) fn needs(self) -> &'static [Site] {
         match self {
             Ask::SpawnVehicle(_) => &[super::CHEAT_SPAWN_VEHICLE, GET_ARCHETYPE_FROM_HASH, HAS_MODEL_LOADED, REQUEST_MODEL.site, PED_INTO_VEHICLE, VEHICLE_FROM_ID, PED_COMPONENT_71, super::PED_COMPONENT_51],
+            Ask::SpawnNpc(_) => &[GROUND_Z, VEHICLE_FROM_ID, PED_COMPONENT_71, super::PED_COMPONENT_51],
             Ask::GiveWeapon(_) | Ask::GiveAllWeapons => &[
                 super::INVENTORY_GET, INV_ADD_WEAPON, INV_FIND_ITEM_BY_DEF, EQUIP_INVENTORY_WEAPON, EQUIP_COMPONENT, EQUIP_REQUEST,
                 PED_WEAPON_MGR_COMPONENT, WEAPON_INFO_FIND, INV_CAN_ADD_WEAPON, ITEMDEF_REGISTRY_READ, ITEMDEF_NAME_LABEL, TEXT_GET_STRING,
@@ -1705,10 +1707,43 @@ fn waypoint() -> Option<(f32, f32)> {
 
 /// The ground below `from`, where its collision is loaded.
 fn ground_z(from: [f32; 3]) -> Option<f32> {
+    ground_hit(from).map(|(z, _)| z)
+}
+
+fn ground_hit(from: [f32; 3]) -> Option<(f32, f32)> {
     let pos = F4([from[0], from[1], from[2], 0.0]);
     let (mut z, mut normal) = (0.0f32, F4([0.0; 4]));
     let found = game!(GROUND_Z, fn(*const F4, *mut f32, *mut F4) -> u8)(&pos, &mut z, &mut normal);
-    (found != 0 && z.is_finite()).then_some(z)
+    (found != 0 && z.is_finite()).then_some((z, normal.0[2]))
+}
+
+fn story_npc_spot(ped: usize) -> Option<([f32; 3], f32)> {
+    let here = position(ped)?;
+    let angle = heading(ped);
+    let occupied: Vec<[f32; 3]> = live(super::PED_POOL).into_iter().chain(live(VEHICLE_POOL))
+        .filter(|&entity| entity != ped).filter_map(position)
+        .filter(|p| distance(p, &here) < 144.0).collect();
+    for radius in [4.5, 3.0, 6.0, 2.0] {
+        for offset in [0.0, 0.7, -0.7, 1.57, -1.57, std::f32::consts::PI] {
+            let a = angle + offset;
+            let x = here[0] - a.sin() * radius;
+            let y = here[1] + a.cos() * radius;
+            let Some((z, slope)) = ground_hit([x, y, here[2] + 2.0]) else { continue };
+            let at = [x, y, z + 0.15];
+            let rise = (z - here[2]).abs();
+            // Some flat surfaces return a height but no normal. Only accept those on the player's floor.
+            if slope.is_finite() && (slope >= 0.55 || (slope == 0.0 && rise <= 0.85)) && rise <= 2.25
+                && occupied.iter().all(|p| distance(p, &at) > 2.25)
+            {
+                return Some((at, (a.to_degrees() + 180.0).rem_euclid(360.0)));
+            }
+        }
+    }
+    None
+}
+
+fn distance(a: &[f32; 3], b: &[f32; 3]) -> f32 {
+    a.iter().zip(b).map(|(x, y)| (x - y).powi(2)).sum()
 }
 
 fn terrain_height(x: f32, y: f32) -> Option<f32> {
@@ -1837,6 +1872,15 @@ fn name_of_weapon(hash: u32) -> String {
 pub(super) fn run(a: Ask, ped: usize, now: u64) {
     let mut s = lock(&STATE);
     match a {
+        Ask::SpawnNpc(model) => {
+            if ped_vehicle(ped).is_some() {
+                note("get out of the vehicle first".to_owned());
+            } else if let Some((at, facing)) = story_npc_spot(ped) {
+                note(crate::story_npc::spawn(model, at, facing).to_owned());
+            } else {
+                note("no safe spot: move away from obstacles or try street level".to_owned());
+            }
+        }
         Ask::SpawnVehicle(model) => {
             if ped_vehicle(ped).is_some() {
                 note("get out of the vehicle first".to_owned());
