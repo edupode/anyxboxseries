@@ -2,7 +2,7 @@
 
 The hardware of the PCs whose players turned **Hardware sharing** on in Julia's Launcher: averages only
 (groups of fewer than 3 PCs are folded into "other"). Updated every 6 hours by
-[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2026-12-18T05:13:35.155Z.
+[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2026-12-18T12:36:48.252Z.
 
 **839 PCs** (839 seen in the last 30 days).
 
@@ -15,7 +15,7 @@ The hardware of the PCs whose players turned **Hardware sharing** on in Julia's 
 | Share of PCs | |
 |---|---|
 | Resizable BAR on in the BIOS | 52% |
-| Resizable BAR given to the game (D3D12) | 57.1% |
+| Resizable BAR given to the game (D3D12) | 57.2% |
 | Laptops | 15.6% |
 | System disk is an SSD | 75.2% |
 | 16 GB of RAM or less | 44.2% |
@@ -27,8 +27,8 @@ The hardware of the PCs whose players turned **Hardware sharing** on in Julia's 
 |---|---|
 | NVIDIA | 643 |
 | AMD | 164 |
-| 1002 | 17 |
-| unknown | 9 |
+| 1002 | 18 |
+| unknown | 8 |
 | 8086 | 4 |
 | other | 2 |
 
@@ -71,7 +71,7 @@ FPS medians with and without Resizable BAR for the game apart: the PCs without i
 | RTX 5090 | 8 | 32 |  |  |  |  |  |  | 100 |
 | RTX 5050 | 8 | 8 |  |  |  |  | 11.9 | 2.5 | 50 |
 | GTX 1660 Ti | 8 | 6 |  |  | 11.6 | 4 | 2.5 | 1 | 0 |
-| AMD Radeon(TM) Graphics | 7 | 3 | 30 | 3 |  |  | 30 | 30 | 71 |
+| AMD Radeon(TM) Graphics | 7 | 3 | 30 | 3 |  |  | 30 | 30 | 86 |
 | AMD Radeon RX 7800 XT | 7 | 16 | 14.2 | 3 |  |  | 13.5 | 6.4 | 57 |
 | RTX 5070 Laptop GPU | 6 | 8 | 10.2 | 3 |  |  | 10.2 | 6.9 | 83 |
 | AMD Radeon RX 6700 XT | 6 | 12 |  |  |  |  |  |  | 100 |
