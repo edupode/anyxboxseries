@@ -129,7 +129,7 @@ The PCs whose players turned **Hardware sharing** on in Julia's Launcher (averag
 | Share of PCs | |
 |---|---|
 | Resizable BAR on in the BIOS | 52% |
-| Resizable BAR given to the game (D3D12) | 57.2% |
+| Resizable BAR given to the game (D3D12) | 57.1% |
 | Laptops | 15.6% |
 | System disk is an SSD | 75.2% |
 | 16 GB of RAM or less | 44.2% |
