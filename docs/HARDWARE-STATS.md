@@ -2,9 +2,9 @@
 
 The hardware of the PCs whose players turned **Hardware sharing** on in Julia's Launcher: averages only
 (groups of fewer than 3 PCs are folded into "other"). Updated every 6 hours by
-[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2026-12-24T13:45:22.329Z.
+[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2026-12-24T22:49:13.740Z.
 
-**839 PCs** (839 seen in the last 30 days).
+**841 PCs** (841 seen in the last 30 days).
 
 | Average | |
 |---|---|
@@ -14,19 +14,19 @@ The hardware of the PCs whose players turned **Hardware sharing** on in Julia's 
 
 | Share of PCs | |
 |---|---|
-| Resizable BAR on in the BIOS | 52% |
-| Resizable BAR given to the game (D3D12) | 57.1% |
+| Resizable BAR on in the BIOS | 51.8% |
+| Resizable BAR given to the game (D3D12) | 57% |
 | Laptops | 15.6% |
-| System disk is an SSD | 75.2% |
+| System disk is an SSD | 75.3% |
 | 16 GB of RAM or less | 44.2% |
-| 8 GB of video memory or less | 58.6% |
+| 8 GB of video memory or less | 58.7% |
 
 ## Graphics card makers
 
 | Maker | PCs |
 |---|---|
-| NVIDIA | 643 |
-| AMD | 164 |
+| NVIDIA | 644 |
+| AMD | 165 |
 | 1002 | 18 |
 | unknown | 8 |
 | 8086 | 4 |
@@ -65,9 +65,9 @@ FPS medians with and without Resizable BAR for the game apart: the PCs without i
 | RTX 4070 Laptop GPU | 10 | 8 | 10.7 | 7 |  |  | 10.7 | 4.2 | 80 |
 | GTX 1660 SUPER | 10 | 6 |  |  | 7.1 | 6 | 7.1 | 3.5 | 0 |
 | RTX 5070 Ti Laptop GPU | 9 | 12 | 13.3 | 6 |  |  | 13.3 | 5.7 | 78 |
+| GTX 1650 | 9 | 4 |  |  | 4.1 | 5 | 4.8 | 2.8 | 0 |
 | AMD Radeon RX 6650 XT | 9 | 8 | 12.3 | 4 |  |  | 12.5 | 2 | 56 |
 | GTX 1660 | 9 | 6 |  |  | 7.5 | 6 | 8.7 | 2.6 | 0 |
-| GTX 1650 | 8 | 4 |  |  | 4.1 | 5 | 4.8 | 2.8 | 0 |
 | RTX 5090 | 8 | 32 |  |  |  |  |  |  | 100 |
 | RTX 5050 | 8 | 8 |  |  |  |  | 11.9 | 2.5 | 50 |
 | GTX 1660 Ti | 8 | 6 |  |  | 11.6 | 4 | 2.5 | 1 | 0 |
@@ -105,8 +105,9 @@ FPS medians with and without Resizable BAR for the game apart: the PCs without i
 | RTX 3050 Ti Laptop GPU | 3 | 4 |  |  |  |  |  |  | 67 |
 | AMD Radeon RX 6750 XT | 3 | 12 |  |  |  |  |  |  | 100 |
 | AMD Radeon RX 7900 XTX | 3 | 24 |  |  |  |  |  |  | 67 |
+| AMD Radeon RX 6600M | 3 | 8 |  |  |  |  |  |  | 33 |
 | Intel(R) Arc(TM) B580 Graphics | 3 | 12 |  |  |  |  |  |  | 33 |
-| other | 75 |  |  |  |  |  |  |  |  |
+| other | 73 |  |  |  |  |  |  |  |  |
 
 ## FPS
 
@@ -189,13 +190,13 @@ game's FPS times the multiplier (the last column). Generated frames look smoothe
 | Processor | PCs | Threads |
 |---|---|---|
 | AMD Ryzen 7 5700X 8-Core Processor | 37 | 16 |
-| AMD Ryzen 5 5500 | 35 | 12 |
+| AMD Ryzen 5 5500 | 36 | 12 |
 | 12th Gen Intel(R) Core(TM) i5-12400F | 32 | 12 |
 | AMD Ryzen 5 3600 6-Core Processor | 30 | 12 |
 | AMD Ryzen 5 5600X 6-Core Processor | 29 | 12 |
+| AMD Ryzen 5 5600 6-Core Processor | 28 | 12 |
 | AMD Ryzen 7 9800X3D 8-Core Processor | 28 | 15 |
 | AMD Ryzen 7 7800X3D 8-Core Processor | 27 | 15 |
-| AMD Ryzen 5 5600 6-Core Processor | 27 | 12 |
 | Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz | 19 | 12 |
 | AMD Ryzen 7 5800X 8-Core Processor | 18 | 16 |
 | AMD Ryzen 7 5800X3D 8-Core Processor | 16 | 16 |
@@ -271,8 +272,8 @@ game's FPS times the multiplier (the last column). Generated frames look smoothe
 
 | GB | PCs |
 |---|---|
-| 16 | 295 |
-| 32 | 273 |
+| 16 | 296 |
+| 32 | 274 |
 | 31 | 98 |
 | 15 | 49 |
 | 64 | 30 |
@@ -292,6 +293,6 @@ game's FPS times the multiplier (the last column). Generated frames look smoothe
 
 | Version | PCs |
 |---|---|
-| Windows 11 | 723 |
+| Windows 11 | 725 |
 | Windows 10 | 114 |
 | other | 2 |
