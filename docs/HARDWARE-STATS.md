@@ -2,9 +2,9 @@
 
 The hardware of the PCs whose players turned **Hardware sharing** on in Julia's Launcher: averages only
 (groups of fewer than 3 PCs are folded into "other"). Updated every 6 hours by
-[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2026-12-27T22:11:33.087Z.
+[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2026-12-28T06:16:09.837Z.
 
-**841 PCs** (765 seen in the last 30 days).
+**841 PCs** (729 seen in the last 30 days).
 
 | Average | |
 |---|---|
@@ -129,7 +129,7 @@ the first 90 seconds left out; a median of the PCs' medians, for groups of 3 PCs
 
 The figures below count every PC, with Resizable BAR or without.
 
-**296 PCs measured with launcher 0.3.50 or later**: 11.4 FPS median, 14.7 for the fastest quarter, 4.9 in the slowest 5 %; about **17.8 FPS on the screen** with the frame generation each PC played with.
+**297 PCs measured with launcher 0.3.50 or later**: 11.4 FPS median, 14.5 for the fastest quarter, 4.9 in the slowest 5 %; about **17.8 FPS on the screen** with the frame generation each PC played with.
 
 | The game's own FPS | 10 or more | 15 or more | 20 or more | 30 or more |
 |---|---|---|---|---|
