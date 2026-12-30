@@ -2,9 +2,9 @@
 
 The hardware of the PCs whose players turned **Hardware sharing** on in Julia's Launcher: averages only
 (groups of fewer than 3 PCs are folded into "other"). Updated every 6 hours by
-[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2026-12-30T14:13:44.454Z.
+[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2026-12-30T23:35:03.618Z.
 
-**841 PCs** (435 seen in the last 30 days).
+**841 PCs** (381 seen in the last 30 days).
 
 | Average | |
 |---|---|
@@ -15,7 +15,7 @@ The hardware of the PCs whose players turned **Hardware sharing** on in Julia's 
 | Share of PCs | |
 |---|---|
 | Resizable BAR on in the BIOS | 51.8% |
-| Resizable BAR given to the game (D3D12) | 57% |
+| Resizable BAR given to the game (D3D12) | 57.1% |
 | Laptops | 15.6% |
 | System disk is an SSD | 75.3% |
 | 16 GB of RAM or less | 44.2% |
@@ -58,7 +58,7 @@ FPS medians with and without Resizable BAR for the game apart: the PCs without i
 | RTX 3070 Ti | 14 | 8 | 14.1 | 8 |  |  | 12.7 | 4.5 | 71 |
 | AMD Radeon RX 7600 | 14 | 8 | 6.5 | 6 |  |  | 9.2 | 3.5 | 57 |
 | RTX 4050 Laptop GPU | 14 | 6 | 11 | 7 |  |  | 10.5 | 4.4 | 79 |
-| RTX 5060 Laptop GPU | 14 | 8 | 9.9 | 5 |  |  | 10.9 | 5.2 | 71 |
+| RTX 5060 Laptop GPU | 14 | 8 | 9.9 | 5 |  |  | 9.9 | 4.3 | 79 |
 | RTX 4070 SUPER | 12 | 12 | 13.4 | 8 |  |  | 13.4 | 7.8 | 92 |
 | RTX 5080 | 12 | 16 | 22 | 3 |  |  | 14 | 7.6 | 75 |
 | RTX 3050 Laptop GPU | 12 | 4 | 2.8 | 4 |  |  | 2.8 | 2.1 | 83 |
@@ -129,13 +129,13 @@ the first 90 seconds left out; a median of the PCs' medians, for groups of 3 PCs
 
 The figures below count every PC, with Resizable BAR or without.
 
-**297 PCs measured with launcher 0.3.50 or later**: 11.4 FPS median, 14.5 for the fastest quarter, 4.9 in the slowest 5 %; about **17.8 FPS on the screen** with the frame generation each PC played with.
+**296 PCs measured with launcher 0.3.50 or later**: 11.4 FPS median, 14.5 for the fastest quarter, 4.9 in the slowest 5 %; about **17.8 FPS on the screen** with the frame generation each PC played with.
 
 | The game's own FPS | 10 or more | 15 or more | 20 or more | 30 or more |
 |---|---|---|---|---|
 | Share of these PCs | 59% | 24% | 10% | 6% |
 
-**457 PCs measured since 0.3.21 (older, slower engines included)**: 11.7 FPS median, 16.1 for the fastest quarter, 4.6 in the slowest 5 %; about **15.8 FPS on the screen** with the frame generation each PC played with.
+**456 PCs measured since 0.3.21 (older, slower engines included)**: 11.7 FPS median, 16.1 for the fastest quarter, 4.6 in the slowest 5 %; about **15.8 FPS on the screen** with the frame generation each PC played with.
 
 | The game's own FPS | 10 or more | 15 or more | 20 or more | 30 or more |
 |---|---|---|---|---|
@@ -148,8 +148,8 @@ The figures below count every PC, with Resizable BAR or without.
 | Recommended | 128 | 13.1 | 5.8 |
 | Ultra Low | 110 | 10.2 | 3.5 |
 | Fastest | 66 | 11.6 | 6.1 |
-| Modest PC | 52 | 11.1 | 3.6 |
 | Custom | 51 | 11.9 | 4.6 |
+| Modest PC | 51 | 11 | 3.6 |
 | Sharp | 21 | 15.6 | 7.6 |
 | Classic cgbj | 12 | 9.8 | 6.4 |
 | Recommended-v2 | 7 | 10.1 | 7.4 |
@@ -161,7 +161,7 @@ The figures below count every PC, with Resizable BAR or without.
 | Series | PCs measured | FPS median, ReBAR on | PCs | FPS median, ReBAR off | PCs | FPS median, all |
 |---|---|---|---|---|---|---|
 | RTX 30 | 115 | 10.6 | 78 | 10.4 | 30 | 10.7 |
-| RTX 50 | 107 | 11.9 | 82 | 8.9 | 13 | 11.9 |
+| RTX 50 | 106 | 11.9 | 82 | 8.9 | 13 | 11.8 |
 | RTX 40 | 86 | 11.9 | 73 | 15.4 | 8 | 12.1 |
 | Radeon RX 7000 | 30 | 12.2 | 17 | 14.7 | 7 | 12.7 |
 | Radeon RX 6000 | 30 | 14.7 | 19 | 15.7 | 5 | 13.8 |
@@ -181,7 +181,7 @@ game's FPS times the multiplier (the last column). Generated frames look smoothe
 | DLSS FG | 82 | 10 | 5.6 | 10 |
 | SMOOTH MOTION | 54 | 13.1 | 5.8 | 13.1 |
 | OFF | 51 | 10.7 | 4.9 | 10.7 |
-| VI 4X | 13 | 12.7 | 7 | 50.8 |
+| VI 4X | 12 | 10.5 | 5.7 | 42.0 |
 | FSR 3 | 11 | 10.2 | 5.4 | 10.2 |
 | VI 2X | 8 | 8.5 | 3.5 | 17.0 |
 
