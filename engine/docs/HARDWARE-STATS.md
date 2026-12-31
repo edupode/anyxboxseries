@@ -2,9 +2,9 @@
 
 The hardware of the PCs whose players turned **Hardware sharing** on in Julia's Launcher: averages only
 (groups of fewer than 3 PCs are folded into "other"). Updated every 6 hours by
-[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2026-12-31T14:25:57.468Z.
+[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2026-12-31T23:31:27.660Z.
 
-**841 PCs** (339 seen in the last 30 days).
+**841 PCs** (293 seen in the last 30 days).
 
 | Average | |
 |---|---|
