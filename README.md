@@ -118,7 +118,7 @@ What comes next, for the engine, the cheats and the save editor: [ROADMAP.md](RO
 The PCs whose players turned **Hardware sharing** on in Julia's Launcher (averages only), brought here with the code:
 
 <!-- hardware:start -->
-**841 PCs** (381 seen in the last 30 days).
+**841 PCs** (358 seen in the last 30 days).
 
 | Average | |
 |---|---|
@@ -148,7 +148,7 @@ The PCs whose players turned **Hardware sharing** on in Julia's Launcher (averag
 | RTX 3080 | 23 | 10 | 10 | 10 | 13.7 | 6 | 11.4 | 5.8 | 52 |
 | AMD Radeon RX 6600 | 23 | 8 | 22.7 | 6 | 10.6 | 4 | 13.2 | 3.7 | 43 |
 
-The full page, with every card and maker: [docs/HARDWARE-STATS.md](docs/HARDWARE-STATS.md) (updated 2026-12-30).
+The full page, with every card and maker: [docs/HARDWARE-STATS.md](docs/HARDWARE-STATS.md) (updated 2026-12-31).
 <!-- hardware:end -->
 
 ## 📁 What is in this repository
