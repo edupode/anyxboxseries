@@ -118,7 +118,7 @@ What comes next, for the engine, the cheats and the save editor: [ROADMAP.md](RO
 The PCs whose players turned **Hardware sharing** on in Julia's Launcher (averages only), brought here with the code:
 
 <!-- hardware:start -->
-**841 PCs** (212 seen in the last 30 days).
+**842 PCs** (200 seen in the last 30 days).
 
 | Average | |
 |---|---|

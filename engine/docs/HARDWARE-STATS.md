@@ -2,9 +2,9 @@
 
 The hardware of the PCs whose players turned **Hardware sharing** on in Julia's Launcher: averages only
 (groups of fewer than 3 PCs are folded into "other"). Updated every 6 hours by
-[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2027-01-02T06:00:17.490Z.
+[hardware-stats.yml](https://github.com/felicienradio/cold-project-vi/blob/main/.github/workflows/hardware-stats.yml); last update 2027-01-02T13:35:54.286Z.
 
-**841 PCs** (212 seen in the last 30 days).
+**842 PCs** (200 seen in the last 30 days).
 
 | Average | |
 |---|---|
@@ -26,7 +26,7 @@ The hardware of the PCs whose players turned **Hardware sharing** on in Julia's 
 | Maker | PCs |
 |---|---|
 | NVIDIA | 644 |
-| AMD | 165 |
+| AMD | 166 |
 | 1002 | 18 |
 | unknown | 8 |
 | 8086 | 4 |
@@ -71,10 +71,10 @@ FPS medians with and without Resizable BAR for the game apart: the PCs without i
 | RTX 5090 | 8 | 32 |  |  |  |  |  |  | 100 |
 | RTX 5050 | 8 | 8 |  |  |  |  | 11.9 | 2.5 | 50 |
 | GTX 1660 Ti | 8 | 6 |  |  | 11.6 | 4 | 2.5 | 1 | 0 |
+| AMD Radeon RX 6700 XT | 7 | 12 |  |  |  |  |  |  | 100 |
 | AMD Radeon(TM) Graphics | 7 | 3 | 30 | 3 |  |  | 30 | 30 | 86 |
 | AMD Radeon RX 7800 XT | 7 | 16 | 14.2 | 3 |  |  | 13.5 | 6.4 | 57 |
 | RTX 5070 Laptop GPU | 6 | 8 | 10.2 | 3 |  |  | 10.2 | 6.9 | 83 |
-| AMD Radeon RX 6700 XT | 6 | 12 |  |  |  |  |  |  | 100 |
 | RTX 3090 | 6 | 24 |  |  |  |  | 16.3 | 7.9 | 67 |
 | RTX 4070 Ti | 6 | 12 | 15.9 | 3 |  |  | 15.9 | 7.3 | 67 |
 | GTX 1070 | 5 | 8 |  |  |  |  | 5.4 | 1.9 | 0 |
@@ -192,8 +192,8 @@ game's FPS times the multiplier (the last column). Generated frames look smoothe
 | AMD Ryzen 7 5700X 8-Core Processor | 37 | 16 |
 | AMD Ryzen 5 5500 | 36 | 12 |
 | 12th Gen Intel(R) Core(TM) i5-12400F | 32 | 12 |
+| AMD Ryzen 5 5600X 6-Core Processor | 30 | 12 |
 | AMD Ryzen 5 3600 6-Core Processor | 30 | 12 |
-| AMD Ryzen 5 5600X 6-Core Processor | 29 | 12 |
 | AMD Ryzen 5 5600 6-Core Processor | 28 | 12 |
 | AMD Ryzen 7 9800X3D 8-Core Processor | 28 | 15 |
 | AMD Ryzen 7 7800X3D 8-Core Processor | 27 | 15 |
@@ -273,7 +273,7 @@ game's FPS times the multiplier (the last column). Generated frames look smoothe
 | GB | PCs |
 |---|---|
 | 16 | 296 |
-| 32 | 274 |
+| 32 | 275 |
 | 31 | 98 |
 | 15 | 49 |
 | 64 | 30 |
@@ -293,6 +293,6 @@ game's FPS times the multiplier (the last column). Generated frames look smoothe
 
 | Version | PCs |
 |---|---|
-| Windows 11 | 725 |
+| Windows 11 | 726 |
 | Windows 10 | 114 |
 | other | 2 |
